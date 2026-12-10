@@ -20,6 +20,10 @@ Create one Vercel project per person, all importing this same repository:
 
 Each project gets its own URL and custom domain. Pushes to `main` deploy to production; any other branch (for example `staging`) gets a preview URL, and a fixed domain can be attached to a branch under Settings → Domains.
 
+## Chatbot on Jibran's page
+
+`jibran/` also has a RAG chatbot (`jibran/api/chat.js`) that answers questions about his experience. It stays hidden until model keys are set in Vercel. Setup and env vars: [`jibran/CHATBOT.md`](jibran/CHATBOT.md).
+
 ## Run locally
 
 ```sh
