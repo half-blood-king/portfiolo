@@ -3,483 +3,357 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Jibran Ali, senior product and full-stack engineer: Go, Python, TypeScript and Rails, growth systems, and AI with RAG, MCP and agents.">
+<meta name="description" content="Jibran Ali, senior product and full-stack engineer: Go, Python, TypeScript and Rails, growth systems, and AI with RAG, MCP and agents. Ask my CV a question.">
 <meta property="og:title" content="Jibran Ali, Senior Product and Full-Stack Engineer">
-<meta property="og:description" content="Product, growth and AI systems: Go, Spring Boot, Kafka, Kubernetes, FastAPI, Next.js, RAG, MCP.">
-<title>Jibran Ali Portfolio</title>
+<meta property="og:description" content="Product, growth and AI systems. Ask my CV anything: cited answers, no guessing.">
+<title>Jibran Ali · Product & AI engineer</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Hanken+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
-/* Layout: one narrow reading column, left-aligned, with a sticky top bar and section labels in a mono gutter */
-:root {
-  --bg: #F5F7F6;
-  --surface: #FFFFFF;
-  --ink: #131A18;
-  --muted: #56625E;
-  --line: #DCE3E0;
-  --accent: #0F7B5F;
-  --accent-soft: #E3F1EC;
-  --ph: #FFF4CC;
-  --ph-ink: #6B5300;
-  --display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
-  --body: "Figtree", "Segoe UI", system-ui, sans-serif;
-  --mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+:root{
+  --bg:#F3EFE6; --bg2:#EAE5D8; --ink:#16150F; --muted:#5E5B4F; --line:#D2CCBA;
+  --card:#FBF8F1; --accent:#C2410C; --accent-ink:#FFFFFF; --pop:#1F5F4A;
+  --display:"Fraunces", Georgia, serif; --body:"Hanken Grotesk", system-ui, sans-serif; --mono:"IBM Plex Mono", ui-monospace, Consolas, monospace;
 }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #0D1211; --surface: #151C1A; --ink: #E7EDEA; --muted: #9AA8A3; --line: #26302D;
-    --accent: #4CC9A0; --accent-soft: #15302A; --ph: #3A3214; --ph-ink: #F2D877; color-scheme: dark;
-  }
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#12110D; --bg2:#1A1913; --ink:#F1EDE0; --muted:#A39F8E; --line:#2E2C22; --card:#1B1A14; --accent:#FF8A4C; --accent-ink:#1B0D04; --pop:#7FD3B0; color-scheme:dark; }
 }
-:root[data-theme="dark"] {
-  --bg: #0D1211; --surface: #151C1A; --ink: #E7EDEA; --muted: #9AA8A3; --line: #26302D;
-  --accent: #4CC9A0; --accent-soft: #15302A; --ph: #3A3214; --ph-ink: #F2D877; color-scheme: dark;
-}
-
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-body {
-  margin: 0; background: var(--bg); color: var(--ink);
-  font: 400 1.0625rem/1.65 var(--body);
-  -webkit-font-smoothing: antialiased;
-}
-a { color: var(--accent); text-underline-offset: 3px; }
-a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
-h1, h2, h3 { font-family: var(--display); text-wrap: balance; margin: 0; line-height: 1.1; }
-
-.wrap { width: 100%; max-width: 64rem; margin: 0 auto; padding-inline: clamp(16px, 4vw, 40px); }
-
-/* placeholder marker: delete the class once real content is in */
-.ph { background: var(--ph); color: var(--ph-ink); padding: 0 .25em; border-radius: 3px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
-.notice {
-  font: 500 .8125rem/1.5 var(--mono); color: var(--ph-ink); background: var(--ph);
-  padding-block: .5rem; text-align: center;
-}
-.notice .wrap { padding-block: 0; }
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.65 var(--body);-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.35;z-index:0;
+  background-image:radial-gradient(color-mix(in srgb,var(--ink) 14%,transparent) 1px,transparent 1px);background-size:22px 22px;
+  mask-image:linear-gradient(#000,transparent 70%);-webkit-mask-image:linear-gradient(#000,transparent 70%)}
+a{color:inherit;text-underline-offset:3px}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+h1,h2,h3{font-family:var(--display);margin:0;text-wrap:balance;line-height:1.05;font-weight:600;letter-spacing:-.02em}
+.wrap{position:relative;z-index:1;width:100%;max-width:68rem;margin:0 auto;padding-inline:clamp(18px,4vw,44px)}
+.mono{font-family:var(--mono)}
 
 /* top bar */
-.bar {
-  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 10;
-  background: color-mix(in srgb, var(--bg) 88%, transparent);
-  backdrop-filter: blur(8px); border-bottom: 1px solid var(--line);
-}
-.bar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: .85rem; flex-wrap: wrap; }
-.brand { font: 800 1.125rem/1 var(--display); color: var(--ink); text-decoration: none; letter-spacing: -.01em; }
-.brand span { color: var(--accent); }
-.nav { display: flex; gap: clamp(.75rem, 2vw, 1.5rem); flex-wrap: wrap; }
-.nav a { font: 500 .8125rem/1 var(--mono); color: var(--muted); text-decoration: none; text-transform: lowercase; }
-.nav a:hover { color: var(--accent); }
+.bar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding-block:.8rem;flex-wrap:wrap}
+.brand{font:700 1.15rem/1 var(--display);text-decoration:none}
+.brand i{color:var(--accent);font-style:normal}
+.nav{display:flex;gap:clamp(.7rem,2vw,1.4rem);flex-wrap:wrap}
+.nav a{font:500 .78rem/1 var(--mono);text-decoration:none;color:var(--muted);text-transform:lowercase}
+.nav a:hover{color:var(--accent)}
 
 /* hero */
-.hero { padding-block: clamp(3.5rem, 9vw, 7rem) clamp(3rem, 7vw, 5rem); }
-.hero .eyebrow { font: 500 .8125rem/1 var(--mono); color: var(--accent); letter-spacing: .06em; text-transform: uppercase; display: flex; align-items: center; gap: .6rem; }
-.hero .eyebrow::before { content: ""; width: .55rem; height: .55rem; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); }
-.hero h1 { font-size: clamp(2.6rem, 8vw, 5.25rem); font-weight: 800; letter-spacing: -.035em; margin-top: 1.25rem; }
-.hero h1 em { font-style: normal; color: var(--accent); }
-.hero .lede { font-size: clamp(1.125rem, 2.2vw, 1.3rem); color: var(--muted); max-width: 38rem; margin: 1.5rem 0 0; }
-.actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2.25rem; }
-.btn {
-  display: inline-flex; align-items: center; gap: .5rem; font: 600 .95rem/1 var(--body);
-  padding: .85rem 1.25rem; border-radius: 999px; text-decoration: none; border: 1px solid var(--ink);
-  transition: transform .15s ease, background .15s ease;
-}
-.btn.primary { background: var(--ink); color: var(--bg); }
-.btn.ghost { color: var(--ink); background: transparent; }
-.btn:hover { transform: translateY(-1px); }
-@media (prefers-reduced-motion: reduce) { .btn { transition: none; } .btn:hover { transform: none; } }
+.hero{padding-block:clamp(3rem,8vw,6rem) clamp(2.5rem,6vw,4rem);display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(2rem,5vw,4rem);align-items:start}
+.status{display:inline-flex;align-items:center;gap:.55rem;font:500 .78rem/1 var(--mono);color:var(--pop);padding:.45rem .7rem;border:1px solid var(--line);border-radius:999px;background:var(--card)}
+.status::before{content:"";width:.5rem;height:.5rem;border-radius:50%;background:var(--pop);animation:pulse 2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 6px color-mix(in srgb,var(--pop) 0%,transparent);opacity:.5}}
+.hero h1{font-size:clamp(2.4rem,5.6vw,4.2rem);margin-top:1.4rem;font-weight:700;letter-spacing:-.04em}
+.hero h1 em{font-style:italic;font-weight:400;color:var(--accent)}
+.lede{color:var(--muted);font-size:clamp(1.05rem,2vw,1.2rem);max-width:34rem;margin:1.4rem 0 0}
+.actions{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:2rem}
+.btn{display:inline-flex;align-items:center;gap:.5rem;font:600 .95rem/1 var(--body);padding:.9rem 1.3rem;border-radius:10px;text-decoration:none;border:1.5px solid var(--ink);transition:transform .15s,box-shadow .15s}
+.btn.primary{background:var(--ink);color:var(--bg);box-shadow:4px 4px 0 var(--accent)}
+.btn:hover{transform:translate(-1px,-1px)}
+.btn.ghost{background:transparent}
+
+/* chat */
+.chat{background:var(--card);border:1.5px solid var(--ink);border-radius:14px;box-shadow:8px 8px 0 var(--accent);overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.chat-head{display:flex;justify-content:space-between;align-items:center;gap:.5rem;padding:.7rem 1rem;border-bottom:1.5px solid var(--ink);background:var(--bg2);font:500 .75rem/1 var(--mono)}
+.chat-head b{font-weight:500;color:var(--accent)}
+.dots{display:flex;gap:.35rem}.dots span{width:.6rem;height:.6rem;border-radius:50%;border:1.5px solid var(--ink)}
+.log{padding:1rem;display:flex;flex-direction:column;gap:.9rem;min-height:15rem;max-height:26rem;overflow-y:auto}
+.msg{max-width:92%;font-size:.98rem;line-height:1.55;overflow-wrap:anywhere}
+.msg.me{align-self:flex-end;background:var(--ink);color:var(--bg);padding:.55rem .85rem;border-radius:12px 12px 2px 12px}
+.msg.bot{align-self:flex-start}
+.msg.bot .text{padding:.1rem 0}
+.cites{margin-top:.55rem;display:flex;flex-wrap:wrap;gap:.35rem}
+.cite{font:400 .7rem/1.3 var(--mono);color:var(--pop);border:1px solid var(--line);border-radius:5px;padding:.25rem .45rem;background:var(--bg)}
+.meta{margin-top:.4rem;font:400 .68rem/1 var(--mono);color:var(--muted)}
+.msg.bot.warn .text{color:var(--muted);font-style:italic}
+.typing{display:inline-flex;gap:.25rem}.typing i{width:.4rem;height:.4rem;border-radius:50%;background:var(--muted);animation:b 1s infinite}.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes b{50%{transform:translateY(-4px);opacity:.4}}
+.suggest{display:flex;flex-wrap:wrap;gap:.45rem;padding:0 1rem .9rem}
+.suggest button{font:500 .78rem/1.2 var(--body);padding:.45rem .7rem;border:1px solid var(--line);border-radius:999px;background:var(--bg);color:var(--ink);cursor:pointer}
+.suggest button:hover{border-color:var(--accent);color:var(--accent)}
+.ask{display:flex;gap:.5rem;padding:.8rem;border-top:1.5px solid var(--ink)}
+.ask input{flex:1;min-width:0;font:400 1rem/1 var(--body);padding:.8rem .9rem;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.ask button{font:700 .9rem/1 var(--body);padding:0 1.1rem;border:0;border-radius:8px;background:var(--accent);color:var(--accent-ink);cursor:pointer}
+.ask button:disabled{opacity:.5;cursor:wait}
+.fine{padding:0 1rem .8rem;font:400 .68rem/1.4 var(--mono);color:var(--muted)}
+
+/* marquee */
+.marquee{border-block:1.5px solid var(--ink);background:var(--ink);color:var(--bg);overflow:hidden;position:relative;z-index:1}
+.marquee div{display:flex;gap:2.5rem;white-space:nowrap;padding-block:.8rem;width:max-content;animation:mq 38s linear infinite;font:500 .85rem/1 var(--mono);text-transform:uppercase;letter-spacing:.08em}
+.marquee span::after{content:"✦";margin-left:2.5rem;color:var(--accent)}
+@keyframes mq{to{transform:translateX(-50%)}}
 
 /* sections */
-section.block { border-top: 1px solid var(--line); padding-block: clamp(3rem, 7vw, 5rem); }
-.block .grid { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: 2rem; }
-.label { font: 500 .8125rem/1.4 var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: .08em; padding-top: .45rem; }
-.block h2 { font-size: clamp(1.75rem, 3.6vw, 2.4rem); font-weight: 700; letter-spacing: -.02em; margin-bottom: 1.25rem; }
-.prose p { max-width: 40rem; margin: 0 0 1rem; color: var(--ink); }
-.prose p.muted { color: var(--muted); }
-@media (max-width: 720px) { .block .grid { grid-template-columns: minmax(0, 1fr); gap: .75rem; } }
+section.block{position:relative;z-index:1;padding-block:clamp(3.5rem,8vw,6rem);border-bottom:1px solid var(--line)}
+.sec-head{display:flex;align-items:baseline;gap:1rem;margin-bottom:2rem;flex-wrap:wrap}
+.sec-head .n{font:500 .8rem/1 var(--mono);color:var(--accent)}
+.sec-head h2{font-size:clamp(2rem,5vw,3.2rem)}
+.about{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(2rem,5vw,4rem)}
+.about p{margin:0 0 1rem;max-width:40rem}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.stat{background:var(--card);border:1.5px solid var(--ink);border-radius:12px;padding:1.1rem}
+.stat strong{display:block;font:700 clamp(2rem,4.5vw,2.8rem)/1 var(--display);color:var(--accent);letter-spacing:-.03em}
+.stat span{display:block;margin-top:.5rem;color:var(--muted);font-size:.9rem;line-height:1.4}
 
-/* about facts */
-.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: 1.5rem; margin-top: 2rem; max-width: 40rem; }
-.facts dt { font: 500 .75rem/1.4 var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: .08em; }
-.facts dd { margin: .25rem 0 0; font-weight: 600; }
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1.6rem 2rem}
+.skills h3{font:600 .8rem/1 var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:.8rem}
+.chips{display:flex;flex-wrap:wrap;gap:.4rem;list-style:none;margin:0;padding:0}
+.chips li{font:500 .8rem/1 var(--mono);padding:.45rem .6rem;border:1px solid var(--line);border-radius:6px;background:var(--card)}
 
-/* skills */
-.skillsets { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 2rem; }
-.skillsets h3 { font: 600 1rem/1.3 var(--body); margin-bottom: .75rem; }
-.chips { display: flex; flex-wrap: wrap; gap: .5rem; list-style: none; padding: 0; margin: 0; }
-.chips li { font: 500 .8125rem/1 var(--mono); padding: .5rem .7rem; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); }
+.cases{display:grid;gap:1.4rem}
+.case{display:grid;grid-template-columns:minmax(0,15rem) minmax(0,1fr);gap:clamp(1rem,3vw,2.2rem);background:var(--card);border:1.5px solid var(--ink);border-radius:14px;padding:clamp(1.2rem,3vw,1.8rem);transition:transform .15s,box-shadow .15s}
+.case:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--pop)}
+.case .when{font:500 .75rem/1.5 var(--mono);color:var(--accent);text-transform:uppercase;letter-spacing:.06em}
+.case .flow{margin-top:.9rem;font:400 .76rem/1.7 var(--mono);color:var(--muted);padding:.8rem;border:1px dashed var(--line);border-radius:8px}
+.case .flow b{color:var(--ink);font-weight:500}
+.case h3{font-size:clamp(1.4rem,3vw,1.9rem)}
+.case p{margin:.6rem 0 0;color:var(--muted)}
+.case ul{margin:.8rem 0 0;padding-left:1.1rem;display:grid;gap:.3rem}
+.case .tags{margin-top:.9rem;font:400 .75rem/1.5 var(--mono);color:var(--pop)}
+.case a{color:var(--accent);font-weight:600}
+@media(max-width:760px){.hero,.about,.case{grid-template-columns:minmax(0,1fr)}}
 
-/* projects */
-.projects { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 1.25rem; }
-.project {
-  background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden;
-  display: flex; flex-direction: column; min-width: 0;
-}
-.thumb {
-  aspect-ratio: 16 / 9; max-width: 100%; background: var(--accent-soft); display: grid; place-items: center;
-  font: 500 .75rem/1 var(--mono); color: var(--accent); letter-spacing: .06em; text-transform: uppercase;
-  border-bottom: 1px solid var(--line);
-  background-image: repeating-linear-gradient(135deg, transparent 0 14px, color-mix(in srgb, var(--accent) 10%, transparent) 14px 15px);
-}
-.project .body { padding: 1.25rem 1.25rem 1.4rem; display: flex; flex-direction: column; gap: .7rem; flex: 1; }
-.project h3 { font-size: 1.25rem; font-weight: 700; letter-spacing: -.01em; }
-.project p { margin: 0; color: var(--muted); font-size: .975rem; }
-.project .tags { font: 400 .75rem/1.5 var(--mono); color: var(--muted); }
-.project .links { display: flex; gap: 1rem; margin-top: auto; padding-top: .4rem; font-weight: 600; font-size: .95rem; }
+.timeline{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.timeline > li{display:grid;grid-template-columns:9rem minmax(0,1fr);gap:1.5rem;padding-block:1.6rem;border-top:1px solid var(--line)}
+.timeline time{font:500 .8rem/1.6 var(--mono);color:var(--muted)}
+.timeline h3{font-size:1.35rem}
+.timeline .org{color:var(--accent);font-weight:700}
+.timeline p,.timeline ul{margin:.5rem 0 0;color:var(--muted);max-width:42rem}
+.timeline ul{padding-left:1.1rem;display:grid;gap:.4rem}
+.timeline strong a{color:var(--ink)}
+@media(max-width:560px){.timeline > li{grid-template-columns:minmax(0,1fr);gap:.3rem}}
 
-/* experience timeline: newest first, order is meaningful */
-.timeline { list-style: none; margin: 0; padding: 0; display: grid; gap: 2rem; }
-.timeline li { display: grid; grid-template-columns: 9rem minmax(0, 1fr); gap: 1.5rem; }
-.timeline time { font: 500 .8125rem/1.6 var(--mono); color: var(--muted); font-variant-numeric: tabular-nums; padding-top: .2rem; }
-.timeline h3 { font: 700 1.15rem/1.3 var(--display); }
-.timeline .org { color: var(--accent); font-weight: 600; }
-.timeline p { margin: .4rem 0 0; color: var(--muted); max-width: 38rem; }
-@media (max-width: 560px) { .timeline li { grid-template-columns: minmax(0, 1fr); gap: .25rem; } }
+.cert{display:flex;gap:1rem;align-items:flex-start;background:var(--card);border:1.5px solid var(--ink);border-radius:14px;padding:1.3rem;max-width:42rem}
+.cert .badge{flex:none;width:3rem;height:3rem;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:var(--accent-ink);font:700 1rem/1 var(--display)}
+.cert h3{font-size:1.25rem}.cert p{margin:.3rem 0 0;color:var(--muted)}
+.cert .links{display:flex;gap:1rem;flex-wrap:wrap;margin-top:.6rem;font-weight:600}
 
-/* contact */
-.contact-card { background: var(--ink); color: var(--bg); border-radius: 16px; padding: clamp(1.75rem, 5vw, 3rem); display: grid; gap: 1.5rem; }
-.contact-card h2 { color: var(--bg); margin: 0; }
-.contact-card p { margin: 0; opacity: .8; max-width: 34rem; }
-.email-row { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; }
-.email { font: 500 clamp(1rem, 2.6vw, 1.35rem)/1.3 var(--mono); user-select: all; overflow-wrap: anywhere; }
-.copy {
-  font: 600 .875rem/1 var(--body); padding: .6rem 1rem; border-radius: 999px; cursor: pointer;
-  border: 1px solid color-mix(in srgb, var(--bg) 40%, transparent); background: transparent; color: var(--bg);
-}
-.socials { display: flex; flex-wrap: wrap; gap: 1.25rem; }
-.socials a { color: var(--bg); font-weight: 600; }
-
-footer { padding-block: 2.5rem; color: var(--muted); font-size: .875rem; }
-footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .5rem; }
+.contact{background:var(--ink);color:var(--bg);border-radius:18px;padding:clamp(1.8rem,5vw,3.5rem);display:grid;gap:1.4rem}
+.contact h2{font-size:clamp(2.2rem,6vw,4rem)}
+.contact h2 em{color:var(--accent);font-weight:400}
+.contact p{margin:0;opacity:.8;max-width:36rem}
+.email-row{display:flex;flex-wrap:wrap;gap:.8rem;align-items:center}
+.email{font:500 clamp(1rem,2.6vw,1.4rem)/1.3 var(--mono);overflow-wrap:anywhere;user-select:all}
+.copy{font:600 .85rem/1 var(--body);padding:.65rem 1rem;border-radius:8px;cursor:pointer;border:1px solid color-mix(in srgb,var(--bg) 40%,transparent);background:transparent;color:var(--bg)}
+.socials{display:flex;gap:1.3rem;flex-wrap:wrap}.socials a{font-weight:600}
+footer{position:relative;z-index:1;padding-block:2rem;color:var(--muted);font-size:.85rem}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem}
 </style>
-
 </head>
 <body>
-<style>
-.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: 1.5rem; margin-top: 2.25rem; max-width: 44rem; }
-.stats div { border-top: 2px solid var(--accent); padding-top: .75rem; }
-.stats strong { display: block; font: 800 clamp(1.8rem, 4vw, 2.4rem)/1 var(--display); letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
-.stats span { display: block; margin-top: .4rem; color: var(--muted); font-size: .9rem; line-height: 1.4; }
-.thumb { text-transform: none; letter-spacing: 0; padding: 1rem; text-align: center; line-height: 1.6; }
-.thumb b { font-weight: 500; color: var(--ink); }
-.project .meta { font: 500 .75rem/1.4 var(--mono); color: var(--accent); text-transform: uppercase; letter-spacing: .06em; }
-.project ul { margin: 0; padding-left: 1.1rem; color: var(--muted); font-size: .95rem; display: grid; gap: .3rem; }
-.timeline .via { color: var(--muted); font-weight: 400; }
-.projects { grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); }
-.project:last-child:nth-child(odd) { grid-column: 1 / -1; }
-.timeline ul { margin: .5rem 0 0; padding-left: 1.1rem; color: var(--muted); max-width: 40rem; display: grid; gap: .3rem; }
-.client { display: inline-flex; align-items: center; gap: .6rem; flex-wrap: wrap; text-decoration: none; font: 500 .8125rem/1.3 var(--mono); color: var(--accent); }
-.client:hover .dom { text-decoration: underline; }
-.plate { display: inline-flex; align-items: center; height: 2rem; padding: .3rem .6rem; border-radius: 6px; background: #FFFFFF; border: 1px solid var(--line); }
-.plate.dark { background: #14181F; border-color: #14181F; }
-.plate img { height: 100%; width: auto; max-width: 9rem; object-fit: contain; display: block; }
-.timeline a.org { text-decoration: none; }
-.timeline a.org:hover, .timeline li a:hover { text-decoration: underline; }
-.certs { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; }
-.cert { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 1rem; align-items: start; padding: 1.25rem; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); max-width: 40rem; }
-.cert .badge { width: 2.75rem; height: 2.75rem; border-radius: 50%; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent); font: 700 1rem/1 var(--display); }
-.cert h3 { font: 700 1.15rem/1.3 var(--display); }
-.cert p { margin: .3rem 0 0; color: var(--muted); }
-.cert .links { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: .6rem; font-weight: 600; font-size: .95rem; }
-</style>
-
-<header class="bar">
-  <div class="wrap">
-    <a class="brand" href="#top">Jibran<span>.</span></a>
-    <nav class="nav" aria-label="Sections">
-      <a href="#about">About</a>
-      <a href="#skills">Skills</a>
-      <a href="#projects">Projects</a>
-      <a href="#experience">Experience</a>
-      <a href="#certifications">Certifications</a>
-      <a href="#contact">Contact</a>
-    </nav>
-  </div>
-</header>
+<header class="bar"><div class="wrap">
+  <a class="brand" href="#top">Jibran<i>.</i></a>
+  <nav class="nav" aria-label="Sections">
+    <a href="#ask">Ask</a><a href="#about">About</a><a href="#work">Work</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#contact">Contact</a>
+  </nav>
+</div></header>
 
 <main id="top">
-  <div class="hero wrap">
-    <p class="eyebrow">Lahore, Pakistan · Open to remote or relocation</p>
-    <h1>Hi, I'm Jibran Ali.<br><em>I build products, growth systems and AI.</em></h1>
-    <p class="lede">Senior product engineer with nearly 5 years across Go, Python, TypeScript and Rails. I'm on Doodle's growth team building microservices on Kafka and Kubernetes, and before that I designed RAG and self-hosted LLM systems on AWS.</p>
-    <div class="actions">
-      <a class="btn primary" href="#projects">See my work</a>
-      <a class="btn ghost" href="#contact">Get in touch</a>
+  <div class="wrap hero" id="ask">
+    <div>
+      <p class="status">Lahore · open to remote &amp; relocation</p>
+      <h1>I build products, growth systems and <em>AI</em> that ship.</h1>
+      <p class="lede">Senior product engineer with nearly 5 years across Go, Python, TypeScript and Rails. On Doodle's growth team I build Kafka and Kubernetes microservices; before that I designed RAG and self-hosted LLM systems on AWS.</p>
+      <div class="actions">
+        <a class="btn primary" href="#work">See my work</a>
+        <a class="btn ghost" href="Jibran_Ali_CV.pdf" target="_blank" rel="noopener">Download CV</a>
+      </div>
     </div>
+
+    <section class="chat" aria-label="Ask my CV">
+      <div class="chat-head"><div class="dots" aria-hidden="true"><span></span><span></span><span></span></div><span>ask-jibran <b>/ cited answers</b></span></div>
+      <div class="log" id="log" aria-live="polite">
+        <div class="msg bot"><div class="text">Hi! I'm a small RAG app built over Jibran's CV. Ask about his experience, projects or skills. Every answer shows its sources, and if the CV doesn't say, I'll tell you instead of guessing.</div></div>
+      </div>
+      <div class="suggest" id="suggest">
+        <button type="button">Which databases has he used?</button>
+        <button type="button">What did he build at Perpetual Intelligence?</button>
+        <button type="button">What is his Kafka experience?</button>
+        <button type="button">How did he reduce API latency?</button>
+      </div>
+      <form class="ask" id="form" autocomplete="off">
+        <input id="q" name="q" type="text" maxlength="300" placeholder="Ask about experience, skills, projects…" aria-label="Your question" required>
+        <button id="go" type="submit">Ask</button>
+      </form>
+      <p class="fine">Answers come only from the CV. <a href="https://github.com/half-blood-king/ask-jibran" target="_blank" rel="noopener">How it works ↗</a></p>
+    </section>
   </div>
 
-  <section class="block" id="about">
-    <div class="wrap grid">
-      <p class="label">About</p>
-      <div class="prose">
-        <h2>From database schema to production</h2>
+  <div class="marquee" aria-hidden="true"><div>
+    <span>Go</span><span>Spring Boot</span><span>Kafka</span><span>Kubernetes</span><span>FastAPI</span><span>Next.js</span><span>RAG</span><span>MCP</span><span>PostgreSQL</span><span>Redis</span><span>Rails</span><span>GrowthBook</span>
+    <span>Go</span><span>Spring Boot</span><span>Kafka</span><span>Kubernetes</span><span>FastAPI</span><span>Next.js</span><span>RAG</span><span>MCP</span><span>PostgreSQL</span><span>Redis</span><span>Rails</span><span>GrowthBook</span>
+  </div></div>
+
+  <section class="block" id="about"><div class="wrap">
+    <div class="sec-head"><span class="n">01</span><h2>From schema to production</h2></div>
+    <div class="about">
+      <div>
         <p>I work as a senior engineer at CodingCops, embedded with client teams on long-term engagements. Today I'm a product engineer on Doodle's growth team: Go and Spring Boot microservices on Kafka and Kubernetes, Iterable and Intercom integrations, GrowthBook experiments, and the CI/CD pipeline that ships to production every day.</p>
         <p>Before that I built an enterprise AI governance platform on FastAPI, Go and Next.js: a RAG system on pgvector, MCP servers, LLM guardrails, and self-hosted inference with Ollama and vLLM on AWS EKS. I use Claude, coding agents and n8n daily, mentor engineers, and review code for quality and security.</p>
-        <div class="stats">
-          <div><strong>~5 yrs</strong><span>professional full-stack experience</span></div>
-          <div><strong>35%</strong><span>lower API latency from PostgreSQL and Redis work</span></div>
-          <div><strong>+10%</strong><span>user retention from growth work at Doodle</span></div>
-          <div><strong>Daily</strong><span>production deploys through a CI/CD pipeline I own</span></div>
-        </div>
+      </div>
+      <div class="stats">
+        <div class="stat"><strong>~5 yrs</strong><span>professional full-stack experience</span></div>
+        <div class="stat"><strong>35%</strong><span>lower API latency from PostgreSQL and Redis work</span></div>
+        <div class="stat"><strong>+10%</strong><span>user retention from growth work at Doodle</span></div>
+        <div class="stat"><strong>Daily</strong><span>production deploys through a CI/CD pipeline I own</span></div>
       </div>
     </div>
-  </section>
+  </div></section>
 
-  <section class="block" id="skills">
-    <div class="wrap grid">
-      <p class="label">Skills</p>
-      <div>
-        <h2>What I work with</h2>
-        <div class="skillsets">
-          <div>
-            <h3>AI and LLMs</h3>
-            <ul class="chips"><li>RAG</li><li>MCP</li><li>AI agents</li><li>Claude</li><li>n8n</li><li>pgvector</li><li>Guardrails</li><li>Ollama</li><li>vLLM</li><li>OpenAI</li><li>Gemini</li><li>Portkey</li></ul>
-          </div>
-          <div>
-            <h3>Backend</h3>
-            <ul class="chips"><li>Go</li><li>Python</li><li>FastAPI</li><li>Django</li><li>Spring Boot</li><li>Kafka</li><li>Ruby on Rails</li><li>Node.js</li><li>NestJS</li><li>Express</li><li>GraphQL</li></ul>
-          </div>
-          <div>
-            <h3>Cloud and DevOps</h3>
-            <ul class="chips"><li>Kubernetes</li><li>AWS EKS</li><li>ECS / Fargate</li><li>Docker</li><li>CI/CD</li><li>GitHub Actions</li><li>SonarQube</li><li>CodeRabbit</li><li>CloudWatch</li><li>Cloudflare Workers</li></ul>
-          </div>
-          <div>
-            <h3>Frontend</h3>
-            <ul class="chips"><li>Next.js App Router</li><li>React</li><li>TypeScript</li><li>Server Components</li><li>Tailwind CSS</li><li>Figma</li><li>Electron</li></ul>
-          </div>
-          <div>
-            <h3>Growth</h3>
-            <ul class="chips"><li>GrowthBook</li><li>A/B testing</li><li>Iterable</li><li>Intercom</li><li>Referral systems</li></ul>
-          </div>
-          <div>
-            <h3>Data</h3>
-            <ul class="chips"><li>PostgreSQL</li><li>Redis</li><li>Query tuning</li><li>Indexing</li></ul>
-          </div>
-          <div>
-            <h3>Security and access</h3>
-            <ul class="chips"><li>ABAC</li><li>ReBAC</li><li>SpiceDB</li><li>Microsoft Entra</li><li>JWT</li><li>Stripe</li></ul>
-          </div>
-        </div>
-      </div>
+  <section class="block" id="work"><div class="wrap">
+    <div class="sec-head"><span class="n">02</span><h2>Selected work</h2></div>
+    <div class="cases">
+      <article class="case">
+        <div><p class="when">Doodle · Oct 2026 to now</p><div class="flow">product event → <b>Kafka</b><br>→ Go / Spring Boot<br>→ Iterable · Intercom · GrowthBook</div></div>
+        <div><h3>Growth platform</h3>
+          <p>As a product engineer on Doodle's growth team I build the services behind acquisition, activation and retention, from the backend to the UI.</p>
+          <ul><li>Designed and built the referral system</li><li>System design for incoming user traffic across growth services</li><li>GrowthBook experiments; growth work lifted retention by 10%</li><li>End-to-end CI/CD with SonarQube and CodeRabbit, deploying daily</li></ul>
+          <p class="tags">Go · Spring Boot · Kafka · Kubernetes · Iterable · Intercom · GrowthBook</p></div>
+      </article>
+      <article class="case">
+        <div><p class="when">Doodle · May to Oct 2026</p><div class="flow">Next.js App Router<br><b>Server Components</b><br>served from the edge</div></div>
+        <div><h3>My-Time scheduling module</h3>
+          <p>I lead the My-Time module of Doodle, the scheduling platform, owning its component architecture, state and API integration.</p>
+          <ul><li>REST and GraphQL APIs for teams and organizations</li><li>GitHub API integrations</li><li>Cloudflare Workers for speed and reliability</li></ul>
+          <p class="tags">Next.js · React · TypeScript · GraphQL · Cloudflare</p></div>
+      </article>
+      <article class="case">
+        <div><p class="when">Perpetual Intelligence · May 2025 to May 2026</p><div class="flow">user → <b>policy check</b><br>→ model / tool / data<br>traced in Portkey</div></div>
+        <div><h3>AI governance platform</h3>
+          <p>A governance control plane that stops data leakage and policy violations across AI models and agents. I built it end to end on FastAPI, Go, Node.js, Next.js and PostgreSQL.</p>
+          <ul><li>ABAC through Microsoft Entra and ReBAC through SpiceDB</li><li>MCP servers, LLM guardrails and a security proxy for AI coding-agent traffic</li><li>Token, cost and latency dashboards from Portkey; self-hosted inference on Ollama and vLLM</li></ul>
+          <p class="tags">FastAPI · Go · Next.js · SpiceDB · MCP · AWS EKS / ECS</p></div>
+      </article>
+      <article class="case">
+        <div><p class="when">Perpetual Intelligence · May 2025 to May 2026</p><div class="flow">ingest → <b>embed</b><br>→ pgvector → <b>retrieve</b><br>→ answer</div></div>
+        <div><h3>Villa RAG system</h3>
+          <p>A retrieval-augmented generation pipeline that grounds LLM answers in company documents.</p>
+          <ul><li>Document ingestion and embedding pipeline</li><li>Vector retrieval on PostgreSQL with pgvector</li><li>Guardrails on prompts and responses</li></ul>
+          <p class="tags">RAG · pgvector · PostgreSQL · OpenAI · Gemini</p></div>
+      </article>
+      <article class="case">
+        <div><p class="when">NextAgency · 2022 to 2025</p><div class="flow">Rails API → <b>Redis cache</b><br>→ PostgreSQL<br>millions of requests</div></div>
+        <div><h3>NextAgency enterprise SaaS</h3>
+          <p>An agency management system and CRM for health, senior and life insurance agencies. I built features for teams and organizations on its high-traffic Rails and React platform.</p>
+          <ul><li>Cut API latency by 35% and database load by 40% with indexing and Redis caching</li><li>Selling Partner API integrations and real-time campaign analytics</li><li>Automation workflows, SES email campaigns on background jobs, and reporting dashboards</li><li>Led and mentored the team, then handed leadership to a junior I had mentored</li></ul>
+          <p class="tags">Ruby on Rails · React · PostgreSQL · Redis · Sidekiq · AWS SES</p></div>
+      </article>
+      <article class="case">
+        <div><p class="when">Personal project · open source</p><div class="flow">question → <b>guardrails</b><br>→ hybrid retrieval → cited answer<br>abstains when unsure</div></div>
+        <div><h3>Ask Jibran (the chat above)</h3>
+          <p>A small RAG service over my CV with TF-IDF and LSA hybrid retrieval, citations, abstention, input guardrails, an eval harness with held-out sets, and a Gemini, Groq and OpenRouter fallback chain.</p>
+          <ul><li>Eval harness with golden and held-out question sets, reported honestly</li><li>Refuses prompt injection, personal-detail and opinion requests</li></ul>
+          <p class="tags">Python · Starlette · RAG · Vercel · <a href="https://github.com/half-blood-king/ask-jibran" target="_blank" rel="noopener">source on GitHub ↗</a></p></div>
+      </article>
+      <article class="case">
+        <div><p class="when">Final year project · 2022</p><div class="flow">gemstone photo → <b>CNN</b><br>→ real or fake<br>4 stone types</div></div>
+        <div><h3>Gemstone authenticity app</h3>
+          <p>A mobile app that uses a convolutional neural network to tell real gemstones from fakes across four stone types.</p>
+          <ul><li>Collected and labelled the dataset myself</li><li>Trained the CNN image classifier</li></ul>
+          <p class="tags">Deep learning · CNN · Mobile</p></div>
+      </article>
     </div>
-  </section>
+  </div></section>
 
-  <section class="block" id="projects">
-    <div class="wrap grid">
-      <p class="label">Projects</p>
-      <div>
-        <h2>Selected work</h2>
-        <div class="projects">
-          <article class="project">
-            <div class="thumb" aria-hidden="true"><div>product event → <b>Kafka</b> → Go / Spring Boot<br>→ Iterable · Intercom · GrowthBook</div></div>
-            <div class="body">
-              <p class="meta">Doodle · Oct 2026 to now</p>
-              <a class="client" href="https://doodle.com/en/" target="_blank" rel="noopener"><span class="plate dark"><img src="https://images.ctfassets.net/p24lh3qexxeo/7wMg3AVtgUBp8FxrBOmpG/29854c6a76d0ba46d692024bf2d95e24/logo-white.svg" alt="Doodle logo" loading="lazy" onerror="this.parentNode.hidden=true"></span><span class="dom">doodle.com ↗</span></a>
-              <h3>Growth platform</h3>
-              <p>As a product engineer on Doodle's growth team I build the services behind acquisition, activation and retention, from the backend to the UI.</p>
-              <ul>
-                <li>Designed and built the referral system</li>
-                <li>System design for incoming user traffic across growth services</li>
-                <li>GrowthBook experiments; growth work lifted retention by 10%</li>
-                <li>End-to-end CI/CD with SonarQube and CodeRabbit, deploying daily</li>
-              </ul>
-              <p class="tags">Go · Spring Boot · Kafka · Kubernetes · Iterable · Intercom · GrowthBook</p>
-            </div>
-          </article>
-          <article class="project">
-            <div class="thumb" aria-hidden="true"><div>Next.js App Router · <b>Server Components</b><br>served from the edge</div></div>
-            <div class="body">
-              <p class="meta">Doodle · May to Oct 2026</p>
-              <a class="client" href="https://doodle.com/en/" target="_blank" rel="noopener"><span class="plate dark"><img src="https://images.ctfassets.net/p24lh3qexxeo/7wMg3AVtgUBp8FxrBOmpG/29854c6a76d0ba46d692024bf2d95e24/logo-white.svg" alt="Doodle logo" loading="lazy" onerror="this.parentNode.hidden=true"></span><span class="dom">doodle.com ↗</span></a>
-              <h3>My-Time scheduling module</h3>
-              <p>I lead the My-Time module of Doodle, the scheduling platform, owning its component architecture, state and API integration.</p>
-              <ul>
-                <li>REST and GraphQL APIs for teams and organizations</li>
-                <li>GitHub API integrations</li>
-                <li>Cloudflare Workers for speed and reliability</li>
-              </ul>
-              <p class="tags">Next.js · React · TypeScript · GraphQL · Cloudflare</p>
-            </div>
-          </article>
-          <article class="project">
-            <div class="thumb" aria-hidden="true"><div>user → <b>policy check</b> → model / tool / data<br>traced in Portkey</div></div>
-            <div class="body">
-              <p class="meta">Perpetual Intelligence · May 2025 to May 2026</p>
-              <a class="client" href="https://www.perpetual-intelligence.com/" target="_blank" rel="noopener"><span class="plate"><img src="https://www.perpetual-intelligence.com/images/logo-horizontal.png" alt="Perpetual Intelligence logo" loading="lazy" onerror="this.parentNode.hidden=true"></span><span class="dom">perpetual-intelligence.com ↗</span></a>
-              <h3>AI governance platform</h3>
-              <p>Perpetual Intelligence is a governance control plane that stops data leakage and policy violations across AI models and agents. I built the platform end to end on FastAPI, Go, Node.js, Next.js and PostgreSQL.</p>
-              <ul>
-                <li>ABAC through Microsoft Entra and ReBAC through SpiceDB</li>
-                <li>MCP servers, LLM guardrails and a security proxy for AI coding-agent traffic</li>
-                <li>Token, cost and latency dashboards from Portkey; self-hosted inference on Ollama and vLLM</li>
-              </ul>
-              <p class="tags">FastAPI · Go · Next.js · SpiceDB · MCP · AWS EKS / ECS</p>
-            </div>
-          </article>
-          <article class="project">
-            <div class="thumb" aria-hidden="true"><div>ingest → <b>embed</b> → pgvector → <b>retrieve</b> → answer</div></div>
-            <div class="body">
-              <p class="meta">Perpetual Intelligence · May 2025 to May 2026</p>
-              <a class="client" href="https://www.perpetual-intelligence.com/" target="_blank" rel="noopener"><span class="plate"><img src="https://www.perpetual-intelligence.com/images/logo-horizontal.png" alt="Perpetual Intelligence logo" loading="lazy" onerror="this.parentNode.hidden=true"></span><span class="dom">perpetual-intelligence.com ↗</span></a>
-              <h3>Villa RAG system</h3>
-              <p>A retrieval-augmented generation pipeline that grounds LLM answers in company documents.</p>
-              <ul>
-                <li>Document ingestion and embedding pipeline</li>
-                <li>Vector retrieval on PostgreSQL with pgvector</li>
-                <li>Guardrails on prompts and responses</li>
-              </ul>
-              <p class="tags">RAG · pgvector · PostgreSQL · OpenAI · Gemini</p>
-            </div>
-          </article>
-          <article class="project">
-            <div class="thumb" aria-hidden="true"><div>Rails API → <b>Redis cache</b> → PostgreSQL<br>millions of requests</div></div>
-            <div class="body">
-              <p class="meta">NextAgency · 2022 to 2025</p>
-              <a class="client" href="https://nextagency.com/" target="_blank" rel="noopener"><span class="plate"><img src="https://nextagency.com/wp-content/uploads/2025/10/next_agency_logo.svg" alt="NextAgency logo" loading="lazy" onerror="this.parentNode.hidden=true"></span><span class="dom">nextagency.com ↗</span></a>
-              <h3>NextAgency enterprise SaaS</h3>
-              <p>NextAgency is an agency management system and CRM for health, senior and life insurance agencies. I built features for teams and organizations on its high-traffic Rails and React platform.</p>
-              <ul>
-                <li>Cut API latency by 35% and database load by 40% with indexing and Redis caching</li>
-                <li>Selling Partner API integrations and real-time campaign analytics</li>
-                <li>Automation workflows, SES email campaigns on background jobs, and reporting dashboards</li>
-                <li>Led and mentored the team, then handed leadership to a junior I had mentored</li>
-              </ul>
-              <p class="tags">Ruby on Rails · React · PostgreSQL · Redis · Sidekiq · AWS SES</p>
-            </div>
-          </article>
-          <article class="project">
-            <div class="thumb" aria-hidden="true"><div>gemstone photo → <b>CNN</b> → real or fake<br>4 stone types</div></div>
-            <div class="body">
-              <p class="meta">Final year project · 2022</p>
-              <h3>Gemstone authenticity app</h3>
-              <p>A mobile app that uses a convolutional neural network to tell real gemstones from fakes across four stone types.</p>
-              <ul>
-                <li>Collected and labelled the dataset myself</li>
-                <li>Trained the CNN image classifier</li>
-              </ul>
-              <p class="tags">Deep learning · CNN · Mobile</p>
-            </div>
-          </article>
-        </div>
-      </div>
+  <section class="block" id="skills"><div class="wrap">
+    <div class="sec-head"><span class="n">03</span><h2>What I work with</h2></div>
+    <div class="skills">
+      <div><h3>AI and LLMs</h3><ul class="chips"><li>RAG</li><li>MCP</li><li>AI agents</li><li>Claude</li><li>n8n</li><li>pgvector</li><li>Guardrails</li><li>Ollama</li><li>vLLM</li><li>OpenAI</li><li>Gemini</li><li>Portkey</li></ul></div>
+      <div><h3>Backend</h3><ul class="chips"><li>Go</li><li>Python</li><li>FastAPI</li><li>Django</li><li>Spring Boot</li><li>Kafka</li><li>Ruby on Rails</li><li>Node.js</li><li>NestJS</li><li>Express</li><li>GraphQL</li></ul></div>
+      <div><h3>Cloud and DevOps</h3><ul class="chips"><li>Kubernetes</li><li>AWS EKS</li><li>ECS / Fargate</li><li>Docker</li><li>CI/CD</li><li>GitHub Actions</li><li>SonarQube</li><li>CodeRabbit</li><li>CloudWatch</li><li>Cloudflare Workers</li></ul></div>
+      <div><h3>Frontend</h3><ul class="chips"><li>Next.js App Router</li><li>React</li><li>TypeScript</li><li>Server Components</li><li>Tailwind CSS</li><li>Figma</li><li>Electron</li></ul></div>
+      <div><h3>Growth</h3><ul class="chips"><li>GrowthBook</li><li>A/B testing</li><li>Iterable</li><li>Intercom</li><li>Referral systems</li></ul></div>
+      <div><h3>Data</h3><ul class="chips"><li>PostgreSQL</li><li>Redis</li><li>Query tuning</li><li>Indexing</li></ul></div>
+      <div><h3>Security and access</h3><ul class="chips"><li>ABAC</li><li>ReBAC</li><li>SpiceDB</li><li>Microsoft Entra</li><li>JWT</li><li>Stripe</li></ul></div>
     </div>
-  </section>
+  </div></section>
 
-  <section class="block" id="experience">
-    <div class="wrap grid">
-      <p class="label">Experience</p>
-      <div>
-        <h2>Where I've worked</h2>
-        <ol class="timeline">
-          <li>
-            <time>Apr 2022 to now</time>
-            <div>
-              <h3>Senior Software Engineer</h3>
-              <span class="org">CodingCops</span> <span class="via">· software consultancy, Lahore</span>
-              <ul>
-                <li><strong><a href="https://doodle.com/en/" target="_blank" rel="noopener">Doodle</a></strong> (May 2026 to now): product engineer on the growth team since Oct 2026, building Go and Spring Boot microservices on Kafka and Kubernetes, the referral system, GrowthBook experiments and Iterable/Intercom journeys, and owning CI/CD with daily deploys. Before that, led the Next.js My-Time module.</li>
-                <li><strong><a href="https://www.perpetual-intelligence.com/" target="_blank" rel="noopener">Perpetual Intelligence</a></strong> (May 2025 to May 2026): built the AI governance platform on FastAPI, Go and Next.js, designed its RAG system, ran Ollama and vLLM, and owned DevOps on AWS EKS and ECS.</li>
-                <li><strong><a href="https://nextagency.com/" target="_blank" rel="noopener">NextAgency</a></strong> (Apr 2022 to May 2025): Rails and React features for systems serving millions of requests. Cut API latency by 35% and database load by 40%, built Selling Partner API integrations and SES campaigns, and led and mentored the team before handing leadership to a junior engineer I had mentored.</li>
-              </ul>
-            </div>
-          </li>
-          <li>
-            <time>2023 to 2025</time>
-            <div>
-              <h3>Software Engineer, contract</h3>
-              <span class="org">PentaNova LLC</span> <span class="via">· part-time</span>
-              <p>Built backend services in Node.js (Express) and Django, and an Electron desktop app.</p>
-            </div>
-          </li>
-          <li>
-            <time>May to Aug 2025</time>
-            <div>
-              <h3>Laravel Instructor, part-time</h3>
-              <span class="org">NAVTTC</span> <span class="via">· government training program</span>
-              <p>Taught Laravel to students on weekends.</p>
-            </div>
-          </li>
-          <li>
-            <time>2022</time>
-            <div>
-              <h3>BS Computer Science</h3>
-              <span class="org">Bahria University, Lahore</span>
-              <p>CGPA 3.7 / 4.0. Final year project: CNN gemstone classifier.</p>
-            </div>
-          </li>
-          <li>
-            <time>2020</time>
-            <div>
-              <h3>WordPress Intern</h3>
-              <span class="org">Zedmetrics</span>
-              <p>Built and customized WordPress sites over three months.</p>
-            </div>
-          </li>
-        </ol>
-      </div>
-    </div>
-  </section>
+  <section class="block" id="experience"><div class="wrap">
+    <div class="sec-head"><span class="n">04</span><h2>Where I've worked</h2></div>
+    <ol class="timeline">
+      <li><time>Apr 2022 to now</time><div>
+        <h3>Senior Software Engineer</h3><span class="org">CodingCops</span> · software consultancy, Lahore
+        <ul>
+          <li><strong><a href="https://doodle.com/en/" target="_blank" rel="noopener">Doodle</a></strong> (May 2026 to now): product engineer on the growth team since Oct 2026, building Go and Spring Boot microservices on Kafka and Kubernetes, the referral system, GrowthBook experiments and Iterable/Intercom journeys, and owning CI/CD with daily deploys. Before that, led the Next.js My-Time module.</li>
+          <li><strong><a href="https://www.perpetual-intelligence.com/" target="_blank" rel="noopener">Perpetual Intelligence</a></strong> (May 2025 to May 2026): built the AI governance platform on FastAPI, Go and Next.js, designed its RAG system, ran Ollama and vLLM, and owned DevOps on AWS EKS and ECS.</li>
+          <li><strong><a href="https://nextagency.com/" target="_blank" rel="noopener">NextAgency</a></strong> (Apr 2022 to May 2025): Rails and React features for systems serving millions of requests. Cut API latency by 35% and database load by 40%, built Selling Partner API integrations and SES campaigns, and led and mentored the team.</li>
+        </ul></div></li>
+      <li><time>2023 to 2025</time><div><h3>Software Engineer, contract</h3><span class="org">PentaNova LLC</span> · part-time<p>Built backend services in Node.js (Express) and Django, and an Electron desktop app.</p></div></li>
+      <li><time>May to Aug 2025</time><div><h3>Laravel Instructor, part-time</h3><span class="org">NAVTTC</span> · government training program<p>Taught Laravel to students on weekends.</p></div></li>
+      <li><time>2022</time><div><h3>BS Computer Science</h3><span class="org">Bahria University, Lahore</span><p>CGPA 3.7 / 4.0. Final year project: CNN gemstone classifier.</p></div></li>
+      <li><time>2020</time><div><h3>WordPress Intern</h3><span class="org">Zedmetrics</span><p>Built and customized WordPress sites over three months.</p></div></li>
+    </ol>
 
-  <section class="block" id="certifications">
-    <div class="wrap grid">
-      <p class="label">Certifications</p>
-      <div>
-        <h2>Courses and certificates</h2>
-        <ul class="certs">
-          <li class="cert">
-            <span class="badge" aria-hidden="true">HF</span>
-            <div>
-              <h3>Hugging Face Agents Course</h3>
-              <p>Certificate of Excellence · Hugging Face · <time datetime="2026-10-28">Oct 2026</time></p>
-              <div class="links">
-                <a href="Hugging_Face_Agents_Course_Certificate.pdf" target="_blank" rel="noopener">View certificate (PDF)</a>
-                <a href="https://huggingface.co/learn/agents-course" target="_blank" rel="noopener">About the course ↗</a>
-              </div>
-            </div>
-          </li>
-        </ul>
-      </div>
-    </div>
-  </section>
+    <div class="sec-head" style="margin-top:3rem"><span class="n">05</span><h2>Certificates</h2></div>
+    <div class="cert"><span class="badge" aria-hidden="true">HF</span><div>
+      <h3>Hugging Face Agents Course</h3>
+      <p>Certificate of Excellence · Hugging Face · <time datetime="2026-10-28">Oct 2026</time></p>
+      <div class="links"><a href="Hugging_Face_Agents_Course_Certificate.pdf" target="_blank" rel="noopener">View certificate (PDF)</a><a href="https://huggingface.co/learn/agents-course" target="_blank" rel="noopener">About the course ↗</a></div>
+    </div></div>
+  </div></section>
 
-  <section class="block" id="contact">
-    <div class="wrap">
-      <div class="contact-card">
-        <h2>Let's work together</h2>
-        <p>I'm open to remote roles and relocation. If you're hiring or have a project in mind, email me and I'll get back to you.</p>
-        <div class="email-row">
-          <span class="email" id="email">jibrann.ali@gmail.com</span>
-          <button class="copy" id="copy-email" type="button">Copy email</button>
-        </div>
-        <div class="socials">
-          <a href="https://github.com/half-blood-king" target="_blank" rel="noopener">GitHub</a>
-          <a href="Jibran_Ali_CV.pdf" target="_blank" rel="noopener">View CV (PDF)</a>
-        </div>
-      </div>
+  <section class="block" id="contact" style="border-bottom:0"><div class="wrap">
+    <div class="contact">
+      <h2>Let's build <em>something.</em></h2>
+      <p>I'm open to remote roles and relocation. If you're hiring or have a project in mind, email me and I'll get back to you.</p>
+      <div class="email-row"><span class="email" id="email">jibrann.ali@gmail.com</span><button class="copy" id="copy-email" type="button">Copy email</button></div>
+      <div class="socials"><a href="https://github.com/half-blood-king" target="_blank" rel="noopener">GitHub</a><a href="Jibran_Ali_CV.pdf" target="_blank" rel="noopener">View CV (PDF)</a></div>
     </div>
-  </section>
+  </div></section>
 </main>
 
-<footer>
-  <div class="wrap">
-    <span>© <span id="year">2026</span> Jibran Ali</span>
-    <a href="#top">Back to top</a>
-  </div>
-</footer>
+<footer><div class="wrap"><span>© <span id="year">2026</span> Jibran Ali</span><a href="#top">Back to top</a></div></footer>
 
 <script>
-  document.getElementById('year').textContent = new Date().getFullYear();
-  const btn = document.getElementById('copy-email');
-  btn.addEventListener('click', () => {
-    const text = document.getElementById('email').textContent.trim();
-    const done = () => { btn.textContent = 'Copied'; setTimeout(() => (btn.textContent = 'Copy email'), 1800); };
-    const fallback = () => {
-      const r = document.createRange(); r.selectNodeContents(document.getElementById('email'));
-      const s = getSelection(); s.removeAllRanges(); s.addRange(r); btn.textContent = 'Selected, press Ctrl+C';
-    };
-    try { navigator.clipboard.writeText(text).then(done, fallback); } catch (e) { fallback(); }
-  });
+const API = "https://ask-jibran-psi.vercel.app/ask";
+const log = document.getElementById("log"), form = document.getElementById("form"), q = document.getElementById("q"), go = document.getElementById("go"), suggest = document.getElementById("suggest");
+
+function add(cls, html) {
+  const d = document.createElement("div"); d.className = "msg " + cls; d.innerHTML = html;
+  log.appendChild(d); log.scrollTop = log.scrollHeight; return d;
+}
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+async function ask(text) {
+  text = text.trim(); if (!text) return;
+  suggest.hidden = true;
+  add("me", esc(text));
+  const wait = add("bot", '<span class="typing"><i></i><i></i><i></i></span>');
+  go.disabled = true; q.value = "";
+  const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 20000);
+  try {
+    const r = await fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ question: text }), signal: ctl.signal });
+    if (r.status === 429) throw new Error("rate");
+    const d = await r.json();
+    if (!r.ok || typeof d.answer !== "string") throw new Error("bad");
+    let h = '<div class="text">' + esc(d.answer) + "</div>";
+    if (d.citations && d.citations.length) {
+      const seen = new Set();
+      h += '<div class="cites">' + d.citations.filter(c => { const k = c.source + c.heading; if (seen.has(k)) return false; seen.add(k); return true; })
+        .map(c => '<span class="cite">' + esc(c.source) + " › " + esc(c.heading) + "</span>").join("") + "</div>";
+    }
+    const how = d.blocked ? "guardrail" : d.abstained ? "not in my sources" : (d.mode === "llm" ? "AI answer · " + esc(d.provider || "") : "extracted from CV");
+    h += '<div class="meta">' + how + (d.latency_ms ? " · " + Math.round(d.latency_ms) + " ms" : "") + "</div>";
+    wait.innerHTML = h; if (d.abstained || d.blocked) wait.classList.add("warn");
+  } catch (e) {
+    wait.classList.add("warn");
+    wait.innerHTML = '<div class="text">' + (e.message === "rate" ? "Too many questions for a moment. Please try again in a minute." : "I couldn't reach the service just now. Please try again, or email Jibran directly.") + "</div>";
+  } finally { clearTimeout(t); go.disabled = false; log.scrollTop = log.scrollHeight; }
+}
+form.addEventListener("submit", e => { e.preventDefault(); ask(q.value); });
+suggest.addEventListener("click", e => { if (e.target.tagName === "BUTTON") ask(e.target.textContent); });
+
+document.getElementById("year").textContent = new Date().getFullYear();
+const btn = document.getElementById("copy-email");
+btn.addEventListener("click", () => {
+  const text = document.getElementById("email").textContent.trim();
+  const done = () => { btn.textContent = "Copied"; setTimeout(() => (btn.textContent = "Copy email"), 1800); };
+  const fallback = () => { const r = document.createRange(); r.selectNodeContents(document.getElementById("email")); const s = getSelection(); s.removeAllRanges(); s.addRange(r); btn.textContent = "Selected, press Ctrl+C"; };
+  try { navigator.clipboard.writeText(text).then(done, fallback); } catch (e) { fallback(); }
+});
 </script>
 </body>
 </html>
