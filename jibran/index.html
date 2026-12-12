@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Jibran Ali, senior pi-shaped engineer in Lahore: deep in backend and growth systems and in applied AI, broad across frontend, cloud and data. Ask my CV anything.">
+<meta name="description" content="Jibran Ali, senior pi-shaped engineer in Lahore: deep in AI engineering and full-stack product work, solid on DevOps and data. Ask my CV anything.">
 <meta property="og:title" content="Jibran Ali, senior pi-shaped engineer">
-<meta property="og:description" content="Backend and growth systems, applied AI. Ask anything about Jibran.">
+<meta property="og:description" content="AI engineering and full-stack product work. Ask anything about Jibran.">
 <title>Jibran Ali · Senior pi-shaped engineer</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,7 +13,7 @@
 <style>
 :root{
   --bg:#0A0F1E; --bg2:#0F1630; --panel:#121A38; --panel2:#18224A; --line:#222C55;
-  --text:#E9EDFA; --muted:#98A3C7; --gold:#E6C68E; --gold2:#C9A25E; --teal:#6FE3CF; --rose:#F29BA8; --sky:#8FB6FF;
+  --text:#E9EDFA; --muted:#98A3C7; --gold:#5EEAD0; --gold2:#2FB8A0; --teal:#5EEAD0; --rose:#FF9F8A; --sky:#8FA8FF;
   --display:"Cormorant Garamond","Playfair Display",Georgia,serif; --body:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
 }
 *{box-sizing:border-box}
@@ -21,7 +21,7 @@ html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--text);font:400 1rem/1.65 var(--body);-webkit-font-smoothing:antialiased}
 body::before{content:"";position:fixed;inset:0;pointer-events:none;background:
   radial-gradient(60rem 40rem at 10% -10%,rgba(143,182,255,.10),transparent 60%),
-  radial-gradient(50rem 36rem at 90% 10%,rgba(230,198,142,.07),transparent 60%)}
+  radial-gradient(50rem 36rem at 90% 10%,rgba(94,234,208,.07),transparent 60%)}
 a{color:inherit}
 a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:8px}
 svg.i{width:1.15em;height:1.15em;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
@@ -29,18 +29,18 @@ h1,h2,h3{font-family:var(--display);margin:0;font-weight:600;letter-spacing:-.01
 
 /* top bar */
 .top{position:sticky;top:0;z-index:30;background:rgba(10,15,30,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-.top .in{max-width:90rem;margin:0 auto;padding:.85rem clamp(16px,3vw,40px);display:flex;justify-content:space-between;align-items:center;gap:1rem}
+.top .in{max-width:96rem;margin:0 auto;padding:.85rem clamp(16px,3vw,40px);display:flex;justify-content:space-between;align-items:center;gap:1rem}
 .brand{display:flex;align-items:center;gap:.7rem;text-decoration:none;font:600 1.35rem/1 var(--display)}
 .brand .pi{display:grid;place-items:center;width:2rem;height:2rem;border:1px solid var(--gold2);border-radius:8px;color:var(--gold);font:600 1.15rem/1 var(--display)}
 .top nav{display:flex;gap:1.4rem;font-size:.88rem;font-weight:500}
 .top nav a{text-decoration:none;color:var(--muted)}.top nav a:hover{color:var(--text)}
-.cta{display:inline-flex;align-items:center;gap:.5rem;font:600 .86rem/1 var(--body);text-decoration:none;color:#1B1405;background:linear-gradient(180deg,var(--gold),var(--gold2));padding:.7rem 1rem;border-radius:10px}
+.cta{display:inline-flex;align-items:center;gap:.5rem;font:600 .86rem/1 var(--body);text-decoration:none;color:#04231D;background:linear-gradient(180deg,var(--gold),var(--gold2));padding:.7rem 1rem;border-radius:10px}
 @media(max-width:820px){.top nav{display:none}}
 
 /* layout: content left, chat right (desktop) */
-.layout{position:relative;max-width:90rem;margin:0 auto;padding:0 clamp(16px,3vw,40px);display:grid;grid-template-columns:minmax(0,1fr) 27rem;grid-template-areas:"hero chat" "rest chat";column-gap:clamp(2rem,4vw,4rem)}
+.layout{position:relative;max-width:96rem;margin:0 auto;padding:0 clamp(10px,1.2vw,20px) 0 clamp(16px,3vw,40px);display:grid;grid-template-columns:minmax(0,1fr) 22.5rem;grid-template-areas:"hero chat" "rest chat";column-gap:clamp(2rem,4vw,4rem)}
 .hero{grid-area:hero}.rest{grid-area:rest}
-.chat{grid-area:chat;align-self:start;position:sticky;top:4.6rem;height:calc(100vh - 5.6rem);margin-block:1.2rem}
+.chat{grid-area:chat;align-self:start;position:sticky;top:4.6rem;height:min(36rem,calc(100vh - 7rem));margin-block:1.2rem}
 @media(max-width:1060px){.layout{grid-template-columns:minmax(0,1fr);grid-template-areas:"hero" "chat" "rest"}.chat{position:relative;top:auto;height:36rem}}
 
 /* hero */
@@ -72,7 +72,7 @@ h2{font-size:clamp(2rem,3.8vw,3rem);line-height:1.05;margin:.7rem 0 1.4rem}
 .pi-svg{width:100%;max-width:15rem}
 .pi-list{display:grid;gap:1rem}
 .pi-item{display:grid;grid-template-columns:2.6rem minmax(0,1fr);gap:.9rem;padding:1rem;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
-.pi-item .ic{display:grid;place-items:center;width:2.6rem;height:2.6rem;border-radius:10px;background:rgba(230,198,142,.12);color:var(--gold)}
+.pi-item .ic{display:grid;place-items:center;width:2.6rem;height:2.6rem;border-radius:10px;background:rgba(94,234,208,.12);color:var(--gold)}
 .pi-item h3{font:700 1rem/1.3 var(--body);margin:0}
 .pi-item p{margin:.2rem 0 0;color:var(--muted);font-size:.95rem}
 .pi-item.two .ic{background:rgba(111,227,207,.12);color:var(--teal)}
@@ -95,7 +95,7 @@ h2{font-size:clamp(2rem,3.8vw,3rem);line-height:1.05;margin:.7rem 0 1.4rem}
 /* experience */
 .tl{display:grid;gap:0;border-left:1px solid var(--line);margin-left:.4rem}
 .tl>div{position:relative;padding:0 0 1.6rem 1.6rem}
-.tl>div::before{content:"";position:absolute;left:-5px;top:.5rem;width:9px;height:9px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px rgba(230,198,142,.15)}
+.tl>div::before{content:"";position:absolute;left:-5px;top:.5rem;width:9px;height:9px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px rgba(94,234,208,.15)}
 .tl time{font-size:.8rem;font-weight:600;color:var(--gold);letter-spacing:.05em}
 .tl h3{font:700 1.05rem/1.35 var(--body);margin:.15rem 0 0}
 .tl p{margin:.2rem 0 0;color:var(--muted);font-size:.95rem}
@@ -108,7 +108,7 @@ h2{font-size:clamp(2rem,3.8vw,3rem);line-height:1.05;margin:.7rem 0 1.4rem}
 .sk p{margin:0;color:var(--muted);font-size:.93rem}
 
 /* contact */
-.contact-card{padding:clamp(1.5rem,4vw,2.5rem);border:1px solid var(--gold2);border-radius:22px;background:linear-gradient(135deg,rgba(230,198,142,.10),rgba(143,182,255,.06))}
+.contact-card{padding:clamp(1.5rem,4vw,2.5rem);border:1px solid var(--gold2);border-radius:22px;background:linear-gradient(135deg,rgba(94,234,208,.10),rgba(143,182,255,.06))}
 .contact-card h2{margin:0 0 .6rem}
 .contact-card a.mail{display:inline-flex;align-items:center;gap:.6rem;font:600 clamp(1.05rem,2.4vw,1.4rem)/1.3 var(--body);text-decoration:none;color:var(--gold);overflow-wrap:anywhere}
 footer{padding:1.5rem 0 3rem;color:var(--muted);font-size:.85rem}
@@ -117,7 +117,7 @@ footer{padding:1.5rem 0 3rem;color:var(--muted);font-size:.85rem}
 .chat{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:22px;background:linear-gradient(180deg,var(--panel),#0E1531);overflow:hidden;box-shadow:0 30px 80px -30px rgba(0,0,0,.7)}
 .chead{display:flex;align-items:center;gap:.8rem;padding:1rem 1.1rem;border-bottom:1px solid var(--line);background:rgba(255,255,255,.02)}
 .av{position:relative;width:2.8rem;height:2.8rem;border-radius:50%;flex:none}
-.av img{width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:50% 18%;border:1.5px solid var(--gold2)}
+.av img{width:100%;height:100%;border-radius:50%;object-fit:cover;border:0}
 .av::after{content:"";position:absolute;right:-1px;bottom:-1px;width:.8rem;height:.8rem;border-radius:50%;background:var(--teal);border:2px solid var(--panel)}
 .chead h2{font:700 1.02rem/1.2 var(--body);margin:0}
 .chead p{margin:.1rem 0 0;font-size:.78rem;color:var(--muted)}
@@ -125,12 +125,12 @@ footer{padding:1.5rem 0 3rem;color:var(--muted);font-size:.85rem}
 #log{flex:1;overflow-y:auto;padding:1.1rem;display:flex;flex-direction:column;gap:1rem;scroll-behavior:smooth}
 .m{display:flex;gap:.6rem;max-width:100%}
 .m .badge{display:grid;place-items:center;width:1.9rem;height:1.9rem;border-radius:50%;flex:none;font-size:.7rem}
-.m.bot .badge{background:rgba(230,198,142,.15);color:var(--gold)}
+.m.bot .badge{background:rgba(94,234,208,.15);color:var(--gold)}
 .m.me{flex-direction:row-reverse}
 .m.me .badge{background:rgba(143,182,255,.18);color:var(--sky)}
 .bub{padding:.7rem .9rem;border-radius:16px;font-size:.95rem;line-height:1.55;max-width:calc(100% - 2.6rem);overflow-wrap:anywhere}
 .m.bot .bub{background:var(--panel2);border:1px solid var(--line);border-top-left-radius:4px}
-.m.me .bub{background:linear-gradient(180deg,var(--gold),var(--gold2));color:#1B1405;border-top-right-radius:4px;font-weight:500}
+.m.me .bub{background:linear-gradient(180deg,var(--gold),var(--gold2));color:#04231D;border-top-right-radius:4px;font-weight:500}
 .m.warn .bub{color:var(--muted)}
 .caret::after{content:"";display:inline-block;width:.5em;height:1em;background:var(--gold);margin-left:2px;vertical-align:-.15em;animation:bl 1s steps(2) infinite}
 @keyframes bl{50%{opacity:0}}
@@ -148,7 +148,7 @@ form{display:flex;gap:.5rem;padding:.8rem;border-top:1px solid var(--line);backg
 form input{flex:1;min-width:0;font:400 .97rem var(--body);color:var(--text);background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:.85rem 1rem}
 form input::placeholder{color:#6F7AA0}
 form input:focus{outline:none;border-color:var(--gold2)}
-form button{display:grid;place-items:center;width:3rem;border:0;border-radius:14px;background:linear-gradient(180deg,var(--gold),var(--gold2));color:#1B1405;cursor:pointer}
+form button{display:grid;place-items:center;width:3rem;border:0;border-radius:14px;background:linear-gradient(180deg,var(--gold),var(--gold2));color:#04231D;cursor:pointer}
 form button:disabled{opacity:.5;cursor:wait}
 .fine{margin:0;padding:0 1.1rem .8rem;font-size:.7rem;color:#6F7AA0;text-align:center}
 .fine a{color:var(--muted)}
@@ -203,28 +203,28 @@ dl.spec a{color:var(--gold);text-underline-offset:3px}
 .sk p{color:#CBD3EE}
 @media(max-width:620px){.sk{grid-template-columns:1fr;gap:.2rem}}
 .tl>div::before{border-radius:0;transform:rotate(45deg);box-shadow:none;width:8px;height:8px;left:-4.5px}
-.contact-card{border-radius:0;border:1px solid var(--gold2);background:linear-gradient(135deg,rgba(230,198,142,.07),transparent)}
+.contact-card{border-radius:0;border:1px solid var(--gold2);background:linear-gradient(135deg,rgba(94,234,208,.07),transparent)}
 .btn{border-radius:4px}.cta{border-radius:4px}
 .pill{border-radius:4px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 
 
-.logos{margin:0 0 3.4rem;overflow:hidden;padding:.4rem 0 1.2rem;-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
-.logos .lab{font:600 .68rem/1 var(--body);letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin:0 0 1rem}
-.track{display:flex;gap:1.1rem;width:max-content;animation:slide 40s linear infinite}
-.logos:hover .track{animation-play-state:paused}
-.lg{flex:none;width:270px;height:180px;display:flex;flex-direction:column;text-decoration:none;color:#1A2144;border-radius:16px;background:linear-gradient(160deg,#FFFFFF 0%,#F4F1FF 55%,#EAF3FF 100%);box-shadow:0 1px 0 #fff inset,0 14px 34px -14px rgba(0,0,0,.6);border:1px solid rgba(255,255,255,.7);overflow:hidden;transition:transform .25s,box-shadow .25s}
-.lg:hover{transform:translateY(-4px);box-shadow:0 1px 0 #fff inset,0 20px 40px -14px rgba(143,182,255,.55)}
-.lg .art{flex:1;display:grid;place-items:center;padding:18px 24px 6px}
-.lg img{max-height:96px;max-width:100%;width:auto;object-fit:contain;display:block}
-.lg .cap{display:flex;justify-content:space-between;align-items:center;padding:.6rem 1rem .75rem;font:600 .78rem/1 var(--body);color:#39426B;border-top:1px solid rgba(26,33,68,.08)}
-.lg .cap i{font-style:normal;color:#8A92B8;font-weight:500;font-size:.7rem}
-.lg .cap span:last-child{color:#B07A1C}
+
+.logos{margin:0 0 3.4rem}
+.logos .lab{font:600 .68rem/1 var(--body);letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin:0 0 .9rem}
+.band{background:#EEF2FA;border-radius:14px;padding:1.5rem 0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 90px,#000 calc(100% - 90px),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 90px,#000 calc(100% - 90px),transparent 100%)}
+.track{display:flex;align-items:center;width:max-content;animation:slide 28s linear infinite}
+.band:hover .track{animation-play-state:paused}
+.track>*{flex:none;margin:0 2.6rem;display:flex;align-items:center}
+.track img{height:50px;width:auto;max-width:200px;object-fit:contain;display:block}
+.track .pill-dark{background:#0A0F1E;border-radius:10px;padding:10px 16px}
+.track .pill-dark img{height:30px}
+.track .rnd{border-radius:12px}
 @keyframes slide{to{transform:translateX(-50%)}}
-@media(prefers-reduced-motion:reduce){.track{animation:none;flex-wrap:wrap;width:auto}}
+@media(prefers-reduced-motion:reduce){.track{animation:none;flex-wrap:wrap;width:auto;justify-content:center;gap:1rem 0}}
 </style>
+<link rel="icon" type="image/svg+xml" href="avatar.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
-<link rel="icon" type="image/png" sizes="192x192" href="favicon.png">
 <link rel="apple-touch-icon" href="favicon.png">
 </head>
 <body>
@@ -262,7 +262,7 @@ dl.spec a{color:var(--gold);text-underline-offset:3px}
     <div>
       <span class="pill"><i></i>Open to remote and relocation</span>
       <h1>Senior <em>pi‑shaped</em> engineer.</h1>
-      <p class="lede">I go deep in two areas, <b>backend and growth systems</b> and <b>applied AI</b>, and I'm broad enough across frontend, cloud and data to ship a whole product. Nearly five years, currently on Doodle's growth team.</p>
+      <p class="lede">I go deep in two areas, <b>AI engineering</b> and <b>full-stack product work</b>, with a solid base in DevOps, data and mentoring. Nearly five years, currently on Doodle's growth team.</p>
       <div class="row">
         <a class="btn" href="#work"><svg class="i"><use href="#i-layers"/></svg>See my work</a>
         <a class="btn" href="Jibran_Ali_CV.pdf" target="_blank" rel="noopener"><svg class="i"><use href="#i-dl"/></svg>Download CV</a>
@@ -274,7 +274,7 @@ dl.spec a{color:var(--gold);text-underline-offset:3px}
 
   <aside class="chat" id="chat" aria-label="Ask anything about Jibran">
     <div class="chead">
-      <div class="av"><img src="jibran.jpg" alt=""></div>
+      <div class="av"><img src="avatar.svg" alt=""></div>
       <div><h2>Ask me anything about Jibran</h2><p>Answers come from his CV, with sources</p></div>
       <svg class="i spark" style="width:1.4em;height:1.4em"><use href="#i-spark"/></svg>
     </div>
@@ -293,20 +293,20 @@ dl.spec a{color:var(--gold);text-underline-offset:3px}
   </aside>
 
   <main class="rest">
-    <div class="logos"><p class="lab">Where I have shipped</p><div class="track"><a class="lg" href="https://doodle.com/en/" target="_blank" rel="noopener"><span class="art"><img src="logos/doodle.png" alt="Doodle logo" loading="lazy" style="border-radius:22px;max-height:92px"></span><span class="cap"><span>Doodle <i>Growth team</i></span><span>Visit ↗</span></span></a><a class="lg" href="https://www.perpetual-intelligence.com/" target="_blank" rel="noopener"><span class="art"><img src="https://www.perpetual-intelligence.com/images/logo-horizontal.png" alt="Perpetual Intelligence logo" loading="lazy"></span><span class="cap"><span>Perpetual Intelligence <i>AI lead</i></span><span>Visit ↗</span></span></a><a class="lg" href="https://nextagency.com/" target="_blank" rel="noopener"><span class="art"><img src="https://nextagency.com/wp-content/uploads/2026/05/NextAgency-Logo-1400x217-1.webp" alt="NextAgency logo" loading="lazy"></span><span class="cap"><span>NextAgency <i>Senior engineer</i></span><span>Visit ↗</span></span></a><a class="lg" href="https://django-next-nine.vercel.app/" target="_blank" rel="noopener"><span class="art"><img src="https://django-next-nine.vercel.app/Layer-1.png" alt="Gerfin.net logo" loading="lazy" style="min-height:56px"></span><span class="cap"><span>Gerfin.net <i>Lead engineer</i></span><span>Visit ↗</span></span></a><a class="lg" href="https://www.stkautomotive.co.uk/" target="_blank" rel="noopener"><span class="art"><img src="logos/stk.jpg" alt="STK Automotive logo" loading="lazy"></span><span class="cap"><span>STK Automotive <i>Lead engineer</i></span><span>Visit ↗</span></span></a><a class="lg" href="https://www.jouzu.ai/" target="_blank" rel="noopener"><span class="art"><img src="https://www.jouzu.ai/assets/images/favicon.svg" alt="Jouzu logo" loading="lazy" style="max-height:80px"></span><span class="cap"><span>Jouzu <i>Lead engineer</i></span><span>Visit ↗</span></span></a><a class="lg" aria-hidden="true" tabindex="-1" href="https://doodle.com/en/" target="_blank" rel="noopener"><span class="art"><img src="logos/doodle.png" alt="Doodle logo" loading="lazy" style="border-radius:22px;max-height:92px"></span><span class="cap"><span>Doodle <i>Growth team</i></span><span>Visit ↗</span></span></a><a class="lg" aria-hidden="true" tabindex="-1" href="https://www.perpetual-intelligence.com/" target="_blank" rel="noopener"><span class="art"><img src="https://www.perpetual-intelligence.com/images/logo-horizontal.png" alt="Perpetual Intelligence logo" loading="lazy"></span><span class="cap"><span>Perpetual Intelligence <i>AI lead</i></span><span>Visit ↗</span></span></a><a class="lg" aria-hidden="true" tabindex="-1" href="https://nextagency.com/" target="_blank" rel="noopener"><span class="art"><img src="https://nextagency.com/wp-content/uploads/2026/05/NextAgency-Logo-1400x217-1.webp" alt="NextAgency logo" loading="lazy"></span><span class="cap"><span>NextAgency <i>Senior engineer</i></span><span>Visit ↗</span></span></a><a class="lg" aria-hidden="true" tabindex="-1" href="https://django-next-nine.vercel.app/" target="_blank" rel="noopener"><span class="art"><img src="https://django-next-nine.vercel.app/Layer-1.png" alt="Gerfin.net logo" loading="lazy" style="min-height:56px"></span><span class="cap"><span>Gerfin.net <i>Lead engineer</i></span><span>Visit ↗</span></span></a><a class="lg" aria-hidden="true" tabindex="-1" href="https://www.stkautomotive.co.uk/" target="_blank" rel="noopener"><span class="art"><img src="logos/stk.jpg" alt="STK Automotive logo" loading="lazy"></span><span class="cap"><span>STK Automotive <i>Lead engineer</i></span><span>Visit ↗</span></span></a><a class="lg" aria-hidden="true" tabindex="-1" href="https://www.jouzu.ai/" target="_blank" rel="noopener"><span class="art"><img src="https://www.jouzu.ai/assets/images/favicon.svg" alt="Jouzu logo" loading="lazy" style="max-height:80px"></span><span class="cap"><span>Jouzu <i>Lead engineer</i></span><span>Visit ↗</span></span></a></div></div>
+    <div class="logos"><p class="lab">Where I have shipped</p><div class="band"><div class="track"><span><img class="rnd" src="logos/doodle.png" alt="Doodle" style="height:46px"></span><span class="pill-dark"><img src="https://www.perpetual-intelligence.com/images/logo-horizontal.png" alt="Perpetual Intelligence"></span><span><img src="https://nextagency.com/wp-content/uploads/2026/05/NextAgency-Logo-1400x217-1.webp" alt="NextAgency" style="height:34px"></span><span style="gap:.55rem"><img src="https://django-next-nine.vercel.app/Layer-1.png" alt="" style="height:30px"><b style="font:700 1.5rem/1 var(--body);color:#0F3D2E;letter-spacing:-.01em">Gerfin.net</b></span><span><img src="logos/stk.jpg" alt="STK Automotive" style="height:64px;mix-blend-mode:multiply"></span><span><img src="https://www.jouzu.ai/assets/images/favicon.svg" alt="Jouzu" style="height:46px;width:46px"></span><span aria-hidden="true"><img class="rnd" src="logos/doodle.png" alt="Doodle" style="height:46px"></span><span aria-hidden="true" class="pill-dark"><img src="https://www.perpetual-intelligence.com/images/logo-horizontal.png" alt="Perpetual Intelligence"></span><span aria-hidden="true"><img src="https://nextagency.com/wp-content/uploads/2026/05/NextAgency-Logo-1400x217-1.webp" alt="NextAgency" style="height:34px"></span><span aria-hidden="true"><img src="https://django-next-nine.vercel.app/Layer-1.png" alt="Gerfin.net" style="height:36px;filter:invert(1) brightness(.35)"></span><span aria-hidden="true"><img src="logos/stk.jpg" alt="STK Automotive" style="height:64px;mix-blend-mode:multiply"></span><span aria-hidden="true"><img src="https://www.jouzu.ai/assets/images/favicon.svg" alt="Jouzu" style="height:46px;width:46px"></span></div></div></div>
     <section id="shape">
       <p class="eyebrow">The pi shape</p>
       <h2>Two deep specialities, one wide bar</h2>
       <div class="pi-wrap">
         <svg class="pi-svg" viewBox="0 0 240 220" role="img" aria-label="A pi symbol: a wide crossbar over two legs">
-          <rect x="10" y="20" width="220" height="34" rx="10" fill="#8FB6FF" opacity=".9"/>
-          <rect x="44" y="64" width="50" height="146" rx="10" fill="#E6C68E"/>
-          <rect x="146" y="64" width="50" height="146" rx="10" fill="#6FE3CF"/>
+          <rect x="10" y="20" width="220" height="34" rx="10" fill="#8FA8FF" opacity=".9"/>
+          <rect x="44" y="64" width="50" height="146" rx="10" fill="#FF9F8A"/>
+          <rect x="146" y="64" width="50" height="146" rx="10" fill="#5EEAD0"/>
         </svg>
         <div class="pi-list">
-          <div class="pi-item bar"><span class="ic"><svg class="i"><use href="#i-layers"/></svg></span><div><h3>The bar: breadth</h3><p>Frontend (Next.js, React, TypeScript), cloud and delivery (Kubernetes, AWS, CI/CD), data (PostgreSQL, Redis) and leading and mentoring engineers.</p></div></div>
-          <div class="pi-item one"><span class="ic"></span><div><h3>Leg one: backend and growth systems</h3><p>Go and Spring Boot services on Kafka and Kubernetes, referral and experiment systems, and database work that cut API latency by 35%.</p></div></div>
-          <div class="pi-item two"><span class="ic"><svg class="i"><use href="#i-cpu"/></svg></span><div><h3>Leg two: applied AI</h3><p>RAG on pgvector, MCP servers, guardrails and self-hosted models, built into a real governance product.</p></div></div>
+          <div class="pi-item bar"><span class="ic"><svg class="i"><use href="#i-layers"/></svg></span><div><h3>The bar: breadth</h3><p>DevOps at a moderate level (Kubernetes, AWS, CI/CD), data (PostgreSQL, Redis), and mentoring: 12 junior developers across 3 companies.</p></div></div>
+          <div class="pi-item one"><span class="ic"></span><div><h3>Leg one: full-stack product engineering</h3><p>Next.js and React on the front, Go, Spring Boot, FastAPI and Rails behind it. Page loads cut from 1-2 minutes to under 20 seconds at Doodle; API latency down 35% at NextAgency.</p></div></div>
+          <div class="pi-item two"><span class="ic"><svg class="i"><use href="#i-cpu"/></svg></span><div><h3>Leg two: AI engineering</h3><p>RAG on pgvector, MCP servers, guardrails and self-hosted models in a governance product used by about 20,000 people. Chat latency cut from 3 minutes to under 40 seconds.</p></div></div>
         </div>
       </div>
     </section>
@@ -316,46 +316,46 @@ dl.spec a{color:var(--gold);text-underline-offset:3px}
       <h2>Things I've built</h2>
 
       <article class="entry"><span class="num">i</span>
-        <figure class="plate"><svg viewBox="0 0 320 200" role="img" aria-label="Sketch: events flowing through a queue into services"><g fill="none" stroke="#E6C68E" stroke-width="1.4"><rect x="16" y="26" width="64" height="34"/><rect x="16" y="82" width="64" height="34"/><rect x="16" y="138" width="64" height="34"/><path d="M80 43h42M80 99h42M80 155h42"/><path d="M122 30v140" stroke="#6FE3CF"/><rect x="150" y="62" width="70" height="76" stroke="#8FB6FF"/><path d="M122 100h28M220 100h40"/><circle cx="278" cy="100" r="18" stroke="#6FE3CF"/></g><g font-family="Plus Jakarta Sans,sans-serif" font-size="9" fill="#98A3C7"><text x="24" y="47">sign-up</text><text x="24" y="103">invite</text><text x="24" y="159">purchase</text><text x="158" y="103">Go · Spring</text><text x="266" y="104">push</text><text x="104" y="22">Kafka</text></g></svg><figcaption><b>Fig. 1</b>Sign-up, invite and purchase events through Kafka to the services that act on them.</figcaption></figure>
-        <div><p class="kick">Doodle · Oct 2026 to now</p><h3>Growth platform</h3>
+        <figure class="plate"><svg viewBox="0 0 320 200" role="img" aria-label="Sketch: events flowing through a queue into services"><g fill="none" stroke="#FF9F8A" stroke-width="1.4"><rect x="16" y="26" width="64" height="34"/><rect x="16" y="82" width="64" height="34"/><rect x="16" y="138" width="64" height="34"/><path d="M80 43h42M80 99h42M80 155h42"/><path d="M122 30v140" stroke="#6FE3CF"/><rect x="150" y="62" width="70" height="76" stroke="#8FB6FF"/><path d="M122 100h28M220 100h40"/><circle cx="278" cy="100" r="18" stroke="#6FE3CF"/></g><g font-family="Plus Jakarta Sans,sans-serif" font-size="9" fill="#98A3C7"><text x="24" y="47">sign-up</text><text x="24" y="103">invite</text><text x="24" y="159">purchase</text><text x="158" y="103">Go · Spring</text><text x="266" y="104">push</text><text x="104" y="22">Kafka</text></g></svg><figcaption><b>Fig. 1</b>Sign-up, invite and purchase events through Kafka to the services that act on them.</figcaption></figure>
+        <div><p class="kick">Doodle · Growth team</p><h3>Growth platform</h3>
           <p>I build the services behind sign-up, activation and retention on Doodle's growth team. I designed and built the referral system and did the system design for how incoming user traffic flows through the growth services. I also own the CI/CD pipeline (SonarQube, CodeRabbit), which deploys to production every day.</p>
-          <dl class="spec"><dt>Result</dt><dd>Growth work lifted retention by 10%</dd><dt>Stack</dt><dd>Go, Spring Boot, Kafka, Kubernetes, Iterable, Intercom, GrowthBook</dd></dl></div></article>
+          <dl class="spec"><dt>Numbers</dt><dd>600+ services in the platform; a Kafka backfill brought about 17% of drop-off users back; 80% test coverage gate on new code; dev environments live in about 10 minutes</dd><dt>Billing</dt><dd>Chargebee billing work, including a running per-country billing experiment</dd><dt>Stack</dt><dd>Go, Spring Boot, Kafka, Kubernetes, Chargebee, Iterable, Intercom, GrowthBook</dd><dt>Link</dt><dd><a href="https://doodle.com/en/" target="_blank" rel="noopener">doodle.com ↗</a></dd></dl></div></article>
 
       <article class="entry flip"><span class="num">ii</span>
         <div><p class="kick">Perpetual Intelligence · May 2025 to May 2026</p><h3>AI governance platform</h3>
           <p>A control plane that checks what AI models and agents are allowed to see and do. I built it end to end: access rules through Microsoft Entra (ABAC) and SpiceDB (ReBAC), MCP servers, guardrails on prompts and responses, a security proxy for AI coding-agent traffic, cost and latency dashboards from Portkey, and self-hosted models on Ollama and vLLM. I also owned the DevOps side.</p>
           <p>Inside it I designed the retrieval system, called Villa: documents are ingested, embedded and stored in PostgreSQL with pgvector, and answers are grounded in what gets retrieved.</p>
-          <dl class="spec"><dt>Stack</dt><dd>FastAPI, Go, Next.js, SpiceDB, MCP, pgvector, AWS EKS and ECS</dd></dl></div>
-        <figure class="plate"><svg viewBox="0 0 320 200" role="img" aria-label="Sketch: a request passing a policy gate before reaching a model, tool or data"><g fill="none" stroke="#E6C68E" stroke-width="1.4"><circle cx="40" cy="100" r="16"/><path d="M56 100h58"/><path d="M114 60v80l22-40z" stroke="#6FE3CF" fill="rgba(111,227,207,.12)"/><path d="M136 100h48M184 100l40-46M184 100h40M184 100l40 46"/><rect x="224" y="40" width="72" height="28" stroke="#8FB6FF"/><rect x="224" y="86" width="72" height="28" stroke="#8FB6FF"/><rect x="224" y="132" width="72" height="28" stroke="#8FB6FF"/></g><g font-family="Plus Jakarta Sans,sans-serif" font-size="9" fill="#98A3C7"><text x="26" y="132">user</text><text x="96" y="156">policy</text><text x="238" y="58">model</text><text x="240" y="104">tool</text><text x="240" y="150">data</text></g></svg><figcaption><b>Fig. 2</b>Every request meets a policy check before it reaches a model, tool or data source.</figcaption></figure></article>
+          <dl class="spec"><dt>Numbers</dt><dd>About 20,000 users; RAG and chat latency cut from 3 minutes to under 40 seconds; 4 services; led the AI team for 7 months; mentored 7 juniors</dd><dt>Stack</dt><dd>FastAPI, Go, Next.js, SpiceDB, MCP, pgvector, AWS EKS and ECS</dd><dt>Link</dt><dd><a href="https://www.perpetual-intelligence.com/" target="_blank" rel="noopener">perpetual-intelligence.com ↗</a></dd></dl></div>
+        <figure class="plate"><svg viewBox="0 0 320 200" role="img" aria-label="Sketch: a request passing a policy gate before reaching a model, tool or data"><g fill="none" stroke="#FF9F8A" stroke-width="1.4"><circle cx="40" cy="100" r="16"/><path d="M56 100h58"/><path d="M114 60v80l22-40z" stroke="#6FE3CF" fill="rgba(111,227,207,.12)"/><path d="M136 100h48M184 100l40-46M184 100h40M184 100l40 46"/><rect x="224" y="40" width="72" height="28" stroke="#8FB6FF"/><rect x="224" y="86" width="72" height="28" stroke="#8FB6FF"/><rect x="224" y="132" width="72" height="28" stroke="#8FB6FF"/></g><g font-family="Plus Jakarta Sans,sans-serif" font-size="9" fill="#98A3C7"><text x="26" y="132">user</text><text x="96" y="156">policy</text><text x="238" y="58">model</text><text x="240" y="104">tool</text><text x="240" y="150">data</text></g></svg><figcaption><b>Fig. 2</b>Every request meets a policy check before it reaches a model, tool or data source.</figcaption></figure></article>
 
       <article class="entry"><span class="num">iii</span>
-        <figure class="plate"><svg viewBox="0 0 320 200" role="img" aria-label="Sketch: a week calendar with highlighted slots"><g fill="none" stroke="#2B3766" stroke-width="1"><rect x="20" y="24" width="280" height="152"/><path d="M20 52h280M90 24v152M160 24v152M230 24v152M20 96h280M20 136h280"/></g><g fill="#8FB6FF"><rect x="96" y="58" width="58" height="32" opacity=".85"/><rect x="236" y="102" width="58" height="28" opacity=".6"/></g><rect x="166" y="102" width="58" height="28" fill="none" stroke="#E6C68E" stroke-width="1.4" stroke-dasharray="4 3"/><g font-family="Plus Jakarta Sans,sans-serif" font-size="9" fill="#98A3C7"><text x="40" y="42">Mon</text><text x="110" y="42">Tue</text><text x="180" y="42">Wed</text><text x="250" y="42">Thu</text></g></svg><figcaption><b>Fig. 3</b>Scheduling views in the My-Time module.</figcaption></figure>
+        <figure class="plate"><svg viewBox="0 0 320 200" role="img" aria-label="Sketch: a week calendar with highlighted slots"><g fill="none" stroke="#2B3766" stroke-width="1"><rect x="20" y="24" width="280" height="152"/><path d="M20 52h280M90 24v152M160 24v152M230 24v152M20 96h280M20 136h280"/></g><g fill="#8FA8FF"><rect x="96" y="58" width="58" height="32" opacity=".85"/><rect x="236" y="102" width="58" height="28" opacity=".6"/></g><rect x="166" y="102" width="58" height="28" fill="none" stroke="#FF9F8A" stroke-width="1.4" stroke-dasharray="4 3"/><g font-family="Plus Jakarta Sans,sans-serif" font-size="9" fill="#98A3C7"><text x="40" y="42">Mon</text><text x="110" y="42">Tue</text><text x="180" y="42">Wed</text><text x="250" y="42">Thu</text></g></svg><figcaption><b>Fig. 3</b>Scheduling views in the My-Time module.</figcaption></figure>
         <div><p class="kick">Doodle · May to Oct 2026</p><h3>My-Time scheduling module</h3>
           <p>I led the My-Time part of Doodle's scheduling product: component architecture, state, and the REST and GraphQL integration for teams and organizations. It runs on Next.js server components at the edge, with Cloudflare Workers for speed.</p>
-          <dl class="spec"><dt>Stack</dt><dd>Next.js, TypeScript, GraphQL, Cloudflare Workers</dd></dl></div></article>
+          <dl class="spec"><dt>Numbers</dt><dd>Led a team of 28; page loads cut from 1-2 minutes to under 20 seconds; Doodle serves 30 million people a month</dd><dt>Stack</dt><dd>Next.js, TypeScript, GraphQL, Cloudflare Workers</dd><dt>Link</dt><dd><a href="https://doodle.com/en/" target="_blank" rel="noopener">doodle.com ↗</a></dd></dl></div></article>
 
       <div class="group">PentaNova client products <small>2023 – 2025 · contract, part-time</small></div>
       <div class="trio">
-        <article><svg viewBox="0 0 320 170" role="img" aria-label="Sketch: a spreadsheet filled with company figures"><rect x="16" y="14" width="290" height="26" fill="#18224A" stroke="#2B3766"/><rect x="16" y="40" width="58" height="26" fill="none" stroke="#2B3766"/><rect x="16" y="66" width="58" height="26" fill="none" stroke="#2B3766"/><rect x="16" y="92" width="58" height="26" fill="none" stroke="#2B3766"/><rect x="16" y="118" width="58" height="26" fill="none" stroke="#2B3766"/><rect x="74" y="40" width="58" height="26" fill="none" stroke="#2B3766"/><rect x="74" y="66" width="58" height="26" fill="none" stroke="#2B3766"/><rect x="74" y="92" width="58" height="26" fill="none" stroke="#2B3766"/><rect x="74" y="118" width="58" height="26" fill="none" stroke="#2B3766"/><rect x="132" y="40" width="58" height="26" fill="none" stroke="#2B3766"/><rect x="132" y="66" width="58" height="26" fill="none" stroke="#2B3766"/><rect x="132" y="92" width="58" height="26" fill="none" stroke="#2B3766"/><rect x="132" y="118" width="58" height="26" fill="none" stroke="#2B3766"/><rect x="190" y="40" width="58" height="26" fill="none" stroke="#2B3766"/><rect x="190" y="66" width="58" height="26" fill="none" stroke="#2B3766"/><rect x="190" y="92" width="58" height="26" fill="none" stroke="#2B3766"/><rect x="190" y="118" width="58" height="26" fill="none" stroke="#2B3766"/><rect x="248" y="40" width="58" height="26" fill="none" stroke="#2B3766"/><rect x="248" y="66" width="58" height="26" fill="none" stroke="#2B3766"/><rect x="248" y="92" width="58" height="26" fill="none" stroke="#2B3766"/><rect x="248" y="118" width="58" height="26" fill="none" stroke="#2B3766"/><rect x="132" y="66" width="58" height="26" fill="rgba(111,227,207,.25)" stroke="#6FE3CF"/><g font-family="Plus Jakarta Sans,sans-serif" font-size="9" fill="#98A3C7"><text x="24" y="31">Company</text><text x="82" y="31">Revenue</text><text x="140" y="31">Result</text><text x="198" y="31">Assets</text><text x="256" y="31">Year</text><text x="140" y="83" fill="#6FE3CF">1.240</text></g></svg><p class="kick">Gerfin.net · Germany</p><h4>Company financials in Excel</h4>
+        <article><svg viewBox="0 0 320 170" role="img" aria-label="Sketch: a spreadsheet filled with company figures"><rect x="16" y="14" width="290" height="26" fill="#18224A" stroke="#2B3766"/><rect x="16" y="40" width="58" height="26" fill="none" stroke="#2B3766"/><rect x="16" y="66" width="58" height="26" fill="none" stroke="#2B3766"/><rect x="16" y="92" width="58" height="26" fill="none" stroke="#2B3766"/><rect x="16" y="118" width="58" height="26" fill="none" stroke="#2B3766"/><rect x="74" y="40" width="58" height="26" fill="none" stroke="#2B3766"/><rect x="74" y="66" width="58" height="26" fill="none" stroke="#2B3766"/><rect x="74" y="92" width="58" height="26" fill="none" stroke="#2B3766"/><rect x="74" y="118" width="58" height="26" fill="none" stroke="#2B3766"/><rect x="132" y="40" width="58" height="26" fill="none" stroke="#2B3766"/><rect x="132" y="66" width="58" height="26" fill="none" stroke="#2B3766"/><rect x="132" y="92" width="58" height="26" fill="none" stroke="#2B3766"/><rect x="132" y="118" width="58" height="26" fill="none" stroke="#2B3766"/><rect x="190" y="40" width="58" height="26" fill="none" stroke="#2B3766"/><rect x="190" y="66" width="58" height="26" fill="none" stroke="#2B3766"/><rect x="190" y="92" width="58" height="26" fill="none" stroke="#2B3766"/><rect x="190" y="118" width="58" height="26" fill="none" stroke="#2B3766"/><rect x="248" y="40" width="58" height="26" fill="none" stroke="#2B3766"/><rect x="248" y="66" width="58" height="26" fill="none" stroke="#2B3766"/><rect x="248" y="92" width="58" height="26" fill="none" stroke="#2B3766"/><rect x="248" y="118" width="58" height="26" fill="none" stroke="#2B3766"/><rect x="132" y="66" width="58" height="26" fill="rgba(111,227,207,.25)" stroke="#6FE3CF"/><g font-family="Plus Jakarta Sans,sans-serif" font-size="9" fill="#98A3C7"><text x="24" y="31">Company</text><text x="82" y="31">Revenue</text><text x="140" y="31">Result</text><text x="198" y="31">Assets</text><text x="256" y="31">Year</text><text x="140" y="83" fill="#5EEAD0">1.240</text></g></svg><p class="kick">Gerfin.net · Germany</p><h4>Company financials in Excel</h4>
           <p>A service that pulls German company accounts from the Bundesanzeiger and Unternehmensregister straight into Excel through an add-in, with bulk downloads by registered seat and reporting year and three pricing tiers.</p>
-          <p class="st">Lead engineer · Django backend, Next.js frontend</p><a href="https://django-next-nine.vercel.app/" target="_blank" rel="noopener">Visit the site ↗</a></article>
-        <article><svg viewBox="0 0 320 170" role="img" aria-label="Sketch: filter chips above a grid of car listings"><g fill="none" stroke="#E6C68E"><rect x="16" y="14" width="56" height="20" rx="10"/><rect x="80" y="14" width="64" height="20" rx="10"/><rect x="152" y="14" width="52" height="20" rx="10"/></g><rect x="16" y="46" width="90" height="100" fill="none" stroke="#2B3766"/><rect x="16" y="46" width="90" height="52" fill="#18224A"/><text x="22" y="118" font-family="Plus Jakarta Sans,sans-serif" font-size="9" fill="#98A3C7">2016 · 62k mi</text><text x="22" y="136" font-family="Plus Jakarta Sans,sans-serif" font-size="11" fill="#E6C68E">£7,995</text><rect x="114" y="46" width="90" height="100" fill="none" stroke="#2B3766"/><rect x="114" y="46" width="90" height="52" fill="#18224A"/><text x="120" y="118" font-family="Plus Jakarta Sans,sans-serif" font-size="9" fill="#98A3C7">2019 · 41k mi</text><text x="120" y="136" font-family="Plus Jakarta Sans,sans-serif" font-size="11" fill="#E6C68E">£10,450</text><rect x="212" y="46" width="90" height="100" fill="none" stroke="#2B3766"/><rect x="212" y="46" width="90" height="52" fill="#18224A"/><text x="218" y="118" font-family="Plus Jakarta Sans,sans-serif" font-size="9" fill="#98A3C7">2014 · 88k mi</text><text x="218" y="136" font-family="Plus Jakarta Sans,sans-serif" font-size="11" fill="#E6C68E">£5,250</text></svg><p class="kick">STK Automotive · UK</p><h4>Used-car stock site</h4>
+          <p class="st"><b>Role:</b> lead engineer · Django backend, Next.js frontend</p><a href="https://django-next-nine.vercel.app/" target="_blank" rel="noopener">django-next-nine.vercel.app ↗</a></article>
+        <article><svg viewBox="0 0 320 170" role="img" aria-label="Sketch: filter chips above a grid of car listings"><g fill="none" stroke="#FF9F8A"><rect x="16" y="14" width="56" height="20" rx="10"/><rect x="80" y="14" width="64" height="20" rx="10"/><rect x="152" y="14" width="52" height="20" rx="10"/></g><rect x="16" y="46" width="90" height="100" fill="none" stroke="#2B3766"/><rect x="16" y="46" width="90" height="52" fill="#18224A"/><text x="22" y="118" font-family="Plus Jakarta Sans,sans-serif" font-size="9" fill="#98A3C7">2016 · 62k mi</text><text x="22" y="136" font-family="Plus Jakarta Sans,sans-serif" font-size="11" fill="#FF9F8A">£7,995</text><rect x="114" y="46" width="90" height="100" fill="none" stroke="#2B3766"/><rect x="114" y="46" width="90" height="52" fill="#18224A"/><text x="120" y="118" font-family="Plus Jakarta Sans,sans-serif" font-size="9" fill="#98A3C7">2019 · 41k mi</text><text x="120" y="136" font-family="Plus Jakarta Sans,sans-serif" font-size="11" fill="#FF9F8A">£10,450</text><rect x="212" y="46" width="90" height="100" fill="none" stroke="#2B3766"/><rect x="212" y="46" width="90" height="52" fill="#18224A"/><text x="218" y="118" font-family="Plus Jakarta Sans,sans-serif" font-size="9" fill="#98A3C7">2014 · 88k mi</text><text x="218" y="136" font-family="Plus Jakarta Sans,sans-serif" font-size="11" fill="#FF9F8A">£5,250</text></svg><p class="kick">STK Automotive · UK</p><h4>Used-car stock site</h4>
           <p>A dealer's website with a searchable stock list: sort and filter by make, price, year, mileage, fuel and transmission, a saved-cars list, and an archive of sold cars.</p>
-          <p class="st">Lead engineer · Next.js</p><a href="https://www.stkautomotive.co.uk/cars" target="_blank" rel="noopener">Visit the site ↗</a></article>
-        <article><svg viewBox="0 0 320 170" role="img" aria-label="Sketch: a chat with an AI character in Japanese"><circle cx="36" cy="40" r="16" fill="#18224A" stroke="#F29BA8"/><rect x="62" y="22" width="150" height="34" rx="10" fill="#18224A" stroke="#2B3766"/><text x="74" y="43" font-family="Plus Jakarta Sans,sans-serif" font-size="13" fill="#E9EDFA">&#x3053;&#x3093;&#x306B;&#x3061;&#x306F;&#xFF01;</text><rect x="150" y="76" width="150" height="34" rx="10" fill="rgba(230,198,142,.18)" stroke="#E6C68E"/><text x="162" y="97" font-family="Plus Jakarta Sans,sans-serif" font-size="11" fill="#E9EDFA">Konnichiwa!</text><rect x="62" y="124" width="120" height="30" rx="10" fill="#18224A" stroke="#2B3766"/><text x="74" y="143" font-family="Plus Jakarta Sans,sans-serif" font-size="11" fill="#98A3C7">&#x5143;&#x6C17;&#x3067;&#x3059;&#x304B;&#xFF1F;</text></svg><p class="kick">Jouzu · iOS and Android</p><h4>Learn Japanese by chatting</h4>
+          <p class="st"><b>Role:</b> lead engineer · Next.js</p><a href="https://www.stkautomotive.co.uk/cars" target="_blank" rel="noopener">stkautomotive.co.uk ↗</a></article>
+        <article><svg viewBox="0 0 320 170" role="img" aria-label="Sketch: a chat with an AI character in Japanese"><circle cx="36" cy="40" r="16" fill="#18224A" stroke="#F29BA8"/><rect x="62" y="22" width="150" height="34" rx="10" fill="#18224A" stroke="#2B3766"/><text x="74" y="43" font-family="Plus Jakarta Sans,sans-serif" font-size="13" fill="#E9EDFA">&#x3053;&#x3093;&#x306B;&#x3061;&#x306F;&#xFF01;</text><rect x="150" y="76" width="150" height="34" rx="10" fill="rgba(94,234,208,.18)" stroke="#FF9F8A"/><text x="162" y="97" font-family="Plus Jakarta Sans,sans-serif" font-size="11" fill="#E9EDFA">Konnichiwa!</text><rect x="62" y="124" width="120" height="30" rx="10" fill="#18224A" stroke="#2B3766"/><text x="74" y="143" font-family="Plus Jakarta Sans,sans-serif" font-size="11" fill="#98A3C7">&#x5143;&#x6C17;&#x3067;&#x3059;&#x304B;&#xFF1F;</text></svg><p class="kick">Jouzu · iOS and Android</p><h4>Learn Japanese by chatting</h4>
           <p>A language-learning app built around voiced conversations with original AI characters, with native-speaker lessons, flashcards and quizzes. The site handles pre-registration.</p>
-          <p class="st">Lead engineer · Python (Flask) backend</p><a href="https://www.jouzu.ai/" target="_blank" rel="noopener">Visit the site ↗</a></article>
+          <p class="st"><b>Role:</b> lead engineer · Python Flask backend</p><a href="https://www.jouzu.ai/" target="_blank" rel="noopener">jouzu.ai ↗</a></article>
       </div>
 
       <div class="group">Earlier and personal</div>
       <article class="entry flip"><span class="num">iv</span>
         <div><p class="kick">NextAgency · Apr 2022 to May 2025</p><h3>Agency management platform</h3>
           <p>An agency management system and CRM for health, senior and life insurance agencies, serving millions of requests. I cut API latency and database load with indexing and Redis caching, built Selling Partner API integrations and real-time campaign analytics, and ran email campaigns on background jobs. I led the team for a while, then handed leadership to a junior engineer I'd mentored.</p>
-          <dl class="spec"><dt>Result</dt><dd>API latency down 35%, database load down 40%</dd><dt>Stack</dt><dd>Rails, React, PostgreSQL, Redis, Sidekiq, AWS SES</dd></dl></div>
-        <figure class="plate"><svg viewBox="0 0 320 200" role="img" aria-label="Sketch: an API request answered from a cache before the database"><g fill="none" stroke="#E6C68E" stroke-width="1.4"><rect x="16" y="76" width="64" height="48"/><rect x="128" y="30" width="72" height="44" stroke="#F29BA8"/><rect x="128" y="126" width="72" height="44" stroke="#8FB6FF"/><path d="M80 90l48-42M80 110l48 42M200 52h60M200 148h60"/></g><g font-family="Plus Jakarta Sans,sans-serif" font-size="9" fill="#98A3C7"><text x="30" y="104">Rails API</text><text x="146" y="56">Redis</text><text x="136" y="152">PostgreSQL</text><text x="226" y="46">hit: fast</text><text x="214" y="142">miss: read</text></g></svg><figcaption><b>Fig. 4</b>Hot reads answered from Redis; misses fall through to PostgreSQL.</figcaption></figure></article>
+          <dl class="spec"><dt>Numbers</dt><dd>API latency down 35%; database load down 40%; about $1,100 a month saved moving to AWS ECS; agency onboarding completion up 7%; mentored 5 juniors</dd><dt>Stack</dt><dd>Rails, React, PostgreSQL, Redis, Sidekiq, AWS SES</dd><dt>Link</dt><dd><a href="https://nextagency.com/" target="_blank" rel="noopener">nextagency.com ↗</a></dd></dl></div>
+        <figure class="plate"><svg viewBox="0 0 320 200" role="img" aria-label="Sketch: an API request answered from a cache before the database"><g fill="none" stroke="#FF9F8A" stroke-width="1.4"><rect x="16" y="76" width="64" height="48"/><rect x="128" y="30" width="72" height="44" stroke="#F29BA8"/><rect x="128" y="126" width="72" height="44" stroke="#8FB6FF"/><path d="M80 90l48-42M80 110l48 42M200 52h60M200 148h60"/></g><g font-family="Plus Jakarta Sans,sans-serif" font-size="9" fill="#98A3C7"><text x="30" y="104">Rails API</text><text x="146" y="56">Redis</text><text x="136" y="152">PostgreSQL</text><text x="226" y="46">hit: fast</text><text x="214" y="142">miss: read</text></g></svg><figcaption><b>Fig. 4</b>Hot reads answered from Redis; misses fall through to PostgreSQL.</figcaption></figure></article>
 
       <article class="entry"><span class="num">v</span>
-        <figure class="plate"><svg viewBox="0 0 320 200" role="img" aria-label="Sketch: a question, retrieved passages and a cited answer"><g fill="none" stroke="#E6C68E" stroke-width="1.4"><rect x="16" y="20" width="180" height="26" rx="13"/><rect x="16" y="64" width="250" height="20"/><rect x="16" y="94" width="210" height="20" stroke="#6FE3CF"/><rect x="16" y="124" width="230" height="20"/><rect x="100" y="156" width="204" height="28" stroke="#8FB6FF"/></g><g font-family="Plus Jakarta Sans,sans-serif" font-size="9" fill="#98A3C7"><text x="30" y="37">What has he done with Kafka?</text><text x="24" y="78">retrieved 1</text><text x="24" y="108" fill="#6FE3CF">retrieved 2  (score 0.41)</text><text x="24" y="138">retrieved 3</text><text x="110" y="174">answer + [source]</text></g></svg><figcaption><b>Fig. 5</b>Question, retrieved passages, then an answer that cites its source.</figcaption></figure>
+        <figure class="plate"><svg viewBox="0 0 320 200" role="img" aria-label="Sketch: a question, retrieved passages and a cited answer"><g fill="none" stroke="#FF9F8A" stroke-width="1.4"><rect x="16" y="20" width="180" height="26" rx="13"/><rect x="16" y="64" width="250" height="20"/><rect x="16" y="94" width="210" height="20" stroke="#6FE3CF"/><rect x="16" y="124" width="230" height="20"/><rect x="100" y="156" width="204" height="28" stroke="#8FB6FF"/></g><g font-family="Plus Jakarta Sans,sans-serif" font-size="9" fill="#98A3C7"><text x="30" y="37">What has he done with Kafka?</text><text x="24" y="78">retrieved 1</text><text x="24" y="108" fill="#5EEAD0">retrieved 2  (score 0.41)</text><text x="24" y="138">retrieved 3</text><text x="110" y="174">answer + [source]</text></g></svg><figcaption><b>Fig. 5</b>Question, retrieved passages, then an answer that cites its source.</figcaption></figure>
         <div><p class="kick">Personal · 2026</p><h3>Ask Jibran</h3>
           <p>The chat on this page. TF-IDF and LSA retrieval, citations, refusal of prompt-injection and personal-detail requests, and an evaluation set that I report honestly, including the questions it gets wrong. Answers can optionally go through Gemini, Groq or OpenRouter, with a check that every answer cites its sources.</p>
           <dl class="spec"><dt>Stack</dt><dd>Python, Starlette, RAG, Vercel</dd><dt>Code</dt><dd><a href="https://github.com/half-blood-king/ask-jibran" target="_blank" rel="noopener">github.com/half-blood-king/ask-jibran</a></dd></dl></div></article>
@@ -364,7 +364,7 @@ dl.spec a{color:var(--gold);text-underline-offset:3px}
         <div><p class="kick">Final year project · 2022</p><h3>Gemstone authenticity app</h3>
           <p>A mobile app with a convolutional network that tells real gemstones from fakes across four stone types. I collected and labelled the dataset myself.</p>
           <dl class="spec"><dt>Stack</dt><dd>Deep learning, CNN, mobile</dd></dl></div>
-        <figure class="plate"><svg viewBox="0 0 320 200" role="img" aria-label="Sketch: a gemstone photo classified as real or fake"><g fill="none" stroke="#E6C68E" stroke-width="1.4"><path d="M70 60h60l20 30-50 60-50-60z"/><path d="M50 90h100M90 60l-12 30 22 60 22-60-12-30"/><path d="M170 100h40"/><rect x="214" y="70" width="88" height="24" stroke="#6FE3CF"/><rect x="214" y="106" width="88" height="24" stroke="#F29BA8"/></g><g font-family="Plus Jakarta Sans,sans-serif" font-size="9" fill="#98A3C7"><text x="228" y="86">real</text><text x="228" y="122">fake</text></g></svg><figcaption><b>Fig. 6</b>A photo in, a real or fake verdict out.</figcaption></figure></article>
+        <figure class="plate"><svg viewBox="0 0 320 200" role="img" aria-label="Sketch: a gemstone photo classified as real or fake"><g fill="none" stroke="#FF9F8A" stroke-width="1.4"><path d="M70 60h60l20 30-50 60-50-60z"/><path d="M50 90h100M90 60l-12 30 22 60 22-60-12-30"/><path d="M170 100h40"/><rect x="214" y="70" width="88" height="24" stroke="#6FE3CF"/><rect x="214" y="106" width="88" height="24" stroke="#F29BA8"/></g><g font-family="Plus Jakarta Sans,sans-serif" font-size="9" fill="#98A3C7"><text x="228" y="86">real</text><text x="228" y="122">fake</text></g></svg><figcaption><b>Fig. 6</b>A photo in, a real or fake verdict out.</figcaption></figure></article>
     </section>
 
     <section id="experience">
@@ -372,7 +372,7 @@ dl.spec a{color:var(--gold);text-underline-offset:3px}
       <h2>Where I've worked</h2>
       <div class="tl">
         <div><time>APR 2022 – NOW</time><h3>Senior Software Engineer · CodingCops</h3><p>Software consultancy, Lahore. Embedded with Doodle, Perpetual Intelligence and NextAgency.</p></div>
-        <div><time>2023 – 2025</time><h3>Contract Engineer · PentaNova LLC</h3><p>Part-time. Lead engineer on all three client products: Gerfin.net (Django and Next.js), STK Automotive (Next.js) and Jouzu (Python Flask), plus Node.js (Express) services and an Electron desktop app. Client products include Gerfin.net, STK Automotive and Jouzu (see Work).</p></div>
+        <div><time>2023 – 2025</time><h3>Contract Engineer · PentaNova LLC</h3><p>Part-time. Lead engineer on all three client products: Gerfin.net (Django and Next.js), STK Automotive (Next.js) and Jouzu (Python Flask), plus Node.js (Express) services and an Electron desktop app.</p></div>
         <div><time>MAY – AUG 2025</time><h3>Laravel Instructor · NAVTTC</h3><p>Part-time, government training program. Taught Laravel to students on weekends.</p></div>
         <div><time>2022</time><h3>BS Computer Science · Bahria University</h3><p>CGPA 3.7 / 4.0, Lahore.</p></div>
         <div><time>2020</time><h3>WordPress Intern · Zedmetrics</h3><p>Three months building and customising WordPress sites.</p></div>
