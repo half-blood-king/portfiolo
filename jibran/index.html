@@ -3,172 +3,107 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Jibran Ali, senior product and full-stack engineer in Lahore. Go, Python, TypeScript, Rails, growth systems and applied AI.">
-<meta property="og:title" content="Jibran Ali, product and full-stack engineer">
-<meta property="og:description" content="Growth systems, backend services and applied AI. Ask the CV a question.">
+<meta name="description" content="Jibran Ali, software engineer in Lahore. Backend services, growth systems and applied AI.">
+<meta property="og:title" content="Jibran Ali, software engineer">
+<meta property="og:description" content="Backend, growth and applied AI work. You can ask my CV questions on the page.">
 <title>Jibran Ali</title>
 <style>
-:root{--bg:#FBFBF9;--ink:#1C1C1A;--muted:#6B6B64;--line:#E3E2DC;--link:#2B4FC7;--panel:#F3F2EE}
-@media(prefers-color-scheme:dark){:root{--bg:#141413;--ink:#E9E8E3;--muted:#9A9990;--line:#2B2B28;--link:#8FA8FF;--panel:#1C1C1A;color-scheme:dark}}
+:root{--bg:#FFFFFF;--ink:#222;--soft:#666;--rule:#DDD;--link:#0B57D0;--mark:#FFF3B0}
+@media(prefers-color-scheme:dark){:root{--bg:#161616;--ink:#E4E4E4;--soft:#9A9A9A;--rule:#333;--link:#8AB4FF;--mark:#4A4113;color-scheme:dark}}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
-a{color:var(--link);text-underline-offset:2px}
-a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--link);outline-offset:2px}
-h1,h2,h3{margin:0;font-weight:600;line-height:1.25}
-.page{max-width:62rem;margin:0 auto;padding:0 24px;display:grid;grid-template-columns:15rem minmax(0,1fr);gap:4rem}
-aside{position:sticky;top:0;align-self:start;padding:3.5rem 0}
-aside h1{font-size:1.4rem}
-aside .role{color:var(--muted);margin:.25rem 0 0}
-aside .where{color:var(--muted);font-size:.9rem;margin:.15rem 0 0}
-aside nav{display:grid;gap:.35rem;margin-top:2rem}
-aside nav a{color:var(--muted);text-decoration:none;font-size:.95rem}
-aside nav a:hover{color:var(--ink)}
-aside .links{margin-top:2rem;display:grid;gap:.35rem;font-size:.95rem}
-main{padding:3.5rem 0 4rem;min-width:0}
-section{margin-bottom:3.5rem;scroll-margin-top:2rem}
-h2{font-size:.8rem;text-transform:uppercase;letter-spacing:.09em;color:var(--muted);margin-bottom:1.1rem;font-weight:600}
-.intro{font-size:1.2rem;line-height:1.6;max-width:36rem;margin:0}
-.intro+p{max-width:36rem;color:var(--muted)}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 Charter,"Iowan Old Style","Palatino Linotype",Georgia,serif}
+.w{max-width:40rem;margin:0 auto;padding:3rem 22px 5rem}
+a{color:var(--link)}
+h1{font-size:2rem;margin:0 0 .2rem;font-weight:700;line-height:1.2}
+h2{font:700 1.05rem/1.3 system-ui,sans-serif;margin:3rem 0 .8rem;padding-bottom:.35rem;border-bottom:1px solid var(--rule)}
+h3{font-size:1.05rem;margin:1.6rem 0 .2rem;font-weight:700}
+p{margin:.6rem 0}
+.sub{color:var(--soft);margin:0}
+.date{font:.85rem/1.4 system-ui,sans-serif;color:var(--soft);display:block;margin-top:.1rem}
+nav{margin:1.2rem 0 2rem;font:.95rem/1.4 system-ui,sans-serif}
+nav a{margin-right:1rem}
+.small{font:.9rem/1.5 system-ui,sans-serif;color:var(--soft)}
+mark{background:var(--mark);color:inherit;padding:0 .15em}
 
-/* chat */
-.chat{border:1px solid var(--line);border-radius:8px;background:var(--panel)}
-.chat .top{padding:.8rem 1rem;border-bottom:1px solid var(--line);font-size:.9rem;color:var(--muted)}
-.log{padding:1rem;display:flex;flex-direction:column;gap:.8rem;max-height:22rem;overflow-y:auto}
-.msg{max-width:90%;overflow-wrap:anywhere;font-size:.97rem}
-.msg.me{align-self:flex-end;background:var(--ink);color:var(--bg);padding:.45rem .8rem;border-radius:8px}
-.msg.bot.warn .text{color:var(--muted)}
-.cites{margin-top:.4rem;font-size:.8rem;color:var(--muted)}
-.meta{margin-top:.2rem;font-size:.75rem;color:var(--muted)}
-.suggest{display:flex;flex-wrap:wrap;gap:.4rem;padding:0 1rem .9rem}
-.suggest button{font:inherit;font-size:.85rem;padding:.3rem .65rem;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);cursor:pointer}
-.suggest button:hover{border-color:var(--ink)}
-.ask{display:flex;gap:.5rem;padding:.7rem;border-top:1px solid var(--line)}
-.ask input{flex:1;min-width:0;font:inherit;padding:.6rem .75rem;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
-.ask button{font:inherit;font-weight:600;padding:0 1rem;border:0;border-radius:6px;background:var(--ink);color:var(--bg);cursor:pointer}
-.ask button:disabled{opacity:.5}
-.fine{margin:0;padding:0 1rem .8rem;font-size:.78rem;color:var(--muted)}
-.typing::after{content:"…";animation:t 1s infinite}@keyframes t{50%{opacity:.2}}
-
-/* projects */
-.proj{display:grid;grid-template-columns:9.5rem minmax(0,1fr);gap:1.5rem;padding:1.4rem 0;border-top:1px solid var(--line)}
-.proj:first-of-type{border-top:0;padding-top:0}
-.when{font-size:.85rem;color:var(--muted);line-height:1.5}
-.proj h3{font-size:1.1rem}
-.proj p{margin:.4rem 0 0;color:var(--muted)}
-.proj ul{margin:.6rem 0 0;padding-left:1.1rem}
-.proj li{margin:.15rem 0}
-.proj .stack{font-size:.85rem}
-
-dl{margin:0}.row{display:grid;grid-template-columns:9.5rem minmax(0,1fr);gap:1.5rem;padding:.55rem 0;border-top:1px solid var(--line)}
-.row:first-child{border-top:0}dt{color:var(--muted);font-size:.9rem}dd{margin:0}
-
-.jobs{list-style:none;margin:0;padding:0}
-.jobs > li{display:grid;grid-template-columns:9.5rem minmax(0,1fr);gap:1.5rem;padding:1.2rem 0;border-top:1px solid var(--line)}
-.jobs > li:first-child{border-top:0;padding-top:0}
-.jobs time{font-size:.85rem;color:var(--muted)}
-.jobs h3{font-size:1.05rem}
-.jobs .org{font-weight:600;color:var(--ink)}
-.jobs p,.jobs ul{margin:.4rem 0 0;color:var(--muted)}
-.jobs ul{padding-left:1.1rem}.jobs ul li{margin:.35rem 0}
-.jobs strong a{color:var(--ink)}
-
-.email{font-size:1.15rem}
-footer{color:var(--muted);font-size:.85rem}
-@media(max-width:820px){
-  .page{grid-template-columns:minmax(0,1fr);gap:0}
-  aside{position:static;padding:2rem 0 0}
-  aside nav{grid-auto-flow:column;grid-auto-columns:max-content;gap:1rem;margin-top:1.2rem;overflow-x:auto}
-  aside .links{display:none}
-  main{padding-top:2rem}
-  .proj,.row,.jobs > li{grid-template-columns:minmax(0,1fr);gap:.25rem}
-}
+/* the chat is just a form and a transcript */
+#log{margin:1rem 0}
+.msg{margin:.9rem 0}
+.msg.me{font-weight:700}
+.msg.me::before{content:"You: ";font:600 .8rem system-ui,sans-serif;color:var(--soft);text-transform:uppercase;letter-spacing:.05em}
+.msg.bot::before{content:"CV: ";font:600 .8rem system-ui,sans-serif;color:var(--soft);text-transform:uppercase;letter-spacing:.05em}
+.msg.bot.warn .text{color:var(--soft);font-style:italic}
+.cites,.meta{font:.82rem/1.5 system-ui,sans-serif;color:var(--soft)}
+form{display:flex;gap:.5rem}
+input{flex:1;min-width:0;font:inherit;font-size:1rem;padding:.55rem .7rem;border:1px solid var(--soft);border-radius:2px;background:var(--bg);color:var(--ink)}
+button{font:600 .95rem system-ui,sans-serif;padding:.55rem 1rem;border:1px solid var(--ink);border-radius:2px;background:var(--ink);color:var(--bg);cursor:pointer}
+button:disabled{opacity:.5}
+#suggest{margin:.7rem 0 0;font:.9rem/1.6 system-ui,sans-serif;color:var(--soft)}
+#suggest button{all:unset;color:var(--link);text-decoration:underline;cursor:pointer;margin-right:.9rem;display:inline-block}
+.typing::after{content:"…"}
 </style>
 </head>
 <body>
-<div class="page">
-<aside>
-  <h1>Jibran Ali</h1>
-  <p class="role">Product and full-stack engineer</p>
-  <p class="where">Lahore, Pakistan</p>
-  <nav aria-label="Sections"><a href="#ask">Ask my CV</a><a href="#work">Work</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
-  <div class="links"><a href="Jibran_Ali_CV.pdf" target="_blank" rel="noopener">CV (PDF)</a><a href="https://github.com/half-blood-king" target="_blank" rel="noopener">GitHub</a><a href="mailto:jibrann.ali@gmail.com">Email</a></div>
-</aside>
+<div class="w">
+<h1>Jibran Ali</h1>
+<p class="sub">Software engineer, Lahore</p>
+<nav><a href="#ask">Ask my CV</a><a href="#work">Work</a><a href="#jobs">Jobs</a><a href="#skills">Skills</a><a href="Jibran_Ali_CV.pdf">CV (PDF)</a><a href="https://github.com/half-blood-king">GitHub</a></nav>
 
-<main id="top">
-  <section>
-    <p class="intro">I'm a senior engineer at CodingCops, embedded with client teams. Right now I'm on Doodle's growth team, writing Go and Spring Boot services on Kafka and Kubernetes. Before that I built an AI governance platform with RAG, MCP servers and self-hosted models.</p>
-    <p>Nearly five years across Go, Python, TypeScript and Rails. I'm open to remote roles and relocation.</p>
-  </section>
+<p>I've been writing software professionally for nearly five years, mostly backend and product work, through a consultancy called CodingCops that places me inside client teams. At the moment that's Doodle's growth team. Before that I spent a year building an AI governance product, and before that three years on a Rails and React platform for insurance agencies.</p>
+<p>I'm looking for a remote role, or one that comes with relocation. Email is the quickest way to reach me: <a href="mailto:jibrann.ali@gmail.com">jibrann.ali@gmail.com</a>.</p>
 
-  <section id="ask">
-    <h2>Ask my CV</h2>
-    <div class="chat">
-      <div class="top">A small retrieval app over my CV. It cites its sources and says so when the CV doesn't cover a question.</div>
-      <div class="log" id="log" aria-live="polite"></div>
-      <div class="suggest" id="suggest">
-        <button type="button">Which databases has he used?</button>
-        <button type="button">What did he build at Perpetual Intelligence?</button>
-        <button type="button">What is his Kafka experience?</button>
-        <button type="button">How did he reduce API latency?</button>
-      </div>
-      <form class="ask" id="form" autocomplete="off">
-        <input id="q" name="q" type="text" maxlength="300" placeholder="Ask a question" aria-label="Your question" required>
-        <button id="go" type="submit">Ask</button>
-      </form>
-      <p class="fine">Source and write-up: <a href="https://github.com/half-blood-king/ask-jibran" target="_blank" rel="noopener">github.com/half-blood-king/ask-jibran</a></p>
-    </div>
-  </section>
+<h2 id="ask">Ask my CV</h2>
+<p class="small">I built a small search-and-answer program over my CV so you don't have to read all of it. It shows where each answer came from, and says so when the CV doesn't cover the question. <a href="https://github.com/half-blood-king/ask-jibran">Source code</a>.</p>
+<div id="log" aria-live="polite"></div>
+<form id="form" autocomplete="off">
+<input id="q" name="q" type="text" maxlength="300" placeholder="e.g. what has he done with Kafka?" aria-label="Your question" required>
+<button id="go" type="submit">Ask</button>
+</form>
+<p id="suggest">Or try: <button type="button">Which databases has he used?</button><button type="button">What did he build at Perpetual Intelligence?</button><button type="button">How did he reduce API latency?</button></p>
 
-  <section id="work">
-    <h2>Work</h2>
-<article class="proj"><div class="when">Doodle · Oct 2026 to now</div><div><h3>Growth platform</h3><p>As a product engineer on Doodle's growth team I build the services behind acquisition, activation and retention, from the backend to the UI.</p><ul><li>Designed and built the referral system</li><li>System design for incoming user traffic across growth services</li><li>GrowthBook experiments; growth work lifted retention by 10%</li><li>End-to-end CI/CD with SonarQube and CodeRabbit, deploying daily</li></ul><p class="stack">Go · Spring Boot · Kafka · Kubernetes · Iterable · Intercom · GrowthBook</p></div></article>
-<article class="proj"><div class="when">Doodle · May to Oct 2026</div><div><h3>My-Time scheduling module</h3><p>I lead the My-Time module of Doodle, the scheduling platform, owning its component architecture, state and API integration.</p><ul><li>REST and GraphQL APIs for teams and organizations</li><li>GitHub API integrations</li><li>Cloudflare Workers for speed and reliability</li></ul><p class="stack">Next.js · React · TypeScript · GraphQL · Cloudflare</p></div></article>
-<article class="proj"><div class="when">Perpetual Intelligence · May 2025 to May 2026</div><div><h3>AI governance platform</h3><p>A governance control plane that stops data leakage and policy violations across AI models and agents. I built it end to end on FastAPI, Go, Node.js, Next.js and PostgreSQL.</p><ul><li>ABAC through Microsoft Entra and ReBAC through SpiceDB</li><li>MCP servers, LLM guardrails and a security proxy for AI coding-agent traffic</li><li>Token, cost and latency dashboards from Portkey; self-hosted inference on Ollama and vLLM</li></ul><p class="stack">FastAPI · Go · Next.js · SpiceDB · MCP · AWS EKS / ECS</p></div></article>
-<article class="proj"><div class="when">Perpetual Intelligence · May 2025 to May 2026</div><div><h3>Villa RAG system</h3><p>A retrieval-augmented generation pipeline that grounds LLM answers in company documents.</p><ul><li>Document ingestion and embedding pipeline</li><li>Vector retrieval on PostgreSQL with pgvector</li><li>Guardrails on prompts and responses</li></ul><p class="stack">RAG · pgvector · PostgreSQL · OpenAI · Gemini</p></div></article>
-<article class="proj"><div class="when">NextAgency · 2022 to 2025</div><div><h3>NextAgency enterprise SaaS</h3><p>An agency management system and CRM for health, senior and life insurance agencies. I built features for teams and organizations on its high-traffic Rails and React platform.</p><ul><li>Cut API latency by 35% and database load by 40% with indexing and Redis caching</li><li>Selling Partner API integrations and real-time campaign analytics</li><li>Automation workflows, SES email campaigns on background jobs, and reporting dashboards</li><li>Led and mentored the team, then handed leadership to a junior I had mentored</li></ul><p class="stack">Ruby on Rails · React · PostgreSQL · Redis · Sidekiq · AWS SES</p></div></article>
-<article class="proj"><div class="when">Personal project · open source</div><div><h3>Ask Jibran (the chat on this page)</h3><p>A small RAG service over my CV with TF-IDF and LSA hybrid retrieval, citations, abstention, input guardrails, an eval harness with held-out sets, and a Gemini, Groq and OpenRouter fallback chain.</p><ul><li>Eval harness with golden and held-out question sets, reported honestly</li><li>Refuses prompt injection, personal-detail and opinion requests</li></ul><p class="stack">Python · Starlette · RAG · Vercel · <a href="https://github.com/half-blood-king/ask-jibran" target="_blank" rel="noopener">source on GitHub ↗</a></p></div></article>
-<article class="proj"><div class="when">Final year project · 2022</div><div><h3>Gemstone authenticity app</h3><p>A mobile app that uses a convolutional neural network to tell real gemstones from fakes across four stone types.</p><ul><li>Collected and labelled the dataset myself</li><li>Trained the CNN image classifier</li></ul><p class="stack">Deep learning · CNN · Mobile</p></div></article>
-  </section>
+<h2 id="work">Things I've worked on</h2>
 
-  <section id="experience">
-    <h2>Experience</h2>
-    <ol class="jobs">
-      <li><time>Apr 2022 to now</time><div>
-        <h3>Senior Software Engineer</h3><span class="org">CodingCops</span> · software consultancy, Lahore
-        <ul>
-          <li><strong><a href="https://doodle.com/en/" target="_blank" rel="noopener">Doodle</a></strong> (May 2026 to now): product engineer on the growth team since Oct 2026, building Go and Spring Boot microservices on Kafka and Kubernetes, the referral system, GrowthBook experiments and Iterable/Intercom journeys, and owning CI/CD with daily deploys. Before that, led the Next.js My-Time module.</li>
-          <li><strong><a href="https://www.perpetual-intelligence.com/" target="_blank" rel="noopener">Perpetual Intelligence</a></strong> (May 2025 to May 2026): built the AI governance platform on FastAPI, Go and Next.js, designed its RAG system, ran Ollama and vLLM, and owned DevOps on AWS EKS and ECS.</li>
-          <li><strong><a href="https://nextagency.com/" target="_blank" rel="noopener">NextAgency</a></strong> (Apr 2022 to May 2025): Rails and React features for systems serving millions of requests. Cut API latency by 35% and database load by 40%, built Selling Partner API integrations and SES campaigns, and led and mentored the team.</li>
-        </ul></div></li>
-      <li><time>2023 to 2025</time><div><h3>Software Engineer, contract</h3><span class="org">PentaNova LLC</span> · part-time<p>Built backend services in Node.js (Express) and Django, and an Electron desktop app.</p></div></li>
-      <li><time>May to Aug 2025</time><div><h3>Laravel Instructor, part-time</h3><span class="org">NAVTTC</span> · government training program<p>Taught Laravel to students on weekends.</p></div></li>
-      <li><time>2022</time><div><h3>BS Computer Science</h3><span class="org">Bahria University, Lahore</span><p>CGPA 3.7 / 4.0. Final year project: CNN gemstone classifier.</p></div></li>
-      <li><time>2020</time><div><h3>WordPress Intern</h3><span class="org">Zedmetrics</span><p>Built and customized WordPress sites over three months.</p></div></li>
-    </ol>
-    <p style="margin-top:1.5rem"><strong>Hugging Face Agents Course</strong>, certificate of excellence, Oct 2026. <a href="Hugging_Face_Agents_Course_Certificate.pdf" target="_blank" rel="noopener">Certificate (PDF)</a></p>
-  </section>
+<h3>Doodle growth platform</h3>
+<span class="date">Oct 2026 to now · Go, Spring Boot, Kafka, Kubernetes</span>
+<p>I build the services behind sign-up, activation and retention on Doodle's growth team. I designed and built the referral system and did the system design for how incoming user traffic flows through the growth services. I also own the CI/CD pipeline (SonarQube, CodeRabbit), which deploys to production every day. Growth work there has lifted retention by 10%. Iterable, Intercom and GrowthBook experiments are part of the daily routine.</p>
 
-  <section id="skills">
-    <h2>Skills</h2>
-    <dl>
-<div class="row"><dt>AI and LLMs</dt><dd>RAG, MCP, AI agents, Claude, n8n, pgvector, Guardrails, Ollama, vLLM, OpenAI, Gemini, Portkey</dd></div>
-<div class="row"><dt>Backend</dt><dd>Go, Python, FastAPI, Django, Spring Boot, Kafka, Ruby on Rails, Node.js, NestJS, Express, GraphQL</dd></div>
-<div class="row"><dt>Cloud and DevOps</dt><dd>Kubernetes, AWS EKS, ECS / Fargate, Docker, CI/CD, GitHub Actions, SonarQube, CodeRabbit, CloudWatch, Cloudflare Workers</dd></div>
-<div class="row"><dt>Frontend</dt><dd>Next.js App Router, React, TypeScript, Server Components, Tailwind CSS, Figma, Electron</dd></div>
-<div class="row"><dt>Growth</dt><dd>GrowthBook, A/B testing, Iterable, Intercom, Referral systems</dd></div>
-<div class="row"><dt>Data</dt><dd>PostgreSQL, Redis, Query tuning, Indexing</dd></div>
-<div class="row"><dt>Security and access</dt><dd>ABAC, ReBAC, SpiceDB, Microsoft Entra, JWT, Stripe</dd></div>
-    </dl>
-  </section>
+<h3>Doodle My-Time module</h3>
+<span class="date">May to Oct 2026 · Next.js, TypeScript, GraphQL, Cloudflare</span>
+<p>I led the My-Time part of Doodle's scheduling product: component architecture, state, and the REST and GraphQL integration for teams and organizations. It runs on Next.js server components at the edge, with Cloudflare Workers for speed.</p>
 
-  <section id="contact">
-    <h2>Contact</h2>
-    <p class="email"><a href="mailto:jibrann.ali@gmail.com">jibrann.ali@gmail.com</a></p>
-    <p style="color:var(--muted)">Open to remote roles and relocation. Email is the quickest way to reach me.</p>
-  </section>
-  <footer>© <span id="year">2026</span> Jibran Ali</footer>
-</main>
+<h3>AI governance platform, Perpetual Intelligence</h3>
+<span class="date">May 2025 to May 2026 · FastAPI, Go, Next.js, SpiceDB, AWS EKS</span>
+<p>A control plane that checks what AI models and agents are allowed to see and do. I built it end to end: access rules through Microsoft Entra (ABAC) and SpiceDB (ReBAC), MCP servers, guardrails on prompts and responses, a security proxy for AI coding-agent traffic, cost and latency dashboards from Portkey, and self-hosted models on Ollama and vLLM. I also owned the DevOps side.</p>
+<p>Inside it I designed the retrieval system, called Villa: documents are ingested, embedded and stored in PostgreSQL with pgvector, and answers are grounded in what gets retrieved.</p>
+
+<h3>NextAgency</h3>
+<span class="date">Apr 2022 to May 2025 · Rails, React, PostgreSQL, Redis</span>
+<p>An agency management system and CRM for health, senior and life insurance agencies, serving millions of requests. I cut API latency by 35% and database load by 40% with indexing and Redis caching, built Selling Partner API integrations and real-time campaign analytics, and ran email campaigns on background jobs. I led the team for a while, then handed leadership to a junior engineer I'd mentored.</p>
+
+<h3>Ask Jibran</h3>
+<span class="date">2026 · Python, Starlette · the chat above</span>
+<p>The program on this page. It uses TF-IDF and LSA retrieval, refuses prompt-injection and personal-detail requests, abstains when it isn't sure, and comes with an evaluation set that I report honestly, including the questions it gets wrong. Answers can optionally go through Gemini, Groq or OpenRouter, with a check that every answer cites its sources.</p>
+
+<h3>Gemstone authenticity app</h3>
+<span class="date">2022 · final year project</span>
+<p>A mobile app with a convolutional network that tells real gemstones from fakes across four stone types. I collected and labelled the dataset myself.</p>
+
+<h2 id="jobs">Jobs and school</h2>
+<p><strong>CodingCops</strong>, senior software engineer, Apr 2022 to now. Software consultancy in Lahore. The Doodle, Perpetual Intelligence and NextAgency work above all happened here.</p>
+<p><strong>PentaNova LLC</strong>, contract engineer, part-time, 2023 to 2025. Node.js (Express) and Django backends, and an Electron desktop app.</p>
+<p><strong>NAVTTC</strong>, Laravel instructor, part-time, May to Aug 2025. Taught Laravel to students on weekends.</p>
+<p><strong>Bahria University</strong>, BS Computer Science, 2022, CGPA 3.7 / 4.0.</p>
+<p><strong>Zedmetrics</strong>, WordPress intern, 2020, three months.</p>
+<p>Certificate: Hugging Face Agents Course, Oct 2026 (<a href="Hugging_Face_Agents_Course_Certificate.pdf">PDF</a>).</p>
+
+<h2 id="skills">What I use</h2>
+<p><strong>Backend:</strong> Go, Python, FastAPI, Django, Spring Boot, Kafka, Ruby on Rails, Node.js, NestJS, Express, GraphQL.</p>
+<p><strong>Frontend:</strong> Next.js, React, TypeScript, Tailwind CSS, Electron.</p>
+<p><strong>AI:</strong> RAG, pgvector, MCP, guardrails, Ollama, vLLM, OpenAI and Gemini APIs, Portkey, n8n, Claude.</p>
+<p><strong>Infrastructure:</strong> Kubernetes, AWS (EKS, ECS/Fargate, CloudWatch), Docker, GitHub Actions, SonarQube, Cloudflare Workers.</p>
+<p><strong>Data:</strong> PostgreSQL, Redis, query tuning.</p>
+<p><strong>Growth and access:</strong> GrowthBook, A/B testing, Iterable, Intercom, SpiceDB, Microsoft Entra, JWT, Stripe.</p>
+
+<p class="small" style="margin-top:3rem">© <span id="year">2026</span> Jibran Ali · <a href="mailto:jibrann.ali@gmail.com">jibrann.ali@gmail.com</a></p>
 </div>
 <script>
 const API = "https://ask-jibran-psi.vercel.app/ask";
