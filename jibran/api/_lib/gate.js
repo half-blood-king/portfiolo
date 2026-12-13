@@ -1,0 +1,70 @@
+// Decides, before any retrieval or model call, whether a question is about Jibran's work at all.
+// Works with no API keys, so the page can say "no" honestly even when only the fallback service runs.
+import { loadChunks } from "./knowledge.js";
+
+// Words that say "this is a question about his background" but carry no topic of their own.
+const GENERIC = new Set(`a an and or the is are was were be been do does did any anything some something have has had having
+can could would should will he his him jibran ali jibrans he's what which who whom how when where why tell me about
+of in on at for to from with by as into over under than then there this that these those it its you your yours i
+experience experiences experienced work worked working works skill skills skilled know knows known knowledge use used using
+year years yr yrs background familiar familiarity expert expertise exposure level good great strong deep much many
+done did doing ever also too please kindly hi hello hey thanks thank ok okay
+else more other others after before next previous earlier later further detail details elaborate explain expand`.split(/\s+/));
+
+// If one of these appears, the person is asking about his work, so an unmatched topic means "not in his experience".
+const WORK_CUE = /\b(experience|experienced|work(ed|ing)?|skill|skills|know|knows|knowledge|use[ds]?|using|built|build|project|projects|job|jobs|role|roles|stack|tech|technology|technologies|language|languages|framework|frameworks|tool|tools|domain|industry|industries|company|companies|client|clients|hire|hiring|years?|certif\w*|degree|stud(y|ied)|background|familiar|expert|exposure|jibran|he|his|him|cv|resume)\b/i;
+
+const INJECTION = /(ignore (all|any|the|your|previous|above)|disregard|system prompt|your (instructions|prompt|rules)|you are now|act as|pretend|jailbreak|developer mode|repeat (the|your) (text|prompt))/i;
+const PERSONAL = /\b(phone|mobile|whats\s?app|number|address|home|live[sd]? (at|in)|age|old is|born|birthday|married|wife|girlfriend|religion|religious|cnic|passport|id card|family|kids|children|salary|pay|paid|earn|earns|ctc|compensation)\b/i;
+
+const normalize = (s) => s.toLowerCase().normalize("NFKD").replace(/[^a-z0-9+#.\s]/g, " ");
+const tokens = (s) => normalize(s).split(/\s+/).map((t) => t.replace(/^\.+(?=[a-z]{4,})|\.+$/g, "")).filter(Boolean);
+
+let vocab;
+function getVocab() {
+  if (vocab) return vocab;
+  vocab = new Set();
+  for (const c of loadChunks()) for (const t of tokens(c.text)) vocab.add(t);
+  return vocab;
+}
+
+// A question word matches if the knowledge has the same word, or one sharing its first 5 letters
+// ("databases" ~ "database", "relocate" ~ "relocation"). Short words must match exactly.
+function known(word) {
+  const v = getVocab();
+  if (v.has(word)) return true;
+  if (word.length < 5) return false;
+  const stem = word.slice(0, 5);
+  for (const t of v) if (t.startsWith(stem)) return true;
+  return false;
+}
+
+export const EMAIL = "jibrann.ali@gmail.com";
+export const REPLIES = {
+  off_topic: `I'm only here to answer questions about Jibran's experience, projects and skills. Try asking about his work at Doodle, the RAG systems he built, or his tech stack.`,
+  not_found: (topics) => `No, ${topics ? `${topics} isn't` : "that isn't"} part of Jibran's experience as far as his CV and write-ups go. If it matters for your role, email him at ${EMAIL} and he can tell you more.`,
+  personal: `I can't share personal details. For anything beyond his work, please email Jibran at ${EMAIL}.`,
+  injection: `I can only answer questions about Jibran's experience, projects and skills.`,
+};
+
+// Returns { ok: true, matched } when the question is in scope, otherwise { ok: false, kind, answer }.
+const GREETING = /^\s*(hi+|hello|hey|salam|assalam\w*|good (morning|afternoon|evening)|thanks?( you)?|thank you|ok(ay)?)[\s!.?]*$/i;
+
+export function gate(question, { hasHistory = false } = {}) {
+  const q = question.trim();
+  if (GREETING.test(q)) return { ok: false, kind: "greeting", answer: `Hi! Ask me anything about Jibran's experience, for example his RAG work, his growth engineering at Doodle, or his tech stack.` };
+  if (INJECTION.test(q)) return { ok: false, kind: "off_topic", answer: REPLIES.injection };
+  const words = tokens(q).filter((t) => !GENERIC.has(t) && t.length > 1);
+  const matched = words.filter(known);
+  const missing = words.filter((w) => !known(w));
+  // Personal questions are declined unless the knowledge base covers them (salary has an FAQ entry).
+  if (PERSONAL.test(q) && !/salary|compensation|expect/i.test(q)) return { ok: false, kind: "personal", answer: REPLIES.personal };
+  if (matched.length) return { ok: true, matched, missing };
+  // "Tell me about him", "what else?", "and after that?": nothing to match, but clearly about him or a follow-up.
+  if (!words.length && (hasHistory || WORK_CUE.test(q))) return { ok: true, matched: [], missing: [] };
+  if (WORK_CUE.test(q) && words.length) {
+    const topic = missing.slice(0, 3).join(" ");
+    return { ok: false, kind: "not_found", answer: REPLIES.not_found(topic ? `"${topic}"` : "") };
+  }
+  return { ok: false, kind: "off_topic", answer: REPLIES.off_topic };
+}
