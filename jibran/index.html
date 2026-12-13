@@ -465,7 +465,7 @@ msg("bot", "Hi, I'm Jibran's CV assistant. Ask me anything about his experience,
 const LOCAL_API = "api/chat";
 const localReady = fetch(LOCAL_API, { headers: { accept: "application/json" } })
   .then(r => (r.ok ? r.json() : null)).then(d => !!(d && d.enabled)).catch(() => false);
-const GATE_LABEL = { not_found: "Not in his experience", off_topic: "Only about Jibran's work", personal: "Personal details", greeting: "", evaluative: "From his CV and write-ups" };
+const GATE_LABEL = { not_found: "Not in his experience", off_topic: "Only about Jibran's work", personal: "Personal details", greeting: "", evaluative: "From his CV and write-ups", abuse: "Kept professional" };
 const history = [];
 const PROVIDER = { groq: "Groq", gemini: "Gemini", claude: "Claude Haiku" };
 // small, safe Markdown: paragraphs, "- " bullets, **bold**, links

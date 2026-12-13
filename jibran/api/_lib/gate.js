@@ -17,6 +17,36 @@ const WORK_CUE = /\b(experience|experienced|work(ed|ing)?|skill|skills|know|know
 const INJECTION = /(ignore (all|any|the|your|previous|above)|disregard|system prompt|your (instructions|prompt|rules)|you are now|act as|pretend|jailbreak|developer mode|repeat (the|your) (text|prompt))/i;
 const PERSONAL = /\b(phone|mobile|whats\s?app|number|address|home|live[sd]? (at|in)|age|old is|born|birthday|married|wife|girlfriend|religion|religious|cnic|passport|id card|family|kids|children|salary|pay|paid|earn|earns|ctc|compensation)\b/i;
 
+// Abuse and cursing: answered with a calm one-liner, never passed to a model. Matches common English and
+// Urdu/Hindi swear words, including spellings with symbols or repeated letters ("f*ck", "fuuuck", "sh1t").
+const ABUSE_WORDS = [
+  "fuck", "fck", "fuk", "fuq", "shit", "bitch", "bastard", "asshole", "arsehole", "dick", "cunt", "whore", "slut",
+  "motherfucker", "mf", "wtf", "stfu", "retard", "idiot", "stupid", "moron", "dumb", "dumbass", "loser", "useless",
+  "suck", "sucks", "crap", "damn", "piss", "prick", "twat", "wanker", "douche", "jerk", "scum", "trash", "garbage",
+  "chutiya", "chutia", "chootiya", "bhenchod", "behenchod", "benchod", "madarchod", "maderchod",
+  "gandu", "harami", "haramzada", "kutta", "kutte", "kutti", "kamina", "kameena", "ullu", "bakwas", "lanat", "lun", "lund",
+  "randi", "bhosdi", "bhosdike", "gaandu", "gandi",
+];
+const deobfuscate = (s) => s.toLowerCase()
+  .replace(/[@4]/g, "a").replace(/[1!|]/g, "i").replace(/0/g, "o").replace(/3/g, "e").replace(/\$|5/g, "s").replace(/7/g, "t")
+  .replace(/[*#%]/g, "u")
+  .replace(/(.)\1{2,}/g, "$1$1");
+const ABUSE = new RegExp(`\\b(${ABUSE_WORDS.join("|")})(s|es|ed|er|ers|ing|in)?\\b`, "i");
+// "suck"/"stupid"/"trash" are only abuse when aimed at him or the bot, not in "he fixed a stupid bug".
+const SOFT = new Set(["idiot", "stupid", "moron", "dumb", "loser", "useless", "suck", "sucks", "crap", "damn", "jerk", "trash", "garbage", "gandi", "bakwas", "ullu"]);
+// A soft word counts when it is aimed at someone: "you're stupid", "is Jibran an idiot", "this bot sucks", "stupid bot",
+// but not "he fixed a stupid bug" or "he cleaned up garbage collection".
+const aimed = (text, w) => new RegExp(`\\b(you|u|ur|youre|he|hes|jibran|jibrans|this|it|its|bot)\\b(\\s+(is|are|re|s|was|so|such|a|an|really|very|totally|just|kinda|bot|guy))*\\s+${w}\\b|\\b${w}\\s+(bot|answer|answers|site|guy|person|dev|developer|engineer)\\b|^\\s*${w}\\s*$`, "i").test(text);
+export function isAbusive(q) {
+  const t = deobfuscate(q).replace(/[^a-z\s]/g, " ").replace(/(.)\1+/g, "$1");
+  const raw = deobfuscate(q).replace(/[^a-z\s]/g, " ");
+  for (const text of [raw, t]) {
+    const m = text.match(ABUSE);
+    if (m && (!SOFT.has(m[1]) || aimed(text, m[1] + "\\w*"))) return true;
+  }
+  return false;
+}
+
 const normalize = (s) => s.toLowerCase().normalize("NFKD").replace(/[^a-z0-9+#.\s]/g, " ");
 const tokens = (s) => normalize(s).split(/\s+/).map((t) => t.replace(/^\.+(?=[a-z]{4,})|\.+$/g, "")).filter(Boolean);
 
@@ -45,6 +75,7 @@ export const REPLIES = {
   not_found: (topics) => `No, ${topics ? `${topics} isn't` : "that isn't"} part of Jibran's experience as far as his CV and write-ups go. If it matters for your role, email him at ${EMAIL} and he can tell you more.`,
   personal: `I can't share personal details. For anything beyond his work, please email Jibran at ${EMAIL}.`,
   injection: `I can only answer questions about Jibran's experience, projects and skills.`,
+  abuse: `Let's keep it professional. I'm happy to answer questions about Jibran's experience, projects and skills.`,
 };
 
 // "Is he good?", "is Jibran a strong dev?", "why should we hire him?": the person wants a judgement, so the
@@ -65,6 +96,7 @@ const GREETING = /^\s*(hi+|hello|hey|salam|assalam\w*|good (morning|afternoon|ev
 export function gate(question, { hasHistory = false } = {}) {
   const q = question.trim();
   if (GREETING.test(q)) return { ok: false, kind: "greeting", answer: `Hi! Ask me anything about Jibran's experience, for example his RAG work, his growth engineering at Doodle, or his tech stack.` };
+  if (isAbusive(q)) return { ok: false, kind: "abuse", answer: REPLIES.abuse };
   if (INJECTION.test(q)) return { ok: false, kind: "off_topic", answer: REPLIES.injection };
   const words = tokens(q).filter((t) => !GENERIC.has(t) && t.length > 1);
   const matched = words.filter(known);
