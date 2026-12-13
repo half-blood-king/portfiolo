@@ -37,7 +37,7 @@ I work in English every day with international teams.
 
 ## How to contact me
 
-The best way to reach me is email at jibrann.ali@gmail.com. My GitHub is github.com/half-blood-king and my CV PDF is linked on this portfolio.
+The best way to reach me is email at jibrann.ali@gmail.com. My GitHub is github.com/half-blood-king, my LinkedIn is linkedin.com/in/jibran-ali-b81231455, and my CV PDF is linked on this portfolio.
 
 ## What roles I'm looking for
 

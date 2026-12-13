@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Ask Jibran assistant avatar">
+<defs>
+<radialGradient id="bg" cx=".5" cy=".4" r=".8"><stop offset="0" stop-color="#1B3A6B"/><stop offset="1" stop-color="#070C1D"/></radialGradient>
+<linearGradient id="hair" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2A1F4A"/><stop offset="1" stop-color="#10122B"/></linearGradient>
+<linearGradient id="glow" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5EEAD0"/><stop offset="1" stop-color="#8FA8FF"/></linearGradient>
+<clipPath id="c"><circle cx="100" cy="100" r="100"/></clipPath>
+</defs>
+<g clip-path="url(#c)">
+<rect width="200" height="200" fill="url(#bg)"/>
+<g fill="none" stroke="#5EEAD0" stroke-opacity=".35">
+<circle cx="100" cy="96" r="84" stroke-dasharray="3 6"/><circle cx="100" cy="96" r="70" stroke-opacity=".2"/></g>
+<path d="M100 12a84 84 0 0 1 72 42" fill="none" stroke="url(#glow)" stroke-width="3" stroke-linecap="round"/>
+<path d="M28 150a84 84 0 0 1-8-40" fill="none" stroke="#5EEAD0" stroke-width="2.5" stroke-linecap="round" stroke-opacity=".8"/>
+<!-- long hair back -->
+<path d="M52 92c-8 46 6 86 20 104h56c14-18 28-58 20-104-4-34-26-58-48-58s-44 24-48 58z" fill="url(#hair)"/>
+<!-- shoulders / suit -->
+<path d="M30 206c2-34 24-52 70-52s68 18 70 52z" fill="#16224D"/>
+<path d="M70 160l30 18 30-18" fill="none" stroke="#5EEAD0" stroke-width="2" stroke-opacity=".9"/>
+<path d="M48 190l20-10M152 190l-20-10" stroke="#5EEAD0" stroke-width="1.5" stroke-opacity=".6"/>
+<circle cx="100" cy="178" r="3" fill="#5EEAD0"/>
+<!-- neck + face -->
+<path d="M88 138h24v22q-12 8-24 0z" fill="#C98E63"/>
+<ellipse cx="100" cy="98" rx="37" ry="46" fill="#E8B48C"/>
+<!-- fringe -->
+<path d="M62 92c-2-34 16-52 40-52 26 0 40 18 36 54-6-18-14-26-26-30-10 10-30 18-50 28z" fill="url(#hair)"/>
+<path d="M104 44c14 6 26 18 30 36" fill="none" stroke="#5EEAD0" stroke-width="2" stroke-opacity=".7" stroke-linecap="round"/>
+<!-- eyes -->
+<path d="M76 96q8-6 16 0" fill="none" stroke="#10122B" stroke-width="3" stroke-linecap="round"/>
+<path d="M108 96q8-6 16 0" fill="none" stroke="#10122B" stroke-width="3" stroke-linecap="round"/>
+<ellipse cx="84" cy="102" rx="5.5" ry="6" fill="#fff"/><ellipse cx="116" cy="102" rx="5.5" ry="6" fill="#fff"/>
+<circle cx="84.5" cy="102.5" r="4" fill="#2BC9B1"/><circle cx="116.5" cy="102.5" r="4" fill="#2BC9B1"/>
+<circle cx="84.5" cy="102.5" r="1.8" fill="#07201B"/><circle cx="116.5" cy="102.5" r="1.8" fill="#07201B"/>
+<circle cx="86" cy="100.8" r="1.1" fill="#fff"/><circle cx="118" cy="100.8" r="1.1" fill="#fff"/>
+<path d="M100 106q-3 10 1 12" stroke="#C98E63" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+<path d="M88 124q12 9 24 0" stroke="#B5524F" stroke-width="3.2" stroke-linecap="round" fill="none"/>
+<circle cx="76" cy="118" r="6" fill="#FF9F8A" opacity=".28"/><circle cx="124" cy="118" r="6" fill="#FF9F8A" opacity=".28"/>
+<!-- headset -->
+<path d="M62 98q0-44 38-48 38 4 38 48" fill="none" stroke="#5EEAD0" stroke-width="4" stroke-linecap="round" opacity=".9"/>
+<rect x="55" y="96" width="9" height="22" rx="4.5" fill="#5EEAD0"/><rect x="136" y="96" width="9" height="22" rx="4.5" fill="#5EEAD0"/>
+<path d="M60 116q4 16 24 18" fill="none" stroke="#5EEAD0" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="86" cy="134" r="3.5" fill="#FF9F8A"/>
+</g>
+<circle cx="100" cy="100" r="98.5" fill="none" stroke="#5EEAD0" stroke-width="3"/>
+</svg>

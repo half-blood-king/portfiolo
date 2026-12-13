@@ -1,8 +1,9 @@
 # "Ask about my experience" chatbot
 
-A small RAG assistant on Jibran's portfolio. Recruiters ask questions; it answers in the
-first person from the files in [`knowledge/`](knowledge/), and says it doesn't know when they don't
-cover something.
+The RAG API behind the "Ask me anything about Jibran" panel on his portfolio. Recruiters ask
+questions; it answers from the files in [`knowledge/`](knowledge/), and says it doesn't know when they
+don't cover something. If this API isn't deployed or has no model key, the panel falls back to the
+separate extractive service at ask-jibran-psi.vercel.app.
 
 ```
 knowledge/*.md ──(deploy: scripts/ingest.mjs)──▶ Upstash Vector (built-in bge embeddings)
@@ -23,8 +24,8 @@ visitor question ─▶ /api/chat ─▶ rate limit ─▶ top-6 chunks ─▶ m
   or no first token within 12 seconds. Claude calls are capped per day (`CLAUDE_DAILY_LIMIT`).
 - **Guardrails:** per-IP limits (6 a minute, 40 a day by default), question length cap,
   grounded-only system prompt, and the last 1,000 questions logged to Redis (`chat:log`).
-- **No keys set:** `GET /api/chat` returns `{"enabled": false}` and the chat button stays hidden.
-  The static site works exactly as before, including under `npx serve`.
+- **No keys set:** `GET /api/chat` returns `{"enabled": false}` and the panel uses the extractive
+  service instead, so the page works exactly as before, including under `npx serve`.
 
 ## Vercel setup
 
@@ -64,5 +65,5 @@ To see what people ask: in the Upstash Redis console, run `LRANGE chat:log 0 50`
 
 ## Local testing
 
-`npx serve .` shows the static site only (the chat button stays hidden). To run the API too,
+`npx serve .` shows the static site only (the panel uses the extractive service). To run the API too,
 use `npx vercel dev` with the env vars in `.env.local`.

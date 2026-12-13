@@ -19,11 +19,12 @@ RAG (ingestion, embeddings, pgvector retrieval), MCP servers, Claude and Claude 
 ## Cloud, DevOps and data
 
 AWS (EKS, ECS/Fargate, S3, SES, CloudWatch), Kubernetes, Docker, CI/CD with GitHub Actions, SonarQube, CodeRabbit, Cloudflare Workers.
-Data: PostgreSQL, pgvector, Redis, query optimization and indexing.
+Data: PostgreSQL, pgvector, Redis, MongoDB, Redshift, query optimization and indexing.
+Observability: Grafana, Prometheus, CloudWatch. DevOps is a moderate area for me: enough to ship and run my own services.
 
 ## Growth, integrations and security
 
-Growth and integrations: Iterable, Intercom, GrowthBook (A/B testing, feature flags), referral systems, Stripe, GitHub APIs, Amazon Selling Partner API.
+Growth and integrations: Iterable, Intercom, GrowthBook (A/B testing, feature flags), Chargebee, referral systems, Stripe, GitHub APIs, Amazon Selling Partner API.
 Security: ABAC (Microsoft Entra), ReBAC (SpiceDB), JWT, secure code review.
 
 ## Years with specific tools

@@ -7,7 +7,7 @@ and uses keyword search instead, so the bot still works.
 
 ## Writing rules
 
-- Write in the first person, as Jibran. The bot answers as "I".
+- Write in the first person, as Jibran. The bot rewrites it as "Jibran"/"he" in answers.
 - One topic per `##` section. Keep a section under ~250 words; split longer ones.
 - Put facts, numbers and specifics in. Vague text gives vague answers.
 - Anything inside `<!-- ... -->` is stripped before indexing. Placeholders use

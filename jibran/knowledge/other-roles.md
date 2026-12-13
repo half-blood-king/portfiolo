@@ -5,9 +5,11 @@ source: CV
 
 ## PentaNova LLC (contract, 2023 to 2025)
 
-Part-time contract software engineer. I built backend services and APIs in Node.js (Express) and Django, and shipped an Electron desktop application.
+Part-time contract engineer. I was lead engineer on all three PentaNova client products, and also built Node.js (Express) services and an Electron desktop app.
 
-<!-- TODO(Jibran): what the Electron app did and who used it. -->
+- Gerfin.net (Germany): pulls German company accounts from the Bundesanzeiger and Unternehmensregister straight into Excel through an add-in, with bulk downloads by registered seat and reporting year and three pricing tiers. Django backend, Next.js frontend.
+- STK Automotive (UK): a used-car dealer's site with a searchable stock list (make, price, year, mileage, fuel, transmission), saved cars and an archive of sold cars. Next.js. stkautomotive.co.uk
+- Jouzu (iOS and Android): a Japanese-learning app built around voiced conversations with AI characters, plus lessons, flashcards and quizzes. Python Flask backend for the site. jouzu.ai
 
 ## NAVTTC Laravel instructor (May to August 2025)
 

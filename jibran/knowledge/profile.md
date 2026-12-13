@@ -5,13 +5,13 @@ source: CV
 
 ## Who I am
 
-I'm Jibran Ali, a senior software engineer working across product, full-stack and AI, based in Lahore, Pakistan. I have nearly 5 years of professional experience shipping production systems end to end: data model, services, UI, CI/CD and cloud operations. I'm open to remote roles or relocation.
+I'm Jibran Ali, a senior pi-shaped engineer based in Lahore, Pakistan: I go deep in two areas, AI engineering and full-stack product work, with a solid base in DevOps, data and mentoring. I have nearly 5 years of professional experience shipping production systems end to end: data model, services, UI, CI/CD and cloud operations. I'm open to remote roles or relocation.
 
 My main languages are Go, Python, TypeScript/JavaScript and Ruby, and I also work in Java and SQL. I've built backends in Go microservices, Spring Boot, FastAPI, Django, Ruby on Rails, Node.js, NestJS and Express, and front ends in Next.js and React.
 
 ## What I'm doing now
 
-I'm a senior software engineer at CodingCops, a software consultancy in Lahore, embedded with client product teams on long-term engagements. Since October 2026 I've been a product engineer on the growth team at Doodle, the scheduling platform. I build Go and Spring Boot microservices on Kafka and Kubernetes, integrate lifecycle platforms (Iterable and Intercom), run experiments in GrowthBook, and own a CI/CD pipeline that ships to production daily.
+I'm a senior software engineer at CodingCops, a software consultancy in Lahore, embedded with client product teams on long-term engagements. Since 15 October 2026 I've been a senior full-stack engineer on the growth team at Doodle, the scheduling platform. I build Go and Spring Boot microservices on Kafka and Kubernetes, integrate lifecycle platforms (Iterable and Intercom), run experiments in GrowthBook, and own a CI/CD pipeline that ships to production daily.
 
 ## AI and LLM experience in one paragraph
 
@@ -20,6 +20,8 @@ At Perpetual Intelligence (May 2025 to May 2026) I designed and built a RAG syst
 ## How I work
 
 I mentor engineers, review code for quality and security, and explain technical trade-offs clearly to product, design and stakeholders. I like owning a feature from the schema to production monitoring rather than handing pieces off.
+
+I've mentored 12 junior developers across 3 companies. I care about the business result, not just the pull request: referral systems, billing experiments, onboarding completion and infrastructure cost.
 
 <!-- TODO(Jibran): add 2-3 sentences on what kind of team and problems you want next, in your own words. -->
 
