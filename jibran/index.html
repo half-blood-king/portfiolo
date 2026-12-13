@@ -465,6 +465,7 @@ msg("bot", "Hi, I'm Jibran's CV assistant. Ask me anything about his experience,
 const LOCAL_API = "api/chat";
 const localReady = fetch(LOCAL_API, { headers: { accept: "application/json" } })
   .then(r => (r.ok ? r.json() : null)).then(d => !!(d && d.enabled)).catch(() => false);
+const GATE_LABEL = { not_found: "Not in his experience", off_topic: "Only about Jibran's work", personal: "Personal details", greeting: "" };
 const history = [];
 const PROVIDER = { groq: "Groq", gemini: "Gemini", claude: "Claude Haiku" };
 // small, safe Markdown: paragraphs, "- " bullets, **bold**, links
@@ -485,6 +486,19 @@ async function askLocal(text, bot, bub) {
   const r = await fetch(LOCAL_API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ messages: history.slice(-6) }) });
   if (r.status === 429) { history.pop(); throw new Error("rate"); }
   if (!r.ok) { history.pop(); throw new Error("local"); }
+  // JSON reply: either the scope gate answered (not in his experience, off topic), or no model key is set
+  // and the question is in scope, so hand it to the extractive service.
+  if ((r.headers.get("content-type") || "").includes("application/json")) {
+    const d = await r.json();
+    history.pop();
+    if (d.fallback) return askRemote(text, bot, bub);
+    bub.innerHTML = '<span class="txt"></span>';
+    if (d.kind !== "greeting") bot.classList.add("warn");
+    await stream(bub.querySelector(".txt"), d.answer);
+    const label = GATE_LABEL[d.kind];
+    if (label) bub.insertAdjacentHTML("beforeend", '<div class="how">' + label + "</div>");
+    return;
+  }
   bub.innerHTML = '<div class="txt caret"></div>';
   const out = bub.querySelector(".txt"), reader = r.body.getReader(), dec = new TextDecoder();
   let answer = "";
