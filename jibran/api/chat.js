@@ -91,7 +91,13 @@ export async function POST(request) {
     routed = await routeChat({ system: SYSTEM(context), messages: history });
   } catch (e) {
     console.error(e.message);
-    return json({ error: "The assistant is busy right now. Please try again in a minute, or email me." }, 503);
+    // Every model failed (bad key, rate limit, outage). Don't leave the visitor with an error: answer a
+    // judgement question with the pitch, and send anything else to the page's extractive fallback.
+    // X-Provider-Status carries only provider names and HTTP codes, e.g. "groq:401,gemini:429".
+    const status = { "X-Provider-Status": (e.failures || []).join(",") };
+    logQuestion({ q: last.content.slice(0, 300), provider: "fallback", failures: e.failures });
+    if (verdict.general) return json({ answer: PITCH, kind: "evaluative" }, 200, status);
+    return json({ fallback: true }, 200, status);
   }
   logQuestion({ q: last.content.slice(0, 300), provider: routed.provider });
 
