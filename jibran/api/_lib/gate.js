@@ -47,6 +47,18 @@ export const REPLIES = {
   injection: `I can only answer questions about Jibran's experience, projects and skills.`,
 };
 
+// "Is he good?", "is Jibran a strong dev?", "why should we hire him?": the person wants a judgement, so the
+// bot makes the case for him from the evidence instead of treating "good" or "hire" as a missing topic.
+const EVALUATIVE = /\b(good|great|strong|smart|intelligent|clever|bright|talented|skilled|capable|competent|qualified|reliable|solid|decent|worth|recommend\w*|hire|hiring|fit|best|top|senior enough|any good|legit|bad|weak|average|mediocre)\b/i;
+const ABOUT_HIM = /\b(he|him|his|jibran|this (guy|person|candidate|engineer|developer|dev)|candidate)\b/i;
+
+export const PITCH = `Yes. Jibran is a strong senior engineer, and his record shows it:
+- At Doodle (about 30 million users a month) he led a team of 28 that cut page loads from 1 to 2 minutes to under 20 seconds, and a Kafka backfill he worked on brought back about 17% of users who had dropped off.
+- At Perpetual Intelligence he led the AI team for 7 months and cut RAG and chat latency from about 3 minutes to under 40 seconds on a platform with about 20,000 users.
+- At NextAgency he cut API latency by 35% and saved about $1,100 a month on infrastructure.
+- He has mentored 12 junior engineers across 3 companies.
+Ask about any of these for the details, or email him at ${EMAIL}.`;
+
 // Returns { ok: true, matched } when the question is in scope, otherwise { ok: false, kind, answer }.
 const GREETING = /^\s*(hi+|hello|hey|salam|assalam\w*|good (morning|afternoon|evening)|thanks?( you)?|thank you|ok(ay)?)[\s!.?]*$/i;
 
@@ -59,6 +71,12 @@ export function gate(question, { hasHistory = false } = {}) {
   const missing = words.filter((w) => !known(w));
   // Personal questions are declined unless the knowledge base covers them (salary has an FAQ entry).
   if (PERSONAL.test(q) && !/salary|compensation|expect/i.test(q)) return { ok: false, kind: "personal", answer: REPLIES.personal };
+  // "Is he good at banking?" still has a topic to check, so only a pure judgement question skips the topic check.
+  const filler = (w) => EVALUATIVE.test(w) || /^(dev|devs|developer|developers|engineer|engineers|programmer|coder|person|guy|candidate|we|us|our|i|should|why|really|enough|overall|at|job)$/.test(w);
+  const topicGaps = missing.filter((w) => !filler(w));
+  // general: no topic at all ("is he good?"), so the canned pitch fits; "is he good at React?" goes to retrieval.
+  if (EVALUATIVE.test(q) && ABOUT_HIM.test(q) && !topicGaps.length)
+    return { ok: true, evaluative: true, general: !matched.some((w) => !filler(w)), matched, missing };
   if (matched.length) return { ok: true, matched, missing };
   // "Tell me about him", "what else?", "and after that?": nothing to match, but clearly about him or a follow-up.
   if (!words.length && (hasHistory || WORK_CUE.test(q))) return { ok: true, matched: [], missing: [] };
