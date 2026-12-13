@@ -121,6 +121,7 @@ export const anyProviderEnabled = () => PROVIDERS.some((p) => p.enabled());
 // already primed with its first chunk so a failure before output falls through to the next provider.
 export async function routeChat({ system, messages }) {
   const errors = [];
+  const failures = []; // { provider, status } only: safe to expose for debugging, no messages or keys
   for (const p of PROVIDERS) {
     if (!p.enabled()) continue;
     const ctrl = new AbortController();
@@ -138,10 +139,12 @@ export async function routeChat({ system, messages }) {
       clearTimeout(timer);
       ctrl.abort();
       errors.push(`${p.name}: ${e.message}`);
+      failures.push(`${p.name}:${e.status || (e.name === "AbortError" || /timeout/.test(e.message) ? "timeout" : "error")}`);
       console.warn("router fallback", p.name, e.message);
     }
   }
   const err = new Error(`All providers failed: ${errors.join(" | ") || "none configured"}`);
   err.status = errors.length ? 503 : 501;
+  err.failures = failures;
   throw err;
 }
