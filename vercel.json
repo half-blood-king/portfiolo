@@ -1,0 +1,14 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": "node jibran/scripts/ingest.mjs",
+  "outputDirectory": ".",
+  "functions": {
+    "api/jibran/chat.js": {
+      "maxDuration": 30,
+      "includeFiles": "jibran/knowledge/**"
+    }
+  },
+  "rewrites": [
+    { "source": "/jibran/api/chat", "destination": "/api/jibran/chat" }
+  ]
+}

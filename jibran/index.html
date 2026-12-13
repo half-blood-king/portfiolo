@@ -465,7 +465,7 @@ msg("bot", "Hi, I'm Jibran's CV assistant. Ask me anything about his experience,
 const LOCAL_API = "api/chat";
 const localReady = fetch(LOCAL_API, { headers: { accept: "application/json" } })
   .then(r => (r.ok ? r.json() : null)).then(d => !!(d && d.enabled)).catch(() => false);
-const GATE_LABEL = { not_found: "Not in his experience", off_topic: "Only about Jibran's work", personal: "Personal details", greeting: "" };
+const GATE_LABEL = { not_found: "Not in his experience", off_topic: "Only about Jibran's work", personal: "Personal details", greeting: "", evaluative: "From his CV and write-ups", abuse: "Kept professional" };
 const history = [];
 const PROVIDER = { groq: "Groq", gemini: "Gemini", claude: "Claude Haiku" };
 // small, safe Markdown: paragraphs, "- " bullets, **bold**, links
@@ -475,8 +475,13 @@ function md(text) {
     const inl = t => t.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
       .replace(/(https?:\/\/[^\s<]+[^\s<.,)])/g, '<a href="$1" target="_blank" rel="noopener">$1</a>')
       .replace(/\b([\w.+-]+@[\w-]+\.[\w.]+\w)\b/g, '<a href="mailto:$1">$1</a>');
-    if (lines.every(l => /^\s*[-*•] /.test(l))) return "<ul>" + lines.map(l => "<li>" + inl(l.replace(/^\s*[-*•] /, "")) + "</li>").join("") + "</ul>";
-    return "<p>" + inl(lines.join("<br>")) + "</p>";
+    // Group runs of bullet lines into lists, so "Intro:\n- a\n- b" renders as a paragraph and a list.
+    const isLi = l => /^\s*[-*•] /.test(l);
+    let html = "", run = [];
+    const flush = () => { if (!run.length) return; html += isLi(run[0]) ? "<ul>" + run.map(l => "<li>" + inl(l.replace(/^\s*[-*•] /, "")) + "</li>").join("") + "</ul>" : "<p>" + inl(run.join("<br>")) + "</p>"; run = []; };
+    for (const l of lines) { if (run.length && isLi(l) !== isLi(run[0])) flush(); run.push(l); }
+    flush();
+    return html;
   }).join("");
 }
 
@@ -493,8 +498,9 @@ async function askLocal(text, bot, bub) {
     history.pop();
     if (d.fallback) return askRemote(text, bot, bub);
     bub.innerHTML = '<span class="txt"></span>';
-    if (d.kind !== "greeting") bot.classList.add("warn");
+    if (d.kind !== "greeting" && d.kind !== "evaluative") bot.classList.add("warn");
     await stream(bub.querySelector(".txt"), d.answer);
+    if (d.kind === "evaluative") bub.querySelector(".txt").innerHTML = md(d.answer);
     const label = GATE_LABEL[d.kind];
     if (label) bub.insertAdjacentHTML("beforeend", '<div class="how">' + label + "</div>");
     return;
