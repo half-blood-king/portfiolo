@@ -129,6 +129,7 @@ footer{padding:1.5rem 0 3rem;color:var(--muted);font-size:.85rem}
 .m.bot .bub{background:var(--panel2);border:1px solid var(--line);border-top-left-radius:4px}
 .m.me .bub{background:linear-gradient(180deg,var(--gold),var(--gold2));color:#04231D;border-top-right-radius:4px;font-weight:500}
 .m.warn .bub{color:var(--muted)}
+.bub .txt p{margin:0 0 .5rem}.bub .txt p:last-child{margin:0}.bub .txt ul{margin:.2rem 0 .5rem;padding-left:1.1rem}
 .caret::after{content:"";display:inline-block;width:.5em;height:1em;background:var(--gold);margin-left:2px;vertical-align:-.15em;animation:bl 1s steps(2) infinite}
 @keyframes bl{50%{opacity:0}}
 .dots{display:inline-flex;gap:.25rem;padding:.2rem 0}.dots i{width:.4rem;height:.4rem;border-radius:50%;background:var(--muted);animation:bn 1s infinite}.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
@@ -298,7 +299,7 @@ dl.spec a{color:var(--gold);text-underline-offset:3px}
         <a class="btn" href="https://www.linkedin.com/in/jibran-ali-b81231455/" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4V21H3zM9.5 9.75h3.8v1.6h.06c.53-1 1.82-2.05 3.75-2.05 4 0 4.74 2.63 4.74 6.05V21h-4v-5.1c0-1.22-.02-2.78-1.7-2.78-1.7 0-1.96 1.33-1.96 2.7V21h-4z"/></svg>LinkedIn</a>
       </div>
     </div>
-    <figure class="photo"><img src="jibran.jpg" alt="Jibran Ali working on a laptop" width="900" height="1044" fetchpriority="high"><figcaption><svg class="i"><use href="#i-pin"/></svg>Lahore, Pakistan</figcaption></figure>
+    <figure class="photo"><img src="jibran-headshot.jpg" alt="Portrait of Jibran Ali" width="900" height="1125" fetchpriority="high"><figcaption><svg class="i"><use href="#i-pin"/></svg>Lahore, Pakistan</figcaption></figure>
   </div>
 
   <aside class="chat" id="chat" aria-label="Ask anything about Jibran">
@@ -459,13 +460,52 @@ async function stream(el, text) {
 
 msg("bot", "Hi, I'm Jibran's CV assistant. Ask me anything about his experience, projects or skills. I only answer from his CV, and I'll tell you when something isn't in it.");
 
-async function ask(text) {
-  text = text.trim(); if (!text) return;
-  chips.hidden = true;
-  msg("me", esc(text));
-  const bot = msg("bot", '<span class="dots"><i></i><i></i><i></i></span>');
-  const bub = bot.querySelector(".bub");
-  go.disabled = true; q.value = "";
+// The page's own RAG API (api/chat.js): Upstash Vector retrieval and a Groq -> Gemini -> Claude Haiku router.
+// If it isn't deployed or has no model key, the chat falls back to the extractive service above.
+const LOCAL_API = "api/chat";
+const localReady = fetch(LOCAL_API, { headers: { accept: "application/json" } })
+  .then(r => (r.ok ? r.json() : null)).then(d => !!(d && d.enabled)).catch(() => false);
+const history = [];
+const PROVIDER = { groq: "Groq", gemini: "Gemini", claude: "Claude Haiku" };
+// small, safe Markdown: paragraphs, "- " bullets, **bold**, links
+function md(text) {
+  return esc(text).split(/\n{2,}/).map(block => {
+    const lines = block.split("\n");
+    const inl = t => t.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+      .replace(/(https?:\/\/[^\s<]+[^\s<.,)])/g, '<a href="$1" target="_blank" rel="noopener">$1</a>')
+      .replace(/\b([\w.+-]+@[\w-]+\.[\w.]+\w)\b/g, '<a href="mailto:$1">$1</a>');
+    if (lines.every(l => /^\s*[-*•] /.test(l))) return "<ul>" + lines.map(l => "<li>" + inl(l.replace(/^\s*[-*•] /, "")) + "</li>").join("") + "</ul>";
+    return "<p>" + inl(lines.join("<br>")) + "</p>";
+  }).join("");
+}
+
+async function askLocal(text, bot, bub) {
+  history.push({ role: "user", content: text });
+  const t0 = performance.now();
+  const r = await fetch(LOCAL_API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ messages: history.slice(-6) }) });
+  if (r.status === 429) { history.pop(); throw new Error("rate"); }
+  if (!r.ok) { history.pop(); throw new Error("local"); }
+  bub.innerHTML = '<div class="txt caret"></div>';
+  const out = bub.querySelector(".txt"), reader = r.body.getReader(), dec = new TextDecoder();
+  let answer = "";
+  for (;;) {
+    const { value, done } = await reader.read();
+    if (done) break;
+    answer += dec.decode(value, { stream: true });
+    out.innerHTML = md(answer); bottom();
+  }
+  out.classList.remove("caret");
+  history.push({ role: "assistant", content: answer });
+  let sources = [];
+  try { sources = JSON.parse(decodeURIComponent(r.headers.get("x-sources") || "[]")); } catch {}
+  let extra = "";
+  if (sources.length) extra += '<div class="src">' + sources.map(s => "<span>" + ic("layers") + esc(s.source + " › " + s.section) + "</span>").join("") + "</div>";
+  const p = r.headers.get("x-provider");
+  extra += '<div class="how">RAG answer · ' + esc(PROVIDER[p] || p || "") + " · " + Math.round(performance.now() - t0) + " ms</div>";
+  bub.insertAdjacentHTML("beforeend", extra);
+}
+
+async function askRemote(text, bot, bub) {
   const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 20000);
   try {
     const r = await fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ question: text }), signal: ctl.signal });
@@ -483,10 +523,25 @@ async function ask(text) {
     const how = d.blocked ? "Guardrail" : d.abstained ? "Not in his CV" : (d.mode === "llm" ? "AI answer · " + esc(d.provider || "") : "Extracted from his CV");
     extra += '<div class="how">' + how + (d.latency_ms ? " · " + Math.round(d.latency_ms) + " ms" : "") + "</div>";
     bub.insertAdjacentHTML("beforeend", extra);
+  } finally { clearTimeout(t); }
+}
+
+async function ask(text) {
+  text = text.trim(); if (!text) return;
+  chips.hidden = true;
+  msg("me", esc(text));
+  const bot = msg("bot", '<span class="dots"><i></i><i></i><i></i></span>');
+  const bub = bot.querySelector(".bub");
+  go.disabled = true; q.value = "";
+  try {
+    if (await localReady) {
+      try { await askLocal(text, bot, bub); }
+      catch (e) { if (e.message === "rate") throw e; await askRemote(text, bot, bub); }
+    } else await askRemote(text, bot, bub);
   } catch (e) {
     bot.classList.add("warn");
     bub.textContent = e.message === "rate" ? "Lots of questions at once. Please try again in a minute." : "I couldn't reach the service just now. Please try again, or email Jibran directly.";
-  } finally { clearTimeout(t); go.disabled = false; bottom(); q.focus({ preventScroll: true }); }
+  } finally { go.disabled = false; bottom(); q.focus({ preventScroll: true }); }
 }
 form.addEventListener("submit", e => { e.preventDefault(); ask(q.value); });
 chips.addEventListener("click", e => { const b = e.target.closest("button"); if (b) ask(b.textContent); });
