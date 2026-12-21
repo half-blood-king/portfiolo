@@ -3,7 +3,7 @@ title: Other roles
 source: CV
 ---
 
-## PentaNova LLC (contract, 2023 to 2025)
+## PentaNova LLC (contract, 2020 to 2022)
 
 Part-time contract engineer. I was lead engineer on all three PentaNova client products, and also built Node.js (Express) services and an Electron desktop app.
 
