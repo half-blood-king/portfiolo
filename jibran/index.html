@@ -251,6 +251,33 @@ dl.spec a{color:var(--gold);text-underline-offset:3px}
 .pl p{margin:0;color:#CBD3EE;font-size:.93rem}
 @media(max-width:760px){.pl{grid-template-columns:1fr;gap:.4rem}}
 #pitch{margin-bottom:3rem}
+
+/* mobile menu, and a shortcut to the chat when it sits below the hero */
+.top nav a{white-space:nowrap}
+.menu-btn{display:none;flex:none;width:2.75rem;height:2.75rem;padding:0;border:1px solid var(--line);border-radius:4px;background:rgba(18,26,56,.7);color:var(--text);cursor:pointer;place-content:center;gap:5px}
+.menu-btn span{display:block;width:1.15rem;height:2px;border-radius:2px;background:currentColor;transition:transform .2s,opacity .2s}
+.top.open .menu-btn span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.top.open .menu-btn span:nth-child(2){opacity:0}
+.top.open .menu-btn span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.ask-fab{display:none}
+#chat,.rest section{scroll-margin-top:5rem}
+@media(min-width:821px){.top nav a.only-small{display:none}}
+@media(max-width:1060px){
+  .ask-fab{display:inline-flex;align-items:center;gap:.5rem;position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:40;font:600 .9rem/1 var(--body);text-decoration:none;color:#04231D;background:linear-gradient(180deg,var(--gold),var(--gold2));padding:.85rem 1.1rem;border-radius:999px;box-shadow:0 14px 30px -10px rgba(0,0,0,.75);transition:opacity .2s,transform .2s}
+  .ask-fab.hide{opacity:0;pointer-events:none;transform:translateY(10px)}
+}
+@media(max-width:820px){
+  .top .in{gap:.6rem}
+  .top .cta{margin-left:auto}
+  .menu-btn{display:grid}
+  .top nav{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;gap:.2rem;padding:.6rem clamp(16px,3vw,40px) 1rem;border:0;border-bottom:1px solid var(--line);border-radius:0;background:var(--bg);box-shadow:0 24px 40px -20px rgba(0,0,0,.8)}
+  .top.open nav{display:flex}
+  .top nav a{font-size:1rem;padding:.95rem 1rem;border-radius:4px}
+}
+@media(max-width:400px){
+  .top .cta{padding:.7rem}
+  .top .cta span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+}
 </style>
 <link rel="icon" type="image/svg+xml" href="avatar.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
@@ -282,8 +309,9 @@ dl.spec a{color:var(--gold);text-underline-offset:3px}
 
 <header class="top"><div class="in">
   <a class="brand" href="#top"><span class="pi" aria-hidden="true">π</span>Jibran Ali</a>
-  <nav aria-label="Sections"><a href="#shape">The pi shape</a><a href="#work">Work</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
-  <a class="cta" href="mailto:jibrann.ali@gmail.com"><svg class="i"><use href="#i-mail"/></svg>Get in touch</a>
+  <nav id="nav" aria-label="Sections"><a href="#shape">The pi shape</a><a href="#work">Work</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a><a class="only-small" href="#chat">Ask the chatbot</a></nav>
+  <a class="cta" href="mailto:jibrann.ali@gmail.com" aria-label="Get in touch by email"><svg class="i"><use href="#i-mail"/></svg><span>Get in touch</span></a>
+  <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
 </div></header>
 
 <div class="layout" id="top">
@@ -430,6 +458,7 @@ dl.spec a{color:var(--gold);text-underline-offset:3px}
   </main>
 </div>
 
+<a class="ask-fab" href="#chat"><svg class="i"><use href="#i-spark"/></svg>Ask about Jibran</a>
 <script>
 function fb(i){var m=document.createElement("i");m.className="mono";m.textContent=i.dataset.m||"";i.replaceWith(m)}
 
@@ -571,6 +600,17 @@ document.getElementById("year").textContent = new Date().getFullYear();
 if(!('IntersectionObserver' in window))return;
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(a){a.classList.remove('on')});var a=map[e.target.id];if(a)a.classList.add('on')}})},{rootMargin:'-35% 0px -55% 0px'});
 Object.keys(map).forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el)})})();
+// mobile menu
+(function(){var top=document.querySelector('.top'),btn=top.querySelector('.menu-btn'),nav=document.getElementById('nav');
+function set(o){top.classList.toggle('open',o);btn.setAttribute('aria-expanded',o?'true':'false');btn.setAttribute('aria-label',o?'Close menu':'Open menu')}
+btn.addEventListener('click',function(){set(!top.classList.contains('open'))});
+nav.addEventListener('click',function(e){if(e.target.closest('a'))set(false)});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&top.classList.contains('open')){set(false);btn.focus()}});
+document.addEventListener('click',function(e){if(!top.contains(e.target))set(false)});
+addEventListener('resize',function(){if(innerWidth>820)set(false)});})();
+// hide the "Ask about Jibran" button while the chat is on screen
+(function(){var fab=document.querySelector('.ask-fab'),chat=document.getElementById('chat');if(!('IntersectionObserver' in window))return;
+new IntersectionObserver(function(es){fab.classList.toggle('hide',es[0].isIntersecting)},{threshold:.25}).observe(chat);})();
 </script>
 </body>
 </html>
