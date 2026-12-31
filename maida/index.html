@@ -425,6 +425,9 @@ body { font-size: 1rem; }
 .qb.after b { color: #FF9CC0; }
 @keyframes barin { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 @media (prefers-reduced-motion: reduce) { .qb i { animation: none; } }
+
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .r-big { background: linear-gradient(150deg, #3A1A35, #1E1220 65%); border-color: color-mix(in srgb, #FF7DAE 45%, #3A2738); box-shadow: 0 0 0 1px rgba(255,125,174,.12), 0 24px 60px -30px rgba(255,125,174,.45); } }
+:root[data-theme="dark"] .r-big { background: linear-gradient(150deg, #3A1A35, #1E1220 65%); border-color: color-mix(in srgb, #FF7DAE 45%, #3A2738); }
 </style>
 <script>function fb(i){var m=document.createElement('i');m.className='mono';m.setAttribute('aria-hidden','true');m.textContent=i.dataset.m||'';i.replaceWith(m)}</script>
 </head>
