@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Maida Maqbool, full-stack software engineer and technical support engineer in Lahore. React, Next.js, Node.js, TypeScript, Ruby on Rails, PostgreSQL and AWS. Four years leading engineering and supporting customers on a live SaaS platform.">
-<meta property="og:title" content="Maida Maqbool, Full-Stack Software Engineer and Technical Support Engineer">
-<meta property="og:description" content="Full-stack and technical support engineer who led the modernisation of a live SaaS platform: Rails to Next.js, a 4,200 ms query cut to 28 ms, a move to Docker on AWS ECS, and daily customer support on US Eastern time.">
+<meta name="description" content="Maida Maqbool, senior full-stack software engineer in Lahore. Next.js, React, TypeScript, Node.js and NestJS, Ruby on Rails, PostgreSQL, AWS and AI features with Amazon Bedrock and RAG. Four years as lead engineer on a live SaaS platform.">
+<meta property="og:title" content="Maida Maqbool, Senior Full-Stack Software Engineer">
+<meta property="og:description" content="Senior full-stack engineer who led the modernisation of a live SaaS platform: Rails to Next.js and NestJS, a 4,200 ms query cut to 28 ms, a move to Docker on AWS ECS, and AI features with Amazon Bedrock, RAG and a knowledge-base agent.">
 <title>Maida Maqbool</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -228,7 +228,35 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
 }
 .avatar { display: block; width: 120px; height: 120px; border-radius: 50%; object-fit: cover; margin-bottom: 1.5rem; border: 4px solid var(--card); box-shadow: 0 0 0 1px var(--rule); }
 .avatar[hidden] { display: none; }
+
+/* stack logos */
+.tk { border-top: 1px solid var(--rule); }
+.tkrow { display: grid; grid-template-columns: 13rem minmax(0, 1fr); gap: 1.4rem; padding: 1.3rem 0; border-bottom: 1px solid var(--rule); }
+.tkh h3 { font-size: 1.15rem; font-weight: 700; letter-spacing: -.01em; margin-bottom: .3rem; }
+.tkh p { color: var(--muted); font-size: .88rem; line-height: 1.45; }
+.stack { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(5.6rem, 1fr)); gap: .65rem; }
+.stack li { display: flex; flex-direction: column; align-items: center; gap: .5rem; padding: .75rem .35rem .6rem; border-radius: 12px; background: linear-gradient(160deg, #FFFFFF, #EEF2FA); border: 1px solid #DDE3EE; box-shadow: 0 10px 22px -16px rgba(26, 33, 48, .45); transition: transform .2s; }
+.stack li:hover { transform: translateY(-3px); }
+.stack img { width: 2.1rem; height: 2.1rem; object-fit: contain; }
+.stack span { font: 600 .72rem/1.2 var(--font); color: #2B3566; text-align: center; }
+.mono { font: 800 .9rem/2.1rem var(--font); font-style: normal; width: 2.1rem; height: 2.1rem; border-radius: 9px; text-align: center; color: #fff; background: linear-gradient(145deg, #4C68E0, #2846C8); display: block; letter-spacing: -.02em; }
+@media (max-width: 700px) { .tkrow { grid-template-columns: 1fr; gap: .7rem; } }
+@media (prefers-reduced-motion: reduce) { .stack li { transition: none; } .stack li:hover { transform: none; } }
+
+/* where I've worked */
+.logos { margin: 0 0 clamp(3rem, 6vw, 4.5rem); }
+.logos .kicker { margin-bottom: .8rem; }
+.band { background: #EEF2FA; border: 1px solid #DDE3EE; border-radius: 14px; padding: 1.3rem 0; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 80px, #000 calc(100% - 80px), transparent 100%); mask-image: linear-gradient(90deg, transparent 0, #000 80px, #000 calc(100% - 80px), transparent 100%); }
+.track { display: flex; align-items: center; width: max-content; animation: slide 30s linear infinite; }
+.band:hover .track { animation-play-state: paused; }
+.track > * { flex: none; margin: 0 2.4rem; display: flex; align-items: center; }
+.track img { height: 32px; width: auto; display: block; }
+.track .word { font: 800 1.35rem/1 var(--font); letter-spacing: -.03em; color: #1A2130; }
+.track .word small { font: 500 .75rem/1 var(--mono); letter-spacing: .02em; color: #586274; margin-left: .5rem; }
+@keyframes slide { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .track { animation: none; flex-wrap: wrap; width: auto; justify-content: center; gap: 1rem 0; } .track [aria-hidden="true"] { display: none; } }
 </style>
+<script>function fb(i){var m=document.createElement('i');m.className='mono';m.setAttribute('aria-hidden','true');m.textContent=i.dataset.m||'';i.replaceWith(m)}</script>
 </head>
 <body>
 
@@ -253,11 +281,11 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
         <p class="status"><span class="dot" aria-hidden="true"></span>Open to roles in Lahore or remote</p>
         <h1>Maida Maqbool</h1>
         <ul class="roles" aria-label="Roles">
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg>Full-Stack Software Engineer</li>
-          <li class="alt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 14v-2a9 9 0 0 1 18 0v2"/><path d="M21 14v3a2 2 0 0 1-2 2h-1v-6h3zM3 14v3a2 2 0 0 0 2 2h1v-6H3z"/></svg>Technical Support Engineer</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg>Senior Full-Stack Software Engineer</li>
+          <li class="alt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/><circle cx="12" cy="12" r="3"/></svg>AI features and agents</li>
         </ul>
-        <p class="stackline">React · Next.js · Node.js · TypeScript · Ruby on Rails · AWS</p>
-        <p class="intro">For four years I was lead engineer on NextAgency, a live SaaS platform used by 1,400+ US insurance agencies and 9,000+ users. I led its move from Rails to Next.js and NestJS, made its slowest pages fast, cut its release time and AWS bill, and supported its customers on US Eastern time, while the product stayed live.</p>
+        <p class="stackline">Next.js · React · TypeScript · Node.js · NestJS · Ruby on Rails · PostgreSQL · AWS</p>
+        <p class="intro">I'm a Senior Software Engineer at Softconsults in Lahore. Before that I spent four years as lead engineer on NextAgency, a live SaaS platform used by 1,400+ US insurance agencies and 9,000+ users: I led its move from Rails to Next.js and NestJS, made its slowest pages fast, cut its release time and AWS bill, and shipped its AI features, while the product stayed live.</p>
         <div class="actions">
           <a class="btn solid" href="mailto:maidlimaqbool@gmail.com">Email me</a>
           <a class="btn line" href="Maida_Maqbool_CV.pdf" download>Download CV</a>
@@ -288,6 +316,10 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
         <div><dt>users on the platform</dt><dd>9,000+</dd></div>
         <div><dt>hours of customer support every day, EST</dt><dd>3</dd></div>
       </dl>
+    </div>
+    <div class="wrap logos">
+      <p class="kicker">Teams I've shipped with</p>
+      <div class="band"><div class="track"><span class="word">Softconsults<small>Senior Software Engineer</small></span><span><img src="https://nextagency.com/wp-content/uploads/2026/05/NextAgency-Logo-1400x217-1.webp" alt="NextAgency"></span><span class="word">CodingCops<small>lead engineer on NextAgency</small></span><span class="word">Kinectro<small>Software Engineer</small></span><span class="word">UET Lahore<small>BS Computer Science</small></span><span aria-hidden="true" class="word">Softconsults<small>Senior Software Engineer</small></span><span aria-hidden="true"><img src="https://nextagency.com/wp-content/uploads/2026/05/NextAgency-Logo-1400x217-1.webp" alt=""></span><span aria-hidden="true" class="word">CodingCops<small>lead engineer on NextAgency</small></span><span aria-hidden="true" class="word">Kinectro<small>Software Engineer</small></span><span aria-hidden="true" class="word">UET Lahore<small>BS Computer Science</small></span></div></div>
     </div>
   </div>
 
@@ -366,9 +398,14 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
 
         <article class="case">
           <div class="top"><span class="kicker">AI</span><span class="num">06</span></div>
-          <h3>AI features</h3>
-          <p>Integrated Amazon Bedrock into the product, which helped lift sales and revenue by about 4%, and built a Python RAG pipeline that serves answers from an Ollama-hosted model to the web app. I also use Claude every day to plan, write and review code, and I check every change before it merges.</p>
-          <ul class="chips" aria-label="Built with"><li>Amazon Bedrock</li><li>Python</li><li>RAG</li><li>Ollama</li><li>Claude</li></ul>
+          <h3>AI features and a knowledge-base agent</h3>
+          <p>Integrated Amazon Bedrock into the product, which helped lift sales and revenue by about 4%, and built a Python RAG pipeline that serves answers from an Ollama-hosted model to the web app.</p>
+          <ul>
+            <li>Built an agent for NextAgency that searches the product's docs and knowledge base, calls tools to fetch the information it needs, and answers from the knowledge base and the latest legal rules</li>
+            <li>Use Claude every day to plan, write and review code, and review the pull requests Claude raises before they merge</li>
+            <li>Write CLAUDE.md files so the AI tools follow each codebase's conventions</li>
+          </ul>
+          <ul class="chips" aria-label="Built with"><li>Amazon Bedrock</li><li>Python</li><li>RAG</li><li>Ollama</li><li>AI agents</li><li>Tool calling</li><li>Claude</li></ul>
         </article>
 
         <article class="case">
@@ -428,15 +465,15 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
         <h2>What I've used in production</h2>
         <p>Grouped by where it sits in the stack.</p>
       </div>
-      <dl class="skills">
-        <div><dt>Front end</dt><dd><ul class="chips"><li>React</li><li>Next.js (App Router)</li><li>TypeScript</li><li>JavaScript</li><li>Redux</li><li>React DnD</li><li>Tailwind CSS</li><li>HTML</li><li>CSS</li><li>Figma to code</li><li>React Native</li></ul></dd></div>
-        <div><dt>Back end</dt><dd><ul class="chips"><li>Node.js</li><li>NestJS</li><li>Express</li><li>Ruby on Rails</li><li>Python</li><li>REST</li><li>GraphQL</li><li>JWT authentication</li><li>Rate limiting</li><li>Sidekiq</li></ul></dd></div>
-        <div><dt>Data</dt><dd><ul class="chips"><li>PostgreSQL</li><li>Query tuning and indexing</li><li>Redis</li><li>Elasticsearch</li><li>MongoDB</li><li>SQL Server</li></ul></dd></div>
-        <div><dt>Technical support</dt><dd><ul class="chips"><li>Issue triage</li><li>Root-cause analysis</li><li>Stripe billing issues</li><li>Datadog</li><li>Regression testing</li><li>Playwright</li><li>US client communication</li></ul></dd></div>
-        <div><dt>Cloud and delivery</dt><dd><ul class="chips"><li>AWS ECS</li><li>RDS</li><li>S3</li><li>CloudFront</li><li>IAM</li><li>ElastiCache</li><li>Docker</li><li>Kubernetes</li><li>GitHub Actions</li><li>Linux</li></ul></dd></div>
-        <div><dt>Microsoft stack</dt><dd><ul class="chips"><li>C#</li><li>ASP.NET</li><li>SQL Server</li><li>jQuery</li><li>Microsoft Entra</li></ul></dd></div>
-        <div><dt>Integrations and AI</dt><dd><ul class="chips"><li>Stripe</li><li>Twilio</li><li>DocuSign</li><li>Zapier</li><li>Webhooks</li><li>Pusher and WebSockets</li><li>Postman</li><li>Amazon Bedrock</li><li>RAG pipelines</li><li>Ollama</li><li>Claude</li></ul></dd></div>
-      </dl>
+      <div class="tk">
+        <div class="tkrow"><div class="tkh"><h3>Front end</h3><p>Next.js and React with TypeScript, built from Figma.</p></div><ul class="stack"><li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg" alt="" loading="lazy" data-m="Re" onerror="fb(this)"><span>React</span></li><li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nextjs/nextjs-original.svg" alt="" loading="lazy" data-m="NJ" onerror="fb(this)"><span>Next.js</span></li><li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/typescript/typescript-original.svg" alt="" loading="lazy" data-m="Ty" onerror="fb(this)"><span>TypeScript</span></li><li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg" alt="" loading="lazy" data-m="Ja" onerror="fb(this)"><span>JavaScript</span></li><li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/redux/redux-original.svg" alt="" loading="lazy" data-m="Re" onerror="fb(this)"><span>Redux</span></li><li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tailwindcss/tailwindcss-original.svg" alt="" loading="lazy" data-m="TC" onerror="fb(this)"><span>Tailwind CSS</span></li><li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg" alt="" loading="lazy" data-m="HT" onerror="fb(this)"><span>HTML</span></li><li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original.svg" alt="" loading="lazy" data-m="CS" onerror="fb(this)"><span>CSS</span></li><li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/figma/figma-original.svg" alt="" loading="lazy" data-m="Fi" onerror="fb(this)"><span>Figma</span></li><li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg" alt="" loading="lazy" data-m="RN" onerror="fb(this)"><span>React Native</span></li></ul></div>
+        <div class="tkrow"><div class="tkh"><h3>Back end</h3><p>NestJS and Rails APIs, with background jobs and auth.</p></div><ul class="stack"><li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nodejs/nodejs-original.svg" alt="" loading="lazy" data-m="NJ" onerror="fb(this)"><span>Node.js</span></li><li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nestjs/nestjs-original.svg" alt="" loading="lazy" data-m="Ne" onerror="fb(this)"><span>NestJS</span></li><li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/express/express-original.svg" alt="" loading="lazy" data-m="Ex" onerror="fb(this)"><span>Express</span></li><li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/rails/rails-plain.svg" alt="" loading="lazy" data-m="RO" onerror="fb(this)"><span>Ruby on Rails</span></li><li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/ruby/ruby-original.svg" alt="" loading="lazy" data-m="Ru" onerror="fb(this)"><span>Ruby</span></li><li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg" alt="" loading="lazy" data-m="Py" onerror="fb(this)"><span>Python</span></li><li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/graphql/graphql-plain.svg" alt="" loading="lazy" data-m="Gr" onerror="fb(this)"><span>GraphQL</span></li><li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/jwt/jwt-original.svg" alt="" loading="lazy" data-m="JW" onerror="fb(this)"><span>JWT</span></li><li><i class="mono" aria-hidden="true">Si</i><span>Sidekiq</span></li></ul></div>
+        <div class="tkrow"><div class="tkh"><h3>Data</h3><p>PostgreSQL tuning, caching and search.</p></div><ul class="stack"><li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postgresql/postgresql-original.svg" alt="" loading="lazy" data-m="Po" onerror="fb(this)"><span>PostgreSQL</span></li><li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/redis/redis-original.svg" alt="" loading="lazy" data-m="Re" onerror="fb(this)"><span>Redis</span></li><li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/elasticsearch/elasticsearch-original.svg" alt="" loading="lazy" data-m="El" onerror="fb(this)"><span>Elasticsearch</span></li><li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mongodb/mongodb-original.svg" alt="" loading="lazy" data-m="Mo" onerror="fb(this)"><span>MongoDB</span></li><li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/microsoftsqlserver/microsoftsqlserver-original.svg" alt="" loading="lazy" data-m="SS" onerror="fb(this)"><span>SQL Server</span></li></ul></div>
+        <div class="tkrow"><div class="tkh"><h3>Cloud and delivery</h3><p>Docker on AWS ECS, shipped by GitHub Actions.</p></div><ul class="stack"><li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/amazonwebservices/amazonwebservices-original.svg" alt="" loading="lazy" data-m="AW" onerror="fb(this)"><span>AWS</span></li><li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/docker/docker-original.svg" alt="" loading="lazy" data-m="Do" onerror="fb(this)"><span>Docker</span></li><li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/kubernetes/kubernetes-original.svg" alt="" loading="lazy" data-m="Ku" onerror="fb(this)"><span>Kubernetes</span></li><li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/githubactions/githubactions-original.svg" alt="" loading="lazy" data-m="GA" onerror="fb(this)"><span>GitHub Actions</span></li><li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/linux/linux-original.svg" alt="" loading="lazy" data-m="Li" onerror="fb(this)"><span>Linux</span></li><li><img src="https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/datadog.svg" alt="" loading="lazy" data-m="Da" onerror="fb(this)"><span>Datadog</span></li><li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/playwright/playwright-original.svg" alt="" loading="lazy" data-m="Pl" onerror="fb(this)"><span>Playwright</span></li></ul></div>
+        <div class="tkrow"><div class="tkh"><h3>AI</h3><p>Bedrock, RAG and agents, with Claude in the daily workflow.</p></div><ul class="stack"><li><i class="mono" aria-hidden="true">AB</i><span>Amazon Bedrock</span></li><li><i class="mono" aria-hidden="true">RA</i><span>RAG</span></li><li><img src="https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/ollama.svg" alt="" loading="lazy" data-m="Ol" onerror="fb(this)"><span>Ollama</span></li><li><img src="https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/claude.svg" alt="" loading="lazy" data-m="Cl" onerror="fb(this)"><span>Claude</span></li><li><i class="mono" aria-hidden="true">AA</i><span>AI agents</span></li></ul></div>
+        <div class="tkrow"><div class="tkh"><h3>Integrations</h3><p>The services agencies depend on.</p></div><ul class="stack"><li><img src="https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/stripe.svg" alt="" loading="lazy" data-m="St" onerror="fb(this)"><span>Stripe</span></li><li><img src="https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/twilio.svg" alt="" loading="lazy" data-m="Tw" onerror="fb(this)"><span>Twilio</span></li><li><img src="https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/docusign.svg" alt="" loading="lazy" data-m="Do" onerror="fb(this)"><span>DocuSign</span></li><li><img src="https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/zapier.svg" alt="" loading="lazy" data-m="Za" onerror="fb(this)"><span>Zapier</span></li><li><img src="https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/pusher.svg" alt="" loading="lazy" data-m="Pu" onerror="fb(this)"><span>Pusher</span></li><li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postman/postman-original.svg" alt="" loading="lazy" data-m="Po" onerror="fb(this)"><span>Postman</span></li></ul></div>
+        <div class="tkrow"><div class="tkh"><h3>Microsoft stack</h3><p>Earlier client work and NextAgency modules.</p></div><ul class="stack"><li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/csharp/csharp-original.svg" alt="" loading="lazy" data-m="C#" onerror="fb(this)"><span>C#</span></li><li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/dotnetcore/dotnetcore-original.svg" alt="" loading="lazy" data-m="AN" onerror="fb(this)"><span>ASP.NET</span></li><li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/jquery/jquery-original.svg" alt="" loading="lazy" data-m="jQ" onerror="fb(this)"><span>jQuery</span></li><li><i class="mono" aria-hidden="true">ME</i><span>Microsoft Entra</span></li></ul></div>
+      </div>
     </div>
   </section>
 
@@ -447,6 +484,13 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
         <h2>Where I've worked</h2>
       </div>
       <ol class="jobs">
+        <li>
+          <time>Dec 2026 to now</time>
+          <div>
+            <h3>Senior Software Engineer</h3>
+            <p class="org">Softconsults, Lahore</p>
+          </div>
+        </li>
         <li>
           <time>Nov 2022 to Oct 2026</time>
           <div>
@@ -488,7 +532,7 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
       <div class="contact">
         <p class="kicker" style="color: inherit; opacity: .7">Contact</p>
         <h2>Hiring an engineer?</h2>
-        <p>I'm looking for a technical support engineering, frontend, backend, full-stack or product engineering role, in Lahore or remote, including US Eastern hours. Email me and I'll get back to you.</p>
+        <p>I'm open to senior full-stack, backend, Ruby on Rails and AI engineering roles, in Lahore or remote, including US Eastern hours. Email me and I'll get back to you.</p>
         <div class="email-row">
           <span class="email" id="email">maidlimaqbool@gmail.com</span>
           <button class="copy" id="copy-email" type="button">Copy email</button>
@@ -512,7 +556,7 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
   // Photo flag. Off by default: the photo is not requested or shown.
   // Turn it on for everyone by setting SHOW_PHOTO to true, or preview it with ?photo=on.
   // Needs photo.jpg next to this page (maida/photo.jpg). If the file is missing, nothing shows.
-  const SHOW_PHOTO = false;
+  const SHOW_PHOTO = true;
   const photoParam = new URLSearchParams(location.search).get('photo');
   if (photoParam === 'on' || (SHOW_PHOTO && photoParam !== 'off')) {
     const avatar = document.getElementById('avatar');
