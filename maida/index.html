@@ -428,6 +428,32 @@ body { font-size: 1rem; }
 
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .r-big { background: linear-gradient(150deg, #3A1A35, #1E1220 65%); border-color: color-mix(in srgb, #FF7DAE 45%, #3A2738); box-shadow: 0 0 0 1px rgba(255,125,174,.12), 0 24px 60px -30px rgba(255,125,174,.45); } }
 :root[data-theme="dark"] .r-big { background: linear-gradient(150deg, #3A1A35, #1E1220 65%); border-color: color-mix(in srgb, #FF7DAE 45%, #3A2738); }
+
+/* receipts v2 */
+.rc-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 1rem; }
+.rc { grid-column: span 4; position: relative; display: flex; flex-direction: column; background: var(--card); border: 1px solid var(--rule); border-radius: 20px; padding: 1.35rem 1.4rem 1.45rem; transition: transform .2s, border-color .2s, box-shadow .2s; }
+.rc:hover { transform: translateY(-3px); border-color: color-mix(in srgb, var(--accent) 40%, var(--rule)); box-shadow: 0 20px 44px -24px color-mix(in srgb, var(--accent) 55%, transparent); }
+.rc-hero { grid-column: span 6; grid-row: span 2; background: linear-gradient(155deg, #3A1A35, #1E1220 62%); color: #F4E4EE; border-color: color-mix(in srgb, #FF7DAE 35%, #3A2738); padding: 1.8rem 1.9rem 1.9rem; overflow: hidden; }
+.rc-hero::before { content: ""; position: absolute; right: -8rem; top: -8rem; width: 24rem; height: 24rem; border-radius: 50%; background: radial-gradient(closest-side, rgba(255,125,174,.30), transparent); pointer-events: none; }
+.rc-hero > * { position: relative; }
+.rc-grid > .rc:nth-child(2), .rc-grid > .rc:nth-child(3) { grid-column: span 6; }
+.rc-label { display: inline-flex; align-items: center; gap: .45rem; font: 500 .72rem/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.rc-hero .rc-label { color: #C9B2C3; }
+.dot { width: .5rem; height: .5rem; border-radius: 50%; }
+.d1 { background: #FF7DAE; box-shadow: 0 0 10px #FF7DAE; } .d2 { background: #8E6BD9; } .d3 { background: #1F8A6A; } .d4 { background: #E9A23B; } .d5 { background: #D2336E; } .d6 { background: #3C8DD9; }
+.rc-big { margin-top: 1.1rem; font: 800 clamp(4.2rem, 9vw, 6.6rem)/.9 var(--font); letter-spacing: -.05em; font-variant-numeric: tabular-nums; background: linear-gradient(110deg, #FFB6D0, #FF7DAE 45%, #B99BFF); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.rc-big span { font-size: .6em; margin-left: .05em; }
+.rc-sub { font: 500 .82rem/1.4 var(--mono); color: #C9B2C3; margin-top: .4rem; }
+.rc-hero .qbars { margin: 1.4rem 0 1.5rem; padding: 0; }
+.rc-num { margin-top: .85rem; font: 800 clamp(1.9rem, 3.2vw, 2.45rem)/1 var(--font); letter-spacing: -.04em; font-variant-numeric: tabular-nums; background: linear-gradient(110deg, var(--ink) 30%, var(--accent)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.rc-num small { display: block; margin-top: .45rem; font: 500 .74rem/1.35 var(--mono); letter-spacing: 0; color: var(--muted); -webkit-text-fill-color: var(--muted); }
+.rc h3 { margin-top: auto; padding-top: 1rem; font: 650 1.06rem/1.3 var(--font); letter-spacing: -.012em; color: var(--ink); }
+.rc-hero h3 { font-size: clamp(1.35rem, 2.3vw, 1.7rem); font-weight: 700; color: #fff; padding-top: 0; }
+.rc-text { margin-top: .4rem; color: var(--muted); font-size: .9rem; line-height: 1.55; }
+.rc-hero .rc-text { color: #C9B2C3; font-size: .98rem; max-width: 32rem; }
+@media (max-width: 960px) { .rc, .rc-grid > .rc:nth-child(2), .rc-grid > .rc:nth-child(3) { grid-column: span 6; } .rc-hero, .rc-grid > .rc:last-child { grid-column: 1 / -1; grid-row: auto; } }
+@media (max-width: 560px) { .rc-grid { grid-template-columns: 1fr; } .rc, .rc-hero, .rc-grid > .rc:nth-child(2), .rc-grid > .rc:nth-child(3) { grid-column: 1 / -1; } }
+@media (prefers-reduced-motion: reduce) { .rc { transition: none; } .rc:hover { transform: none; } }
 </style>
 <script>function fb(i){var m=document.createElement('i');m.className='mono';m.setAttribute('aria-hidden','true');m.textContent=i.dataset.m||'';i.replaceWith(m)}</script>
 </head>
@@ -499,47 +525,49 @@ body { font-size: 1rem; }
       <div class="head">
         <p class="kicker">Why teams hire me</p>
         <h2>Receipts, not adjectives</h2>
+        <p>Six things I'd bring to your team, each with the number behind it.</p>
       </div>
-      <div class="bento">
-        <article class="r r-big">
-          <div class="qbars" aria-hidden="true">
+      <div class="rc-grid">
+        <article class="rc rc-hero">
+          <p class="rc-label"><span class="dot d1"></span>Performance</p>
+          <p class="rc-big">150<span>×</span></p>
+          <p class="rc-sub">faster, on the slowest PostgreSQL query</p>
+          <div class="qbars" aria-label="Query time: 4,200 ms before, 28 ms after">
             <div class="qb"><span>before</span><i style="--w:100%"></i><b>4,200 ms</b></div>
             <div class="qb after"><span>after</span><i style="--w:2%"></i><b>28 ms</b></div>
           </div>
-          <p class="r-tag">perf</p>
-          <p class="r-num"><s>4,200 ms</s> 28 ms</p>
           <h3>I make slow pages fast.</h3>
-          <p>One PostgreSQL query, the right indexes, then a read replica, Redis caching and CloudFront so it stayed fast as the platform grew.</p>
+          <p class="rc-text">The right indexes first, then a read replica, Redis caching and CloudFront, so it stayed fast as the platform grew.</p>
         </article>
-        <article class="r">
-          <p class="r-tag">feat</p>
-          <p class="r-num">1,400+ <small>agencies, still live</small></p>
+        <article class="rc">
+          <p class="rc-label"><span class="dot d2"></span>Modernisation</p>
+          <p class="rc-num">1,400+<small>agencies kept live</small></p>
           <h3>I modernise without switching anything off.</h3>
-          <p>Rails views to Next.js and NestJS, Rails 5.1 to 6, Ruby 2.6 to 3.</p>
+          <p class="rc-text">Rails views to Next.js and NestJS, Rails 5.1 to 6, Ruby 2.6 to 3.</p>
         </article>
-        <article class="r">
-          <p class="r-tag">growth</p>
-          <p class="r-num">+8% <small>agency purchases</small></p>
+        <article class="rc">
+          <p class="rc-label"><span class="dot d3"></span>Revenue</p>
+          <p class="rc-num">+8%<small>agency purchases</small></p>
           <h3>I build for revenue, not just releases.</h3>
-          <p>The drag-and-drop dashboard, plus about 4% more sales with Bedrock and 5% more sign-ups after the onboarding pipeline.</p>
+          <p class="rc-text">From the drag-and-drop dashboard, plus about 4% more sales with Bedrock and 5% more sign-ups from the onboarding pipeline.</p>
         </article>
-        <article class="r">
-          <p class="r-tag">ci</p>
-          <p class="r-num">&lt;20 min <small>per release, was ~1 hour</small></p>
+        <article class="rc">
+          <p class="rc-label"><span class="dot d4"></span>Delivery</p>
+          <p class="rc-num">&lt;20 min<small>per release, down from ~1 hour</small></p>
           <h3>I ship faster, and for less.</h3>
-          <p>GitHub Actions and Docker on ECS, and the AWS bill down about $1,200 a month.</p>
+          <p class="rc-text">GitHub Actions and Docker on ECS, and about $1,200 a month off the AWS bill.</p>
         </article>
-        <article class="r">
-          <p class="r-tag">ai</p>
-          <p class="r-num">Every <small>AI pull request reviewed before merge</small></p>
+        <article class="rc">
+          <p class="rc-label"><span class="dot d5"></span>AI</p>
+          <p class="rc-num">Agents + RAG<small>with every AI pull request reviewed</small></p>
           <h3>I use AI and still check the work.</h3>
-          <p>A knowledge-base agent with tool calling, a RAG pipeline and Claude in the daily workflow.</p>
+          <p class="rc-text">A knowledge-base agent with tool calling, a RAG pipeline, and Claude in the daily workflow.</p>
         </article>
-        <article class="r r-wide">
-          <p class="r-tag">support</p>
-          <p class="r-num">3 h <small>a day on US hours</small></p>
+        <article class="rc">
+          <p class="rc-label"><span class="dot d6"></span>Customers</p>
+          <p class="rc-num">3 h<small>a day on US hours</small></p>
           <h3>I stay close to the customer.</h3>
-          <p>From the first report to a shipped fix, myself.</p>
+          <p class="rc-text">From the first report to a shipped fix, myself.</p>
         </article>
       </div>
     </div>
