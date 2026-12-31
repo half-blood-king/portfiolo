@@ -287,6 +287,39 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
 @supports (animation-timeline: scroll()) { .progress { animation: grow linear both; animation-timeline: scroll(root); } }
 @keyframes grow { to { transform: scaleX(1); } }
 @media (prefers-reduced-motion: reduce) { .hero-band::before, .hero-band::after, .progress { animation: none; } .progress { display: none; } .case:hover { transform: none; } }
+
+/* hero layout v2: copy left, portrait with terminal right */
+.hero { grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); align-items: center; gap: clamp(2rem, 5vw, 4rem); padding-block: clamp(2.5rem, 7vw, 5rem) clamp(2.5rem, 6vw, 4rem); }
+.hero h1 { font-size: clamp(3rem, 7vw, 5.6rem); line-height: .98; margin-top: 1.2rem; }
+.hero .punch { font: 500 italic clamp(1.35rem, 2.6vw, 1.8rem)/1.3 var(--serif); font-variation-settings: "SOFT" 100; color: var(--ink); margin-top: 1rem; max-width: 30rem; }
+.hero .intro { margin-top: 1.1rem; max-width: 34rem; }
+.hero .actions { margin-top: 1.8rem; }
+.hero .stackline { margin-top: 1.6rem; }
+.btn.ghost { border-color: transparent; color: var(--accent); background: transparent; padding-inline: .6rem; }
+.btn.ghost:hover { background: var(--accent-wash); color: var(--accent); border-color: transparent; box-shadow: none; }
+.hero-art { position: relative; justify-self: end; width: min(100%, 27rem); padding: 0 0 4.5rem 3.5rem; }
+.portrait { margin: 0; border-radius: 28px; padding: 6px; background: conic-gradient(from 210deg, var(--accent), var(--lilac), #F7A8C6, var(--accent)); box-shadow: 0 30px 60px -30px color-mix(in srgb, var(--accent) 60%, transparent); transform: rotate(1.5deg); }
+.portrait img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 22px; background: var(--card); }
+.term { position: absolute; left: 0; bottom: 0; width: min(92%, 22rem); background: #1E1220; color: #F4E4EE; border-radius: 14px; border: 1px solid #3A2738; box-shadow: 0 24px 50px -24px rgba(43, 22, 48, .7); font: 400 .74rem/1.55 var(--mono); overflow: hidden; transform: rotate(-1.5deg); }
+.term-bar { display: flex; align-items: center; gap: .35rem; padding: .55rem .75rem; background: #2A1A2C; border-bottom: 1px solid #3A2738; }
+.term-bar span { width: .55rem; height: .55rem; border-radius: 50%; background: #FF7DAE; }
+.term-bar span:nth-child(2) { background: #F7C66B; } .term-bar span:nth-child(3) { background: #6FD8A8; }
+.term-bar b { font-weight: 500; color: #C9B2C3; margin-left: .45rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.term ol { list-style: none; margin: 0; padding: .7rem .85rem .2rem; display: grid; gap: .2rem; }
+.term li { opacity: 0; animation: line .35s ease-out forwards; }
+.term li:nth-child(1) { animation-delay: .5s } .term li:nth-child(2) { animation-delay: .75s } .term li:nth-child(3) { animation-delay: 1s }
+.term li:nth-child(4) { animation-delay: 1.25s } .term li:nth-child(5) { animation-delay: 1.5s } .term li:nth-child(6) { animation-delay: 1.75s }
+.term code { color: #F7C66B; margin-right: .35rem; }
+.term s { color: #8D7889; }
+.term em { font-style: normal; color: #FF9CC0; font-weight: 500; }
+.term-prompt { padding: .2rem .85rem .75rem; color: #C9B2C3; }
+.term-prompt span { color: #6FD8A8; }
+.caret { display: inline-block; width: .5em; height: 1em; vertical-align: -.15em; background: #FF7DAE; animation: blink 1s steps(1) infinite; }
+@keyframes line { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+@keyframes blink { 50% { opacity: 0; } }
+@media (max-width: 900px) { .hero { grid-template-columns: minmax(0, 1fr); } .hero-art { justify-self: center; margin-top: 1rem; } }
+@media (max-width: 480px) { .hero-art { padding: 0 0 5.5rem 1.5rem; } .term { width: 96%; } }
+@media (prefers-reduced-motion: reduce) { .term li { opacity: 1; animation: none; } .caret { animation: none; } .portrait, .term { transform: none; } }
 </style>
 <script>function fb(i){var m=document.createElement('i');m.className='mono';m.setAttribute('aria-hidden','true');m.textContent=i.dataset.m||'';i.replaceWith(m)}</script>
 </head>
@@ -309,37 +342,34 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
 <main id="top">
   <div class="hero-band">
     <div class="wrap hero">
-      <div>
-        <img class="avatar" id="avatar" alt="Maida Maqbool" width="120" height="120" hidden>
-        <p class="status"><span class="dot" aria-hidden="true"></span>Open to roles in Lahore or remote</p>
+      <div class="hero-copy">
+        <p class="status"><span class="dot" aria-hidden="true"></span>Senior Software Engineer · Lahore or remote</p>
         <h1>Maida Maqbool</h1>
-        <ul class="roles" aria-label="Roles">
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg>Senior Full-Stack Software Engineer</li>
-          <li class="alt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/><circle cx="12" cy="12" r="3"/></svg>AI features and agents</li>
-        </ul>
-        <p class="stackline">Next.js · React · TypeScript · Node.js · NestJS · Ruby on Rails · PostgreSQL · AWS</p>
-        <p class="intro">I'm a Senior Software Engineer at Softconsults in Lahore. Before that I spent four years as lead engineer on NextAgency, a live SaaS platform used by 1,400+ US insurance agencies and 9,000+ users: I led its move from Rails to Next.js and NestJS, made its slowest pages fast, cut its release time and AWS bill, and shipped its AI features, while the product stayed live.</p>
+        <p class="punch">I modernise live products without switching them off.</p>
+        <p class="intro">Four years as lead engineer on NextAgency, a SaaS platform for 1,400+ US insurance agencies: Rails to Next.js and NestJS, slow pages made fast, releases cut to minutes, and AI that answers from the source. Now a Senior Software Engineer at Softconsults.</p>
         <div class="actions">
           <a class="btn solid" href="mailto:maidlimaqbool@gmail.com">Email me</a>
           <a class="btn line" href="Maida_Maqbool_CV.pdf" download>Download CV</a>
-          <a class="btn line" href="#work">See my work</a>
+          <a class="btn ghost" href="#work">See my work ↓</a>
         </div>
+        <p class="stackline">Next.js · React · TypeScript · NestJS · Ruby on Rails · PostgreSQL · AWS · Bedrock</p>
       </div>
 
-      <aside class="ledger" aria-labelledby="ledger-title">
-        <p class="kicker">Change record</p>
-        <h2 id="ledger-title">What changed on NextAgency while I led it</h2>
-        <ol>
-          <li><span class="what">Slowest database query</span><span class="change"><span class="before">4,200 ms</span><span class="to" aria-label="to">→</span><span class="after">28 ms</span></span></li>
-          <li><span class="what">Web app</span><span class="change"><span class="before">Rails views</span><span class="to" aria-label="to">→</span><span class="after">Next.js + NestJS</span></span></li>
-          <li><span class="what">Framework</span><span class="change"><span class="before">Rails 5.1</span><span class="to" aria-label="to">→</span><span class="after">Rails 6</span></span></li>
-          <li><span class="what">Language</span><span class="change"><span class="before">Ruby 2.6.3</span><span class="to" aria-label="to">→</span><span class="after">Ruby 3</span></span></li>
-          <li><span class="what">Hosting</span><span class="change"><span class="before">Elastic Beanstalk</span><span class="to" aria-label="to">→</span><span class="after">Docker on AWS ECS</span></span></li>
-          <li><span class="what">Release time</span><span class="change"><span class="before">~1 hour</span><span class="to" aria-label="to">→</span><span class="after">under 20 min</span></span></li>
-          <li><span class="what">Monthly AWS savings</span><span class="change"><span class="before">$0</span><span class="to" aria-label="to">→</span><span class="after">$1,200</span></span></li>
-          <li><span class="what">Styling</span><span class="change"><span class="before">Legacy CSS</span><span class="to" aria-label="to">→</span><span class="after">Tailwind CSS</span></span></li>
-        </ol>
-      </aside>
+      <div class="hero-art">
+        <figure class="portrait"><img src="photo.jpg" alt="Maida Maqbool" width="600" height="800" fetchpriority="high"></figure>
+        <aside class="term" aria-labelledby="term-title">
+          <div class="term-bar"><span></span><span></span><span></span><b id="term-title">nextagency — what changed</b></div>
+          <ol>
+            <li><code>●</code> perf: slowest query <s>4,200 ms</s> → <em>28 ms</em></li>
+            <li><code>●</code> feat: Rails views → <em>Next.js + NestJS</em></li>
+            <li><code>●</code> chore: Rails 5.1 → <em>6</em>, Ruby 2.6 → <em>3</em></li>
+            <li><code>●</code> ci: releases <s>~1 hour</s> → <em>under 20 min</em></li>
+            <li><code>●</code> ops: AWS bill <em>−$1,200/month</em></li>
+            <li><code>●</code> feat(ai): KB agent with tool calling</li>
+          </ol>
+          <p class="term-prompt"><span>maida@lahore</span> ~ $ <i class="caret" aria-hidden="true"></i></p>
+        </aside>
+      </div>
     </div>
 
     <div class="wrap">
@@ -360,8 +390,8 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
     <div class="wrap">
       <div class="head">
         <p class="kicker">Selected work</p>
-        <h2>Keeping a real product improving, year after year</h2>
-        <p>Most of it on one product, which is the point: I know what it takes to keep a live system moving forward without breaking it.</p>
+        <h2>One live product, four years, better every release</h2>
+        <p>Most of it on one platform, which is the point: I know how to move a live system forward without breaking it for the people using it.</p>
       </div>
 
       <div class="cases">
@@ -431,7 +461,7 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
 
         <article class="case">
           <div class="top"><span class="kicker">AI</span><span class="num">06</span></div>
-          <h3>AI features and a knowledge-base agent</h3>
+          <h3>AI that answers from the source</h3>
           <p>Integrated Amazon Bedrock into the product, which helped lift sales and revenue by about 4%, and built a Python RAG pipeline that serves answers from an Ollama-hosted model to the web app.</p>
           <ul>
             <li>Built an agent for NextAgency that searches the product's docs and knowledge base, calls tools to fetch the information it needs, and answers from the knowledge base and the latest legal rules</li>
@@ -471,7 +501,7 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
         <div>
           <div class="head">
             <p class="kicker">Technical support engineering</p>
-            <h2>The engineer customers talk to when something breaks</h2>
+            <h2>Close enough to customers to fix what actually hurts</h2>
           </div>
           <p class="lead">Every day from 10 AM to 1 PM EST I supported NextAgency's customers directly: Stripe billing problems, issues in the platform's custom features, and anything urgent, fixed by priority. Because I also built the platform, I could take an issue from first report to a shipped fix myself.</p>
           <div class="hours">
@@ -495,8 +525,8 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
     <div class="wrap">
       <div class="head">
         <p class="kicker">Skills</p>
-        <h2>What I've used in production</h2>
-        <p>Grouped by where it sits in the stack.</p>
+        <h2>Tools I've shipped with, not just read about</h2>
+        <p>Everything here has run in production. Grouped by where it sits in the stack.</p>
       </div>
       <div class="tk">
         <div class="tkrow"><div class="tkh"><h3>Front end</h3><p>Next.js and React with TypeScript, built from Figma.</p></div><ul class="stack"><li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg" alt="" loading="lazy" data-m="Re" onerror="fb(this)"><span>React</span></li><li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nextjs/nextjs-original.svg" alt="" loading="lazy" data-m="NJ" onerror="fb(this)"><span>Next.js</span></li><li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/typescript/typescript-original.svg" alt="" loading="lazy" data-m="Ty" onerror="fb(this)"><span>TypeScript</span></li><li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg" alt="" loading="lazy" data-m="Ja" onerror="fb(this)"><span>JavaScript</span></li><li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/redux/redux-original.svg" alt="" loading="lazy" data-m="Re" onerror="fb(this)"><span>Redux</span></li><li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tailwindcss/tailwindcss-original.svg" alt="" loading="lazy" data-m="TC" onerror="fb(this)"><span>Tailwind CSS</span></li><li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg" alt="" loading="lazy" data-m="HT" onerror="fb(this)"><span>HTML</span></li><li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original.svg" alt="" loading="lazy" data-m="CS" onerror="fb(this)"><span>CSS</span></li><li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/figma/figma-original.svg" alt="" loading="lazy" data-m="Fi" onerror="fb(this)"><span>Figma</span></li><li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg" alt="" loading="lazy" data-m="RN" onerror="fb(this)"><span>React Native</span></li></ul></div>
@@ -564,7 +594,7 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
     <div class="wrap">
       <div class="contact">
         <p class="kicker" style="color: inherit; opacity: .7">Contact</p>
-        <h2>Hiring an engineer?</h2>
+        <h2>Need someone to lead the rewrite and keep the lights on?</h2>
         <p>I'm open to senior full-stack, backend, Ruby on Rails and AI engineering roles, in Lahore or remote, including US Eastern hours. Email me and I'll get back to you.</p>
         <div class="email-row">
           <span class="email" id="email">maidlimaqbool@gmail.com</span>
@@ -586,16 +616,6 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
 <script>
   document.getElementById('year').textContent = new Date().getFullYear();
 
-  // Photo flag. Off by default: the photo is not requested or shown.
-  // Turn it on for everyone by setting SHOW_PHOTO to true, or preview it with ?photo=on.
-  // Needs photo.jpg next to this page (maida/photo.jpg). If the file is missing, nothing shows.
-  const SHOW_PHOTO = true;
-  const photoParam = new URLSearchParams(location.search).get('photo');
-  if (photoParam === 'on' || (SHOW_PHOTO && photoParam !== 'off')) {
-    const avatar = document.getElementById('avatar');
-    avatar.onload = () => { avatar.hidden = false; };
-    avatar.src = 'photo.jpg';
-  }
   const btn = document.getElementById('copy-email');
   btn.addEventListener('click', () => {
     const text = document.getElementById('email').textContent.trim();
