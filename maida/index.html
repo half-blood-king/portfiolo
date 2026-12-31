@@ -454,6 +454,17 @@ body { font-size: 1rem; }
 @media (max-width: 960px) { .rc, .rc-grid > .rc:nth-child(2), .rc-grid > .rc:nth-child(3) { grid-column: span 6; } .rc-hero, .rc-grid > .rc:last-child { grid-column: 1 / -1; grid-row: auto; } }
 @media (max-width: 560px) { .rc-grid { grid-template-columns: 1fr; } .rc, .rc-hero, .rc-grid > .rc:nth-child(2), .rc-grid > .rc:nth-child(3) { grid-column: 1 / -1; } }
 @media (prefers-reduced-motion: reduce) { .rc { transition: none; } .rc:hover { transform: none; } }
+
+/* bars play when the card scrolls into view */
+.js-anim .qb i { animation: none; transform: scaleX(0); transition: transform 1.1s cubic-bezier(.2,.7,.2,1); }
+.js-anim .rc-hero.go .qb i { transform: scaleX(1); }
+.js-anim .rc-hero.go .qb.after i { transition-delay: .9s; }
+.js-anim .rc-hero .rc-big { opacity: 0; transform: translateY(8px); transition: opacity .6s ease, transform .6s ease; }
+.js-anim .rc-hero.go .rc-big { opacity: 1; transform: none; }
+.qb.after i { position: relative; overflow: visible; }
+.rc-hero.done .qb.after i { animation: pulse 2.4s ease-in-out infinite; }
+@keyframes pulse { 0%, 100% { box-shadow: 0 0 10px rgba(255,125,174,.5); } 50% { box-shadow: 0 0 22px rgba(255,125,174,.95); } }
+@media (prefers-reduced-motion: reduce) { .js-anim .qb i { transform: none; transition: none; } .js-anim .rc-hero .rc-big { opacity: 1; transform: none; } .rc-hero.done .qb.after i { animation: none; } }
 </style>
 <script>function fb(i){var m=document.createElement('i');m.className='mono';m.setAttribute('aria-hidden','true');m.textContent=i.dataset.m||'';i.replaceWith(m)}</script>
 </head>
@@ -530,11 +541,11 @@ body { font-size: 1rem; }
       <div class="rc-grid">
         <article class="rc rc-hero">
           <p class="rc-label"><span class="dot d1"></span>Performance</p>
-          <p class="rc-big">15<span>×</span></p>
+          <p class="rc-big"><span class="count" data-to="15">15</span><span>×</span></p>
           <p class="rc-sub">faster, on the slowest PostgreSQL query</p>
           <div class="qbars" aria-label="Query time: 4,200 ms before, 280 ms after">
-            <div class="qb"><span>before</span><i style="--w:100%"></i><b>4,200 ms</b></div>
-            <div class="qb after"><span>after</span><i style="--w:6.7%"></i><b>280 ms</b></div>
+            <div class="qb"><span>before</span><i style="--w:100%"></i><b><span class="count" data-to="4200">4,200</span> ms</b></div>
+            <div class="qb after"><span>after</span><i style="--w:6.7%"></i><b><span class="count" data-to="280">280</span> ms</b></div>
           </div>
           <h3>I make slow pages fast.</h3>
           <p class="rc-text">The right indexes first, then a read replica, Redis caching and CloudFront, so it stayed fast as the platform grew.</p>
@@ -760,6 +771,35 @@ body { font-size: 1rem; }
 </footer>
 
 <script>
+  (function () {
+    const card = document.querySelector('.rc-hero');
+    if (!card || matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+    document.documentElement.classList.add('js-anim');
+    const fmt = n => n.toLocaleString('en-US');
+    const count = (el, ms, delay) => {
+      const to = +el.dataset.to; el.textContent = '0';
+      setTimeout(() => {
+        const t0 = performance.now();
+        const step = now => {
+          const k = Math.min(1, (now - t0) / ms), e = 1 - Math.pow(1 - k, 3);
+          el.textContent = fmt(Math.round(to * e));
+          if (k < 1) requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+      }, delay);
+    };
+    const nums = card.querySelectorAll('.count');
+    nums.forEach(el => (el.textContent = '0'));
+    new IntersectionObserver((entries, io) => {
+      if (!entries[0].isIntersecting) return;
+      io.disconnect();
+      card.classList.add('go');
+      count(nums[1], 1100, 0);      // before: 4,200
+      count(nums[2], 700, 900);     // after: 280
+      count(nums[0], 900, 1500);    // 15x
+      setTimeout(() => card.classList.add('done'), 2500);
+    }, { threshold: 0.45 }).observe(card);
+  })();
   document.getElementById('year').textContent = new Date().getFullYear();
 
   const btn = document.getElementById('copy-email');
