@@ -358,6 +358,73 @@ body { font-size: 1.05rem; line-height: 1.65; }
 .pl h3 { font-size: clamp(1.15rem, 1.9vw, 1.4rem); font-weight: 650; letter-spacing: -.015em; }
 .hero .intro, .head p { font-size: 1.04rem; }
 body { font-size: 1rem; }
+
+/* receipts bento */
+.receipts { background: linear-gradient(180deg, transparent, color-mix(in srgb, var(--accent-wash) 50%, transparent)); }
+.bento { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1rem; }
+.r { grid-column: span 2; position: relative; background: var(--card); border: 1px solid var(--rule); border-radius: 18px; padding: 1.3rem 1.35rem 1.4rem; display: flex; flex-direction: column; gap: .5rem; transition: transform .2s, box-shadow .2s, border-color .2s; }
+.r:hover { transform: translateY(-3px); border-color: color-mix(in srgb, var(--accent) 40%, var(--rule)); box-shadow: 0 18px 40px -22px color-mix(in srgb, var(--accent) 50%, transparent); }
+.r-big { grid-column: span 4; grid-row: span 2; background: #1E1220; color: #F4E4EE; border-color: #3A2738; justify-content: flex-end; padding: 1.8rem; overflow: hidden; }
+.r-big::before { content: ""; position: absolute; inset: -30% -20% auto auto; width: 26rem; height: 26rem; border-radius: 50%; background: radial-gradient(closest-side, rgba(255,125,174,.28), transparent); }
+.r-big > * { position: relative; }
+.r-wide { grid-column: span 2; }
+.r-tag { font: 500 .72rem/1 var(--mono); color: var(--accent); letter-spacing: .06em; }
+.r-tag::before { content: "● "; }
+.r-big .r-tag { color: #FF9CC0; }
+.r-num { font: 700 clamp(1.7rem, 3vw, 2.2rem)/1.05 var(--font); letter-spacing: -.03em; color: var(--ink); }
+.r-num small { display: block; font: 500 .78rem/1.3 var(--mono); letter-spacing: 0; color: var(--muted); margin-top: .3rem; }
+.r-num s { font-size: .55em; color: var(--faint); margin-right: .3rem; }
+.r-big .r-num { font-size: clamp(3rem, 7vw, 5rem); color: #FF9CC0; }
+.r-big .r-num s { color: #8D7889; }
+.r h3 { font: 700 1.08rem/1.25 var(--font); letter-spacing: -.015em; color: var(--ink); margin-top: .2rem; }
+.r-big h3 { font-size: clamp(1.3rem, 2.2vw, 1.6rem); color: #fff; }
+.r p:not(.r-tag):not(.r-num) { color: var(--muted); font-size: .92rem; }
+.r-big p:not(.r-tag):not(.r-num) { color: #C9B2C3; max-width: 30rem; }
+@media (max-width: 900px) { .bento { grid-template-columns: repeat(2, minmax(0, 1fr)); } .r, .r-wide { grid-column: span 1; } .r-big { grid-column: 1 / -1; grid-row: auto; } }
+@media (max-width: 520px) { .bento { grid-template-columns: 1fr; } }
+/* changelog */
+.changelog { list-style: none; margin: 0; padding: 0; position: relative; }
+.changelog::before { content: ""; position: absolute; left: 10.6rem; top: .6rem; bottom: .6rem; width: 2px; background: linear-gradient(var(--accent), var(--lilac) 70%, transparent); opacity: .55; }
+.entry { display: grid; grid-template-columns: 10rem minmax(0, 1fr); gap: 0 2.2rem; padding: 1.4rem 0; position: relative; }
+.entry::before { content: ""; position: absolute; left: calc(10.6rem - 5px); top: 1.85rem; width: 12px; height: 12px; border-radius: 50%; background: var(--paper); border: 2px solid var(--accent); transition: transform .2s, background .2s; }
+.entry:hover::before, .entry.lead::before { background: var(--accent); transform: scale(1.15); box-shadow: 0 0 0 5px var(--accent-wash); }
+.meta { display: flex; flex-direction: column; align-items: flex-end; gap: .35rem; padding-top: .3rem; text-align: right; }
+.ctag { font: 500 .78rem/1 var(--mono); color: #fff; background: linear-gradient(120deg, var(--accent), var(--lilac)); padding: .35rem .55rem; border-radius: 6px; }
+.where { font: 500 .72rem/1.35 var(--mono); color: var(--muted); }
+.body { padding-left: .4rem; max-width: 46rem; }
+.body h3 { font: 700 1.2rem/1.3 var(--font); letter-spacing: -.015em; transition: color .2s; }
+.entry:hover .body h3 { color: var(--accent); }
+.body p { color: var(--muted); margin-top: .45rem; }
+.body ul { margin: .6rem 0 0; padding-left: 1.1rem; display: grid; gap: .3rem; color: var(--ink); font-size: .96rem; }
+.body li::marker { color: var(--accent); }
+.entry.lead .body { background: linear-gradient(135deg, var(--accent-wash), var(--card) 60%, var(--lilac-wash)); border: 1px solid var(--rule); border-radius: 16px; padding: 1.2rem 1.4rem; max-width: none; }
+.entry.lead .body h3 { font-size: clamp(1.35rem, 2.4vw, 1.7rem); }
+.stack-line { font: 500 .76rem/1.6 var(--mono) !important; color: var(--accent) !important; margin-top: .7rem !important; }
+@media (max-width: 760px) { .changelog::before { left: .35rem; } .entry { grid-template-columns: 1fr; padding-left: 1.6rem; } .entry::before { left: 0; top: 1.6rem; } .meta { flex-direction: row; align-items: center; text-align: left; } .body { padding-left: 0; } }
+/* support ticket */
+#support { background: var(--card); }
+.ticket { border: 1px solid var(--rule); border-radius: 18px; background: var(--paper); padding: 1.3rem 1.4rem 1.2rem; box-shadow: var(--shadow); }
+.ticket-head { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; padding-bottom: 1rem; border-bottom: 1px dashed var(--rule); }
+.pill-open { font: 600 .72rem/1 var(--mono); color: var(--ok); background: var(--ok-wash); padding: .35rem .6rem; border-radius: 999px; }
+.ticket-head b { font-weight: 700; }
+.ticket-time { margin-left: auto; font: 500 .76rem/1 var(--mono); color: var(--muted); }
+.lifecycle { list-style: none; margin: 1.4rem 0 .4rem; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1rem; counter-reset: st; position: relative; }
+.lifecycle::before { content: ""; position: absolute; left: 1rem; right: 18%; top: 1rem; height: 2px; background: linear-gradient(90deg, var(--accent), var(--lilac)); }
+.lifecycle li { counter-increment: st; position: relative; display: grid; gap: .3rem; padding-top: 2.6rem; }
+.lifecycle li::before { content: counter(st); position: absolute; top: 0; left: 0; width: 2rem; height: 2rem; border-radius: 50%; display: grid; place-items: center; font: 700 .85rem/1 var(--font); color: #fff; background: linear-gradient(140deg, var(--accent), var(--lilac)); box-shadow: 0 0 0 5px var(--paper); }
+.lifecycle b { font-size: 1rem; }
+.lifecycle span { color: var(--muted); font-size: .88rem; }
+@media (max-width: 760px) { .lifecycle { grid-template-columns: 1fr; } .lifecycle::before { left: 1rem; right: auto; top: 1rem; bottom: 1rem; width: 2px; height: auto; } .lifecycle li { padding: 0 0 0 3rem; } }
+@media (prefers-reduced-motion: reduce) { .r, .entry::before { transition: none; } .r:hover { transform: none; } }
+
+.qbars { margin-bottom: auto; display: grid; gap: .7rem; padding-bottom: 1.6rem; }
+.qb { display: grid; grid-template-columns: 3.6rem minmax(0, 1fr) 5.2rem; align-items: center; gap: .7rem; font: 500 .74rem/1 var(--mono); color: #C9B2C3; }
+.qb i { display: block; height: .7rem; border-radius: 99px; width: var(--w); min-width: .7rem; background: #5A3D57; transform-origin: left; animation: barin 1.2s cubic-bezier(.2,.7,.2,1) both .3s; }
+.qb.after i { background: linear-gradient(90deg, #FF7DAE, #B99BFF); box-shadow: 0 0 14px rgba(255,125,174,.6); }
+.qb b { font-weight: 500; text-align: right; color: #F4E4EE; }
+.qb.after b { color: #FF9CC0; }
+@keyframes barin { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@media (prefers-reduced-motion: reduce) { .qb i { animation: none; } }
 </style>
 <script>function fb(i){var m=document.createElement('i');m.className='mono';m.setAttribute('aria-hidden','true');m.textContent=i.dataset.m||'';i.replaceWith(m)}</script>
 </head>
@@ -366,7 +433,7 @@ body { font-size: 1rem; }
 
 <header class="bar">
   <div class="wrap">
-    <a class="brand" href="#top"><img class="brand-av" src="avatar.jpg" alt="" width="36" height="36">Maida Maqbool</a>
+    <a class="brand" href="#top"><img class="brand-av" src="avatar.png" alt="" width="36" height="36">Maida Maqbool</a>
     <nav class="nav" aria-label="Sections">
       <a href="#pitch">Why me</a>
       <a href="#work">Work</a>
@@ -424,19 +491,53 @@ body { font-size: 1rem; }
     </div>
   </div>
 
-  <section id="pitch" class="pitch-sec">
+  <section id="pitch" class="receipts">
     <div class="wrap">
       <div class="head">
         <p class="kicker">Why teams hire me</p>
-        <h2>What you get on day one</h2>
+        <h2>Receipts, not adjectives</h2>
       </div>
-      <div class="pitch">
-        <div class="pl"><h3>I make slow pages fast.</h3><p>A 4,200 ms PostgreSQL query cut to 28 ms, then a read replica, Redis caching and CloudFront so it stayed fast as the platform grew.</p></div>
-        <div class="pl"><h3>I modernise without switching anything off.</h3><p>Rails views to Next.js and NestJS, Rails 5.1 to 6 and Ruby 2.6 to 3, all on a live product for 1,400+ US insurance agencies.</p></div>
-        <div class="pl"><h3>I build for revenue, not just releases.</h3><p>Agency purchases up more than 8% after the drag-and-drop dashboard, sales up about 4% with Bedrock features, sign-ups up about 5% after the onboarding pipeline.</p></div>
-        <div class="pl"><h3>I ship faster, and for less.</h3><p>Releases cut from about an hour to under 20 minutes with GitHub Actions and Docker on ECS, and the AWS bill down about $1,200 a month.</p></div>
-        <div class="pl"><h3>I use AI and still check the work.</h3><p>A knowledge-base agent with tool calling, a RAG pipeline, Claude in the daily workflow, and every AI-written pull request reviewed before it merges.</p></div>
-        <div class="pl"><h3>I stay close to the customer.</h3><p>Three hours of US-hours support every day: I took issues from the first report to a shipped fix myself.</p></div>
+      <div class="bento">
+        <article class="r r-big">
+          <div class="qbars" aria-hidden="true">
+            <div class="qb"><span>before</span><i style="--w:100%"></i><b>4,200 ms</b></div>
+            <div class="qb after"><span>after</span><i style="--w:2%"></i><b>28 ms</b></div>
+          </div>
+          <p class="r-tag">perf</p>
+          <p class="r-num"><s>4,200 ms</s> 28 ms</p>
+          <h3>I make slow pages fast.</h3>
+          <p>One PostgreSQL query, the right indexes, then a read replica, Redis caching and CloudFront so it stayed fast as the platform grew.</p>
+        </article>
+        <article class="r">
+          <p class="r-tag">feat</p>
+          <p class="r-num">1,400+ <small>agencies, still live</small></p>
+          <h3>I modernise without switching anything off.</h3>
+          <p>Rails views to Next.js and NestJS, Rails 5.1 to 6, Ruby 2.6 to 3.</p>
+        </article>
+        <article class="r">
+          <p class="r-tag">growth</p>
+          <p class="r-num">+8% <small>agency purchases</small></p>
+          <h3>I build for revenue, not just releases.</h3>
+          <p>The drag-and-drop dashboard, plus about 4% more sales with Bedrock and 5% more sign-ups after the onboarding pipeline.</p>
+        </article>
+        <article class="r">
+          <p class="r-tag">ci</p>
+          <p class="r-num">&lt;20 min <small>per release, was ~1 hour</small></p>
+          <h3>I ship faster, and for less.</h3>
+          <p>GitHub Actions and Docker on ECS, and the AWS bill down about $1,200 a month.</p>
+        </article>
+        <article class="r">
+          <p class="r-tag">ai</p>
+          <p class="r-num">Every <small>AI pull request reviewed before merge</small></p>
+          <h3>I use AI and still check the work.</h3>
+          <p>A knowledge-base agent with tool calling, a RAG pipeline and Claude in the daily workflow.</p>
+        </article>
+        <article class="r r-wide">
+          <p class="r-tag">support</p>
+          <p class="r-num">3 h <small>a day on US hours</small></p>
+          <h3>I stay close to the customer.</h3>
+          <p>From the first report to a shipped fix, myself.</p>
+        </article>
       </div>
     </div>
   </section>
@@ -444,134 +545,92 @@ body { font-size: 1rem; }
   <section id="work">
     <div class="wrap">
       <div class="head">
-        <p class="kicker">Selected work</p>
+        <p class="kicker">Selected work · the changelog</p>
         <h2>One live product, four years, better every release</h2>
         <p>Most of it on one platform, which is the point: I know how to move a live system forward without breaking it for the people using it.</p>
       </div>
-
-      <div class="cases">
-        <article class="case feature">
-          <div class="side">
-            <div class="top"><span class="kicker">NextAgency, as lead engineer</span><span class="num">01</span></div>
-            <h3>Moving a live product from Rails to Next.js and NestJS</h3>
-            <p>The platform had outgrown its server-rendered Rails views. I led the move to a Next.js front end and a NestJS API while the existing product stayed live.</p>
-          </div>
-          <div class="side">
-            <ul>
+      <ol class="changelog">
+          <li class="entry lead">
+            <div class="meta"><span class="ctag">feat</span><span class="where">NextAgency, as lead engineer</span></div>
+            <div class="body"><h3>Moving a live product from Rails to Next.js and NestJS</h3><p>The platform had outgrown its server-rendered Rails views. I led the move to a Next.js front end and a NestJS API while the existing product stayed live.</p><ul>
               <li>Set the front-end architecture: Next.js App Router, TypeScript, server-side rendering for data-heavy pages</li>
               <li>Moved Rails features and APIs into NestJS services with JWT authentication</li>
               <li>Built the new pages straight from designers' Figma files, with Tailwind CSS</li>
-            </ul>
-            <ul class="chips" aria-label="Built with"><li>Next.js</li><li>React</li><li>TypeScript</li><li>NestJS</li><li>Node.js</li><li>Tailwind CSS</li></ul>
-          </div>
-        </article>
-
-        <article class="case">
-          <div class="top"><span class="kicker">Performance</span><span class="num">02</span></div>
-          <h3>Making slow pages fast</h3>
-          <p>I traced a slow page to a single PostgreSQL query and cut it from 4,200 ms to 28 ms with the right indexes, then made the database ready for growth.</p>
-          <ul>
+            </ul><p class="stack-line">Next.js · React · TypeScript · NestJS · Node.js · Tailwind CSS</p></div>
+          </li>
+          <li class="entry">
+            <div class="meta"><span class="ctag">perf</span><span class="where">Performance</span></div>
+            <div class="body"><h3>Making slow pages fast</h3><p>I traced a slow page to a single PostgreSQL query and cut it from 4,200 ms to 28 ms with the right indexes, then made the database ready for growth.</p><ul>
             <li>Added an RDS read replica to spread read load off the primary database</li>
             <li>Caching with Redis (Sidekiq, AWS ElastiCache) and search with Elasticsearch</li>
             <li>Lazy loading and CloudFront CDN on the front end</li>
-          </ul>
-          <ul class="chips" aria-label="Built with"><li>PostgreSQL</li><li>Redis</li><li>Elasticsearch</li><li>AWS RDS</li><li>CloudFront</li></ul>
-        </article>
-
-        <article class="case">
-          <div class="top"><span class="kicker">DevOps</span><span class="num">03</span></div>
-          <h3>Shipping and running it</h3>
-          <p>Moved the front end, back end and Zapier service from Elastic Beanstalk to Docker containers on AWS ECS, and designed the GitHub Actions pipeline that builds and deploys them.</p>
-          <ul>
+          </ul><p class="stack-line">PostgreSQL · Redis · Elasticsearch · AWS RDS · CloudFront</p></div>
+          </li>
+          <li class="entry">
+            <div class="meta"><span class="ctag">ci</span><span class="where">DevOps</span></div>
+            <div class="body"><h3>Shipping and running it</h3><p>Moved the front end, back end and Zapier service from Elastic Beanstalk to Docker containers on AWS ECS, and designed the GitHub Actions pipeline that builds and deploys them.</p><ul>
             <li>Release time fell from about 1 hour to under 20 minutes once deploys were automated</li>
             <li>Set up Datadog monitoring, which cut the time spent debugging production issues</li>
             <li>Cut AWS costs by about $1,200 a month: about $700 from unused storage volumes, about $500 from a PostgreSQL version upgrade, and more from retiring an unused platform</li>
             <li>Tested every feature with Playwright and ran regression suites through an AI agent on pre-production and production before sign-off</li>
-          </ul>
-          <ul class="chips" aria-label="Built with"><li>Docker</li><li>AWS ECS</li><li>S3</li><li>IAM</li><li>Kubernetes</li><li>GitHub Actions</li><li>Datadog</li><li>Playwright</li></ul>
-        </article>
-
-        <article class="case">
-          <div class="top"><span class="kicker">Platform</span><span class="num">04</span></div>
-          <h3>Upgrading the core without breaking it</h3>
-          <p>Upgraded Rails 5.1 to 6 and Ruby 2.6.3 to 3, adapting code, APIs and gems, and helped make the platform HIPAA-compliant.</p>
-          <ul>
+          </ul><p class="stack-line">Docker · AWS ECS · S3 · IAM · Kubernetes · GitHub Actions · Datadog · Playwright</p></div>
+          </li>
+          <li class="entry">
+            <div class="meta"><span class="ctag">chore</span><span class="where">Platform</span></div>
+            <div class="body"><h3>Upgrading the core without breaking it</h3><p>Upgraded Rails 5.1 to 6 and Ruby 2.6.3 to 3, adapting code, APIs and gems, and helped make the platform HIPAA-compliant.</p><ul>
             <li>Improved authentication (Devise), added rate limiting and backend validation</li>
             <li>Integrated Microsoft Entra for a client migration</li>
-          </ul>
-          <ul class="chips" aria-label="Built with"><li>Ruby on Rails</li><li>Ruby</li><li>Devise</li><li>PostgreSQL</li></ul>
-        </article>
-
-        <article class="case">
-          <div class="top"><span class="kicker">Integrations</span><span class="num">05</span></div>
-          <h3>Payments, signatures and live updates</h3>
-          <p>Connected the platform to the services agencies depend on, and built a custom onboarding pipeline that imports each new agency's data with live progress on screen. It led to about 5% more agency sign-ups.</p>
-          <ul>
+          </ul><p class="stack-line">Ruby on Rails · Ruby · Devise · PostgreSQL</p></div>
+          </li>
+          <li class="entry">
+            <div class="meta"><span class="ctag">feat</span><span class="where">Integrations</span></div>
+            <div class="body"><h3>Payments, signatures and live updates</h3><p>Connected the platform to the services agencies depend on, and built a custom onboarding pipeline that imports each new agency's data with live progress on screen. It led to about 5% more agency sign-ups.</p><ul>
             <li>Stripe payments and subscriptions, Twilio SMS, DocuSign, Zapier and webhooks</li>
             <li>Live imported-record counts pushed to the browser with Pusher and WebSockets</li>
             <li>Wrote the platform's API documentation in Postman</li>
-          </ul>
-          <ul class="chips" aria-label="Built with"><li>REST APIs</li><li>Stripe</li><li>Twilio</li><li>DocuSign</li><li>Zapier</li><li>Pusher</li><li>Sidekiq</li></ul>
-        </article>
-
-        <article class="case">
-          <div class="top"><span class="kicker">AI</span><span class="num">06</span></div>
-          <h3>AI that answers from the source</h3>
-          <p>Integrated Amazon Bedrock into the product, which helped lift sales and revenue by about 4%, and built a Python RAG pipeline that serves answers from an Ollama-hosted model to the web app.</p>
-          <ul>
+          </ul><p class="stack-line">REST APIs · Stripe · Twilio · DocuSign · Zapier · Pusher · Sidekiq</p></div>
+          </li>
+          <li class="entry">
+            <div class="meta"><span class="ctag">feat(ai)</span><span class="where">AI</span></div>
+            <div class="body"><h3>AI that answers from the source</h3><p>Integrated Amazon Bedrock into the product, which helped lift sales and revenue by about 4%, and built a Python RAG pipeline that serves answers from an Ollama-hosted model to the web app.</p><ul>
             <li>Built an agent for NextAgency that searches the product's docs and knowledge base, calls tools to fetch the information it needs, and answers from the knowledge base and the latest legal rules</li>
             <li>Use Claude every day to plan, write and review code, and review the pull requests Claude raises before they merge</li>
             <li>Write CLAUDE.md files so the AI tools follow each codebase's conventions</li>
-          </ul>
-          <ul class="chips" aria-label="Built with"><li>Amazon Bedrock</li><li>Python</li><li>RAG</li><li>Ollama</li><li>AI agents</li><li>Tool calling</li><li>Claude</li></ul>
-        </article>
-
-        <article class="case">
-          <div class="top"><span class="kicker">Front end</span><span class="num">07</span></div>
-          <h3>A drag-and-drop dashboard</h3>
-          <p>A customisable dashboard where agencies arrange their own widgets to visualise and manage their cases, built from reusable React components. Agency purchases rose by more than 8% after it shipped.</p>
-          <ul class="chips" aria-label="Built with"><li>React</li><li>TypeScript</li><li>React DnD</li><li>Redux</li></ul>
-        </article>
-
-        <article class="case">
-          <div class="top"><span class="kicker">Kinectro, 2022</span><span class="num">08</span></div>
-          <h3>Product and crypto dashboards</h3>
-          <p>A MERN product-management app with sign-up, login, validation and full create, read, update and delete, plus Binance price charts over chosen date ranges and a broker dashboard.</p>
-          <ul class="chips" aria-label="Built with"><li>MongoDB</li><li>Express</li><li>React</li><li>Node.js</li></ul>
-        </article>
-
-        <article class="case">
-          <div class="top"><span class="kicker">Earlier client project</span><span class="num">09</span></div>
-          <h3>Rx-Pharmacy web system</h3>
-          <p>A web application for running a pharmacy, built with ASP.NET and C#. The Microsoft stack carried on into NextAgency, where I maintained modules running on SQL Server and jQuery and integrated Microsoft Entra for a client migration.</p>
-          <ul class="chips" aria-label="Built with"><li>ASP.NET</li><li>C#</li><li>SQL Server</li><li>jQuery</li><li>Microsoft Entra</li></ul>
-        </article>
-      </div>
+          </ul><p class="stack-line">Amazon Bedrock · Python · RAG · Ollama · AI agents · Tool calling · Claude</p></div>
+          </li>
+          <li class="entry">
+            <div class="meta"><span class="ctag">feat(ui)</span><span class="where">Front end</span></div>
+            <div class="body"><h3>A drag-and-drop dashboard</h3><p>A customisable dashboard where agencies arrange their own widgets to visualise and manage their cases, built from reusable React components. Agency purchases rose by more than 8% after it shipped.</p><p class="stack-line">React · TypeScript · React DnD · Redux</p></div>
+          </li>
+          <li class="entry">
+            <div class="meta"><span class="ctag">2022</span><span class="where">Kinectro, 2022</span></div>
+            <div class="body"><h3>Product and crypto dashboards</h3><p>A MERN product-management app with sign-up, login, validation and full create, read, update and delete, plus Binance price charts over chosen date ranges and a broker dashboard.</p><p class="stack-line">MongoDB · Express · React · Node.js</p></div>
+          </li>
+          <li class="entry">
+            <div class="meta"><span class="ctag">earlier</span><span class="where">Earlier client project</span></div>
+            <div class="body"><h3>Rx-Pharmacy web system</h3><p>A web application for running a pharmacy, built with ASP.NET and C#. The Microsoft stack carried on into NextAgency, where I maintained modules running on SQL Server and jQuery and integrated Microsoft Entra for a client migration.</p><p class="stack-line">ASP.NET · C# · SQL Server · jQuery · Microsoft Entra</p></div>
+          </li>
+      </ol>
     </div>
   </section>
 
   <section id="support">
     <div class="wrap">
-      <div class="support">
-        <div>
-          <div class="head">
-            <p class="kicker">Technical support engineering</p>
-            <h2>Close enough to customers to fix what actually hurts</h2>
-          </div>
-          <p class="lead">Every day from 10 AM to 1 PM EST I supported NextAgency's customers directly: Stripe billing problems, issues in the platform's custom features, and anything urgent, fixed by priority. Because I also built the platform, I could take an issue from first report to a shipped fix myself.</p>
-          <div class="hours">
-            <div><b>10 AM to 1 PM EST</b><span>daily, with US clients</span></div>
-            <div><b>Priority-first</b><span>urgent issues fixed first</span></div>
-          </div>
-          <ul class="chips" aria-label="Support tools"><li>Stripe</li><li>Datadog</li><li>PostgreSQL</li><li>Playwright</li><li>Postman</li></ul>
-        </div>
-        <ol class="flow" aria-label="How I handle an issue">
-          <li><b>Triage</b><span>Sort incoming customer issues by priority, so anything urgent gets fixed first.</span></li>
-          <li><b>Reproduce</b><span>Reproduce each issue, from Stripe billing problems to bugs in the platform's custom features.</span></li>
-          <li><b>Find the root cause</b><span>Track down the root cause, with Datadog monitoring for production issues.</span></li>
-          <li><b>Ship the fix</b><span>Fix the problem at its root and ship the change.</span></li>
-          <li><b>Verify and close</b><span>Check the fix with regression tests on pre-production and production before closing it.</span></li>
+      <div class="head">
+        <p class="kicker">Technical support engineering</p>
+        <h2>Close enough to customers to fix what actually hurts</h2>
+        <p>Every day from 10 AM to 1 PM EST I supported NextAgency's customers directly: Stripe billing problems, issues in the platform's custom features, and anything urgent, fixed by priority. Because I also built the platform, I could take an issue from first report to a shipped fix myself.</p>
+      </div>
+      <div class="ticket" role="group" aria-label="How I handle a customer issue">
+        <div class="ticket-head"><span class="pill-open">Resolved</span><b>A customer issue, start to finish</b><span class="ticket-time">10 AM to 1 PM EST · daily</span></div>
+        <ol class="lifecycle">
+          <li><b>Triage</b><span>Sort by priority, urgent first.</span></li>
+          <li><b>Reproduce</b><span>From Stripe billing to custom features.</span></li>
+          <li><b>Root cause</b><span>Datadog for production issues.</span></li>
+          <li><b>Ship the fix</b><span>Fix it at the root.</span></li>
+          <li><b>Verify</b><span>Regression tests on pre-prod and prod.</span></li>
         </ol>
+        <p class="stack-line">Stripe · Datadog · PostgreSQL · Playwright · Postman</p>
       </div>
     </div>
   </section>
