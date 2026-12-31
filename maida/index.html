@@ -8,12 +8,12 @@
 <meta property="og:title" content="Maida Maqbool, Senior Full-Stack Software Engineer">
 <meta property="og:description" content="Senior full-stack engineer who led the modernisation of a live SaaS platform: Rails to Next.js and NestJS, a 4,200 ms query cut to 28 ms, a move to Docker on AWS ECS, and AI features with Amazon Bedrock, RAG and a knowledge-base agent.">
 <title>Maida Maqbool · Senior Full-Stack Engineer</title>
-<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/png" sizes="64x64" href="favicon-64.png">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,500..800,100&family=Schibsted+Grotesk:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Figtree:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap">
 <style>
 /*
   Concept: a change record. Her work is modernising and supporting a live
@@ -36,8 +36,8 @@
   --ok-wash: #E1F3EC;
   --glow: rgba(210, 51, 110, .12);
   --shadow: 0 1px 2px rgba(43, 22, 48, .04), 0 10px 28px -14px rgba(160, 40, 95, .22);
-  --serif: "Fraunces", Georgia, serif;
-  --font: "Schibsted Grotesk", "Segoe UI", system-ui, sans-serif;
+  --serif: "Cormorant Garamond", "Cormorant", Garamond, Georgia, serif;
+  --font: "Figtree", "Segoe UI", system-ui, sans-serif;
   --mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
 }
 @media (prefers-color-scheme: dark) {
@@ -333,6 +333,20 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
 .pl p { color: var(--muted); font-size: .98rem; }
 @media (max-width: 700px) { .pl { grid-template-columns: 1fr; gap: .35rem; } }
 .track img { height: 32px; width: auto; max-width: 190px; object-fit: contain; }
+
+/* type v2: Cormorant Garamond for display, Figtree for text */
+body { font-size: 1.05rem; line-height: 1.65; }
+.hero h1, .head h2, .contact h2, .case.feature h3, .pl h3, .hero .punch { font-family: var(--serif); font-variation-settings: normal; }
+.hero h1 { font-size: clamp(3.4rem, 8vw, 6.4rem); font-weight: 600; letter-spacing: -.015em; line-height: .92; }
+.hero .punch { font-size: clamp(1.6rem, 3vw, 2.25rem); font-weight: 500; font-style: italic; line-height: 1.2; letter-spacing: 0; }
+.head h2, .contact h2 { font-size: clamp(2.3rem, 4.6vw, 3.4rem); font-weight: 600; letter-spacing: -.01em; line-height: 1.05; }
+.case.feature h3 { font-size: clamp(1.8rem, 3.2vw, 2.4rem); font-weight: 600; letter-spacing: -.005em; }
+.pl h3 { font-size: clamp(1.65rem, 2.8vw, 2.15rem); font-weight: 600; letter-spacing: -.005em; }
+.case h3 { font-weight: 650; letter-spacing: -.015em; }
+.hero .intro, .head p { font-size: 1.12rem; }
+.kicker { letter-spacing: .14em; font-size: .74rem; }
+.brand { gap: .65rem; }
+.brand-av { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; padding: 2px; background: conic-gradient(from 200deg, var(--accent), var(--lilac), #F7A8C6, var(--accent)); box-shadow: 0 4px 14px -6px color-mix(in srgb, var(--accent) 60%, transparent); }
 </style>
 <script>function fb(i){var m=document.createElement('i');m.className='mono';m.setAttribute('aria-hidden','true');m.textContent=i.dataset.m||'';i.replaceWith(m)}</script>
 </head>
@@ -341,7 +355,7 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
 
 <header class="bar">
   <div class="wrap">
-    <a class="brand" href="#top"><span class="mono-badge" aria-hidden="true">MM</span>Maida Maqbool</a>
+    <a class="brand" href="#top"><img class="brand-av" src="avatar.jpg" alt="" width="36" height="36">Maida Maqbool</a>
     <nav class="nav" aria-label="Sections">
       <a href="#pitch">Why me</a>
       <a href="#work">Work</a>
