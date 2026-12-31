@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="theme-color" content="#D2336E">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Maida Maqbool, senior full-stack software engineer in Lahore. Next.js, React, TypeScript, Node.js and NestJS, Ruby on Rails, PostgreSQL, AWS and AI features with Amazon Bedrock and RAG. Four years as lead engineer on a live SaaS platform.">
 <meta property="og:title" content="Maida Maqbool, Senior Full-Stack Software Engineer">
@@ -9,7 +10,7 @@
 <title>Maida Maqbool</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,500..800,100&family=Schibsted+Grotesk:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@400;500&display=swap">
 <style>
 /*
   Concept: a change record. Her work is modernising and supporting a live
@@ -18,33 +19,36 @@
   for small labels, cool paper and ink, one cobalt accent.
 */
 :root {
-  --paper: #F4F6FA;
+  --paper: #FCF6F8;
   --card: #FFFFFF;
-  --ink: #1A2130;
-  --muted: #586274;
-  --faint: #8A93A3;
-  --rule: #D8DDE6;
-  --accent: #2846C8;
-  --accent-wash: #E7ECFB;
-  --ok: #17845B;
-  --ok-wash: #E2F4EC;
-  --glow: rgba(40, 70, 200, .10);
-  --shadow: 0 1px 2px rgba(26, 33, 48, .04), 0 8px 24px -12px rgba(26, 33, 48, .12);
+  --ink: #2B1630;
+  --muted: #6F5A71;
+  --faint: #A894A8;
+  --rule: #F0DDE6;
+  --accent: #D2336E;
+  --accent-wash: #FDE6EF;
+  --lilac: #8E6BD9;
+  --lilac-wash: #EFE8FC;
+  --ok: #1F8A6A;
+  --ok-wash: #E1F3EC;
+  --glow: rgba(210, 51, 110, .12);
+  --shadow: 0 1px 2px rgba(43, 22, 48, .04), 0 10px 28px -14px rgba(160, 40, 95, .22);
+  --serif: "Fraunces", Georgia, serif;
   --font: "Schibsted Grotesk", "Segoe UI", system-ui, sans-serif;
   --mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --paper: #10141C; --card: #171C27; --ink: #E6EAF2; --muted: #A3ACBC; --faint: #6E7789;
-    --rule: #283041; --accent: #93A9FF; --accent-wash: #1D2540; --ok: #5FD3A4; --ok-wash: #15302A;
-    --glow: rgba(147, 169, 255, .08); --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px -12px rgba(0,0,0,.5);
+    --paper: #170F17; --card: #211722; --ink: #F7EAF1; --muted: #C9B2C3; --faint: #8D7889;
+    --rule: #3A2738; --accent: #FF7DAE; --accent-wash: #3B1D2C; --lilac: #B99BFF; --lilac-wash: #2A2140; --ok: #5FD3A4; --ok-wash: #15302A;
+    --glow: rgba(255, 125, 174, .10); --shadow: 0 1px 2px rgba(0,0,0,.35), 0 10px 28px -14px rgba(0,0,0,.6);
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --paper: #10141C; --card: #171C27; --ink: #E6EAF2; --muted: #A3ACBC; --faint: #6E7789;
-  --rule: #283041; --accent: #93A9FF; --accent-wash: #1D2540; --ok: #5FD3A4; --ok-wash: #15302A;
-  --glow: rgba(147, 169, 255, .08); --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px -12px rgba(0,0,0,.5);
+  --paper: #170F17; --card: #211722; --ink: #F7EAF1; --muted: #C9B2C3; --faint: #8D7889;
+    --rule: #3A2738; --accent: #FF7DAE; --accent-wash: #3B1D2C; --lilac: #B99BFF; --lilac-wash: #2A2140; --ok: #5FD3A4; --ok-wash: #15302A;
+    --glow: rgba(255, 125, 174, .10); --shadow: 0 1px 2px rgba(0,0,0,.35), 0 10px 28px -14px rgba(0,0,0,.6);
   color-scheme: dark;
 }
 
@@ -235,30 +239,59 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
 .tkh h3 { font-size: 1.15rem; font-weight: 700; letter-spacing: -.01em; margin-bottom: .3rem; }
 .tkh p { color: var(--muted); font-size: .88rem; line-height: 1.45; }
 .stack { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(5.6rem, 1fr)); gap: .65rem; }
-.stack li { display: flex; flex-direction: column; align-items: center; gap: .5rem; padding: .75rem .35rem .6rem; border-radius: 12px; background: linear-gradient(160deg, #FFFFFF, #EEF2FA); border: 1px solid #DDE3EE; box-shadow: 0 10px 22px -16px rgba(26, 33, 48, .45); transition: transform .2s; }
+.stack li { display: flex; flex-direction: column; align-items: center; gap: .5rem; padding: .75rem .35rem .6rem; border-radius: 12px; background: linear-gradient(160deg, #FFFFFF, #FCEFF5); border: 1px solid #F3DCE7; box-shadow: 0 10px 22px -16px rgba(160, 40, 95, .45); transition: transform .2s; }
 .stack li:hover { transform: translateY(-3px); }
 .stack img { width: 2.1rem; height: 2.1rem; object-fit: contain; }
-.stack span { font: 600 .72rem/1.2 var(--font); color: #2B3566; text-align: center; }
-.mono { font: 800 .9rem/2.1rem var(--font); font-style: normal; width: 2.1rem; height: 2.1rem; border-radius: 9px; text-align: center; color: #fff; background: linear-gradient(145deg, #4C68E0, #2846C8); display: block; letter-spacing: -.02em; }
+.stack span { font: 600 .72rem/1.2 var(--font); color: #4A2443; text-align: center; }
+.mono { font: 800 .9rem/2.1rem var(--font); font-style: normal; width: 2.1rem; height: 2.1rem; border-radius: 9px; text-align: center; color: #fff; background: linear-gradient(145deg, #F06A9C, #B23A7E 55%, #8E6BD9); display: block; letter-spacing: -.02em; }
 @media (max-width: 700px) { .tkrow { grid-template-columns: 1fr; gap: .7rem; } }
 @media (prefers-reduced-motion: reduce) { .stack li { transition: none; } .stack li:hover { transform: none; } }
 
 /* where I've worked */
 .logos { margin: 0 0 clamp(3rem, 6vw, 4.5rem); }
 .logos .kicker { margin-bottom: .8rem; }
-.band { background: #EEF2FA; border: 1px solid #DDE3EE; border-radius: 14px; padding: 1.3rem 0; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 80px, #000 calc(100% - 80px), transparent 100%); mask-image: linear-gradient(90deg, transparent 0, #000 80px, #000 calc(100% - 80px), transparent 100%); }
+.band { background: linear-gradient(90deg, #FDEAF1, #F3ECFD); border: 1px solid #F0DDE6; border-radius: 14px; padding: 1.3rem 0; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 80px, #000 calc(100% - 80px), transparent 100%); mask-image: linear-gradient(90deg, transparent 0, #000 80px, #000 calc(100% - 80px), transparent 100%); }
 .track { display: flex; align-items: center; width: max-content; animation: slide 30s linear infinite; }
 .band:hover .track { animation-play-state: paused; }
 .track > * { flex: none; margin: 0 2.4rem; display: flex; align-items: center; }
 .track img { height: 32px; width: auto; display: block; }
-.track .word { font: 800 1.35rem/1 var(--font); letter-spacing: -.03em; color: #1A2130; }
-.track .word small { font: 500 .75rem/1 var(--mono); letter-spacing: .02em; color: #586274; margin-left: .5rem; }
+.track .word { font: 800 1.35rem/1 var(--font); letter-spacing: -.03em; color: #3A1D3E; }
+.track .word small { font: 500 .75rem/1 var(--mono); letter-spacing: .02em; color: #7A5E78; margin-left: .5rem; }
 @keyframes slide { to { transform: translateX(-50%); } }
 @media (prefers-reduced-motion: reduce) { .track { animation: none; flex-wrap: wrap; width: auto; justify-content: center; gap: 1rem 0; } .track [aria-hidden="true"] { display: none; } }
+
+/* rose theme: type, glow and motion */
+::selection { background: color-mix(in srgb, var(--accent) 28%, transparent); }
+.hero h1, .head h2, .contact h2, .case.feature h3 { font-family: var(--serif); font-variation-settings: "SOFT" 100; letter-spacing: -.02em; font-weight: 700; }
+.hero h1 { font-weight: 800; background: linear-gradient(115deg, var(--ink) 15%, var(--accent) 60%, var(--lilac) 100%); -webkit-background-clip: text; background-clip: text; color: transparent; padding-bottom: .08em; }
+.hero-band { position: relative; overflow: hidden; background: none; }
+.hero-band::before, .hero-band::after { content: ""; position: absolute; z-index: 0; border-radius: 50%; filter: blur(60px); pointer-events: none; }
+.hero-band::before { width: 44rem; height: 32rem; top: -12rem; right: -10rem; background: radial-gradient(closest-side, color-mix(in srgb, var(--accent) 30%, transparent), transparent); animation: drift 22s ease-in-out infinite alternate; }
+.hero-band::after { width: 36rem; height: 28rem; top: 18rem; left: -14rem; background: radial-gradient(closest-side, color-mix(in srgb, var(--lilac) 28%, transparent), transparent); animation: drift 26s ease-in-out infinite alternate-reverse; }
+.hero-band > * { position: relative; z-index: 1; }
+@keyframes drift { from { transform: translate(0, 0) scale(1); } to { transform: translate(-4rem, 3rem) scale(1.12); } }
+.avatar { border: 0; padding: 4px; background: conic-gradient(from 200deg, var(--accent), var(--lilac), #F7A8C6, var(--accent)); box-shadow: 0 12px 34px -10px color-mix(in srgb, var(--accent) 55%, transparent); width: 132px; height: 132px; }
+.mono-badge { background: linear-gradient(140deg, var(--accent), var(--lilac)); color: #fff; }
+.roles li.alt { border-color: var(--accent); color: var(--accent); background: linear-gradient(120deg, var(--accent-wash), var(--lilac-wash)); }
+.btn.solid { background: linear-gradient(120deg, #3A1838, #8E2A63 55%, #D2336E); border-color: transparent; color: #fff; }
+.btn:hover { background: var(--accent); border-color: var(--accent); color: #fff; box-shadow: 0 12px 26px -12px color-mix(in srgb, var(--accent) 70%, transparent); }
+.ledger, .stats { border-color: var(--rule); }
+.case { transition: border-color .2s, box-shadow .2s, transform .2s; }
+.case:hover { transform: translateY(-3px); border-color: color-mix(in srgb, var(--accent) 45%, var(--rule)); box-shadow: 0 18px 40px -20px color-mix(in srgb, var(--accent) 45%, transparent); }
+.case.feature { background: linear-gradient(135deg, var(--accent-wash), var(--card) 55%, var(--lilac-wash)); }
+.skills dt::before, .jobs > li:first-child > div::before { background: linear-gradient(140deg, var(--accent), var(--lilac)); }
+.flow li::before { background: linear-gradient(140deg, var(--accent-wash), var(--lilac-wash)); }
+.contact { background: linear-gradient(135deg, #2B1630, #4A1D45 55%, #6A2A5C); }
+.contact::before { background: radial-gradient(closest-side, color-mix(in srgb, #FF7DAE 45%, transparent), transparent); }
+.progress { position: fixed; top: 0; left: 0; height: 3px; width: 100%; z-index: 20; transform-origin: 0 50%; transform: scaleX(0); background: linear-gradient(90deg, var(--accent), var(--lilac)); pointer-events: none; }
+@supports (animation-timeline: scroll()) { .progress { animation: grow linear both; animation-timeline: scroll(root); } }
+@keyframes grow { to { transform: scaleX(1); } }
+@media (prefers-reduced-motion: reduce) { .hero-band::before, .hero-band::after, .progress { animation: none; } .progress { display: none; } .case:hover { transform: none; } }
 </style>
 <script>function fb(i){var m=document.createElement('i');m.className='mono';m.setAttribute('aria-hidden','true');m.textContent=i.dataset.m||'';i.replaceWith(m)}</script>
 </head>
 <body>
+<div class="progress" aria-hidden="true"></div>
 
 <header class="bar">
   <div class="wrap">
